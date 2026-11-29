@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   GENERAL_BOT,
   GENERAL_BOT_ELO,
@@ -27,8 +27,11 @@ import {
 } from '../../play/ratingStore.ts';
 import { PLACEMENT_SEEDS } from '../../play/customRating.ts';
 import { recoverClock } from '../../play/clock.ts';
+import { listPlayedGames } from '../../play/gameStore';
+import { gameOutcome } from '../../play/types.ts';
 import type { ActiveGameRecord, ColorChoice, GameConfig } from '../../play/types.ts';
 import { OpponentAvatar } from './OpponentAvatar';
+import { TimeControlMenu, type ClockChoice } from './TimeControlMenu';
 import { PlayerCard } from '../PlayerCard';
 import { Flag } from '../Flag';
 import { useLobbyPresence } from '../../play/lobbyPresence.ts';
@@ -37,13 +40,9 @@ import { clearChallenge, sendChallenge, type Challenge } from '../../sync/challe
 import { friendUserId } from '../../sync/friends.ts';
 import { useFriends, useIncomingChallenges } from '../../sync/useFriends.ts';
 
-/** Online and Friend run on the same room code; these are its quick clocks. */
-const ONLINE_GROUPS: Array<{ label: string; hint: string; ids: readonly string[] }> = [
-  { label: 'Bullet', hint: 'Under 3 min', ids: ['1+0', '1+1', '2+1'] },
-  { label: 'Blitz', hint: '3–9 min', ids: ['3+0', '3+2', '5+0'] },
-  { label: 'Rapid', hint: '10–29 min', ids: ['10+0', '10+5', '15+10'] },
-  { label: 'Classical', hint: '30+ or no clock', ids: ['30+0', 'untimed', 'custom'] },
-];
+/** "Blitz" from a preset's category, for the dropdown button's summary. */
+const clockCategory = (category?: string): string =>
+  category ? category[0].toUpperCase() + category.slice(1) : 'Clock';
 
 const FRIEND_TILE_IDS = [
   '1+0',
@@ -125,10 +124,35 @@ export function NewGameView({
   onOpenFriend,
 }: NewGameViewProps) {
   /* One shelf is open at a time, like a bot menu rather than a filter. */
+  useEffect(() => {
+    let alive = true;
+    void listPlayedGames(400)
+      .then((games) => {
+        if (!alive) return;
+        const won = new Set<string>();
+        for (const game of games) {
+          if (game.mode === 'bot-vs-bot') continue;
+          if (gameOutcome(game).tone !== 'win') continue;
+          if (game.opponent_id) won.add(game.opponent_id);
+        }
+        setBeatenBots(won);
+      })
+      .catch(() => {
+        /* The archive is optional here: no history means no rings. */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const [openCategory, setOpenCategory] = useState<string | null>(
     PERSONALITY_OPPONENTS[0]?.category ?? null,
   );
   const [opponentId, setOpponentId] = useState<string>(PERSONALITY_OPPONENTS[0]?.id ?? 'freshman');
+  /* Opponents this device has already beaten, by roster id. The ladder doubles
+     as a trophy shelf: a beaten bot keeps an accent ring until it is beaten
+     again. Read from the archive so it survives a reload without new tables. */
+  const [beatenBots, setBeatenBots] = useState<Set<string>>(() => new Set());
   const [generalElo, setGeneralElo] = useState<number>(GENERAL_BOT.elo);
   const [botColor, setBotColor] = useState<ColorChoice>('random');
   const [botTimeId, setBotTimeId] = useState<string>('5+0');
@@ -173,7 +197,72 @@ export function NewGameView({
   const canStart = botTimeId !== CUSTOM_ID || custom.ok;
   const hasUnfinished = hasLiveGame || Boolean(resumable);
 
-  const friendClock = friendTimeId === 'unlimited' ? 'Unlimited' : friendTimeId;
+  /* Every pane's clocks in the shared dropdown's shape. `hint` is the speed
+     group, which is what the closed button prints after the clock. */
+  const botChoices = useMemo<ClockChoice[]>(() => {
+    const presets: ClockChoice[] = TIME_CONTROL_PRESETS.map((control) => ({
+      id: control.id,
+      label: control.id,
+      hint: clockCategory(control.category),
+      seconds: control.initialSeconds,
+      increment: control.incrementSeconds,
+    }));
+    return [
+      ...presets,
+      { id: UNTIMED_ID, label: 'Untimed', seconds: 0, increment: 0, untimed: true },
+      {
+        id: CUSTOM_ID,
+        label: custom.ok
+          ? formatTimeControl(custom.initialSeconds, custom.incrementSeconds)
+          : 'Custom',
+        hint: 'Custom',
+        seconds: custom.ok ? custom.initialSeconds : 0,
+        increment: custom.ok ? custom.incrementSeconds : 0,
+        custom: true,
+      },
+    ];
+  }, [custom]);
+
+  const onlineChoices = useMemo<ClockChoice[]>(
+    () =>
+      PVP_PRESETS.map((preset) => ({
+        id: preset.id,
+        label: preset.untimed ? 'Unlimited' : preset.id,
+        hint: preset.untimed ? undefined : clockCategory(preset.category),
+        seconds: preset.initialSeconds,
+        increment: preset.bonusSeconds,
+        untimed: preset.untimed,
+      })),
+    [],
+  );
+
+  const friendChoices = useMemo<ClockChoice[]>(() => {
+    const choices: ClockChoice[] = [];
+    for (const id of FRIEND_TILE_IDS) {
+      const preset = PVP_PRESETS.find((entry) => entry.id === id);
+      if (!preset) continue;
+      choices.push({
+        id,
+        label: preset.untimed ? 'Unlimited' : `${preset.initialSeconds / 60}+${preset.bonusSeconds}`,
+        hint: preset.untimed ? undefined : clockCategory(preset.category),
+        seconds: preset.initialSeconds,
+        increment: preset.bonusSeconds,
+        untimed: preset.untimed,
+      });
+    }
+    return choices;
+  }, []);
+
+  /** The closed control's words: clock, then its group when it has one. */
+  const summarize = (id: string, choices: ClockChoice[]) => {
+    const choice = choices.find((entry) => entry.id === id);
+    if (!choice) return id;
+    return choice.hint ? `${choice.label} · ${choice.hint}` : choice.label;
+  };
+
+  const botClockSummary = summarize(botTimeId, botChoices);
+  const onlineClockSummary = summarize(onlineTimeId, onlineChoices);
+  const friendClockSummary = summarize(friendTimeId, friendChoices);
 
   const resumeClock = useMemo(() => {
     if (!resumable || resumable.untimed) return null;
@@ -292,36 +381,14 @@ export function NewGameView({
   const botClockPicker = (
     <div className="match-clock">
       <span className="match-clock__label">Time control</span>
-      <div className="play-times-chips" role="group" aria-label="Time control">
-        {TIME_CONTROL_PRESETS.map((control) => (
-          <button
-            key={control.id}
-            type="button"
-            aria-pressed={botTimeId === control.id}
-            className={`play-time${botTimeId === control.id ? ' is-selected' : ''}`}
-            onClick={() => setBotTimeId(control.id)}
-          >
-            {control.id}
-          </button>
-        ))}
-        <button
-          type="button"
-          aria-pressed={botTimeId === UNTIMED_ID}
-          className={`play-time${botTimeId === UNTIMED_ID ? ' is-selected' : ''}`}
-          onClick={() => setBotTimeId(UNTIMED_ID)}
-        >
-          Untimed
-        </button>
-        <button
-          type="button"
-          aria-pressed={botTimeId === CUSTOM_ID}
-          className={`play-time${botTimeId === CUSTOM_ID ? ' is-selected' : ''}`}
-          onClick={() => setBotTimeId(CUSTOM_ID)}
-        >
-          Custom
-        </button>
-      </div>
-
+      <TimeControlMenu
+        value={botTimeId}
+        summary={botClockSummary}
+        choices={botChoices}
+        onPick={setBotTimeId}
+        stayOpenIds={[CUSTOM_ID]}
+        ariaLabel="Bot game time control"
+      >
       {botTimeId === CUSTOM_ID ? (
         <div className="play-custom play-custom--tight">
           <label className="play-custom__field">
@@ -358,6 +425,7 @@ export function NewGameView({
           </p>
         </div>
       ) : null}
+      </TimeControlMenu>
     </div>
   );
 
@@ -448,61 +516,30 @@ export function NewGameView({
                 </span>
               </div>
 
-              <div className="online-groups">
-                {ONLINE_GROUPS.map((group) => (
-                  <section key={group.label} className="online-group">
-                    <div className="online-group__head">
-                      <span>{group.label}</span>
-                      <small>{group.hint}</small>
-                    </div>
-                    <div className="online-grid" role="group" aria-label={`${group.label} clocks`}>
-                      {group.ids.map((id) => {
-                        if (id === 'untimed') {
-                          return (
-                            <button
-                              key={id}
-                              type="button"
-                              className="online-tile"
-                              onMouseEnter={() => setOnlineTimeId('unlimited')}
-                              onFocus={() => setOnlineTimeId('unlimited')}
-                              onClick={() => launchMatch('unlimited')}
-                            >
-                              <strong>Untimed</strong>
-                              <span>No clock</span>
-                            </button>
-                          );
-                        }
-                        if (id === 'custom') {
-                          return (
-                            <button
-                              key={id}
-                              type="button"
-                              className="online-tile online-tile--custom"
-                              onClick={() => launchLobby('5+3')}
-                            >
-                              <strong>Custom</strong>
-                              <span>Own clock</span>
-                            </button>
-                          );
-                        }
-                        const preset = PVP_PRESETS.find((entry) => entry.id === id);
-                        return (
-                          <button
-                            key={id}
-                            type="button"
-                            className="online-tile"
-                                                          onMouseEnter={() => setOnlineTimeId(id)}
-                              onFocus={() => setOnlineTimeId(id)}
-                              onClick={() => launchMatch(id)}
-                          >
-                            <strong>{id}</strong>
-                            <span>{preset?.category ?? 'Blitz'}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </section>
-                ))}
+              <div className="online-clock">
+                <TimeControlMenu
+                  value={onlineTimeId}
+                  summary={onlineClockSummary}
+                  choices={onlineChoices}
+                  onPick={setOnlineTimeId}
+                  ariaLabel="Online time control"
+                />
+                <div className="online-clock__actions">
+                  <button
+                    type="button"
+                    className="primary-btn"
+                    onClick={() => launchMatch(onlineTimeId)}
+                  >
+                    Find opponent
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary-btn"
+                    onClick={() => launchLobby(onlineTimeId)}
+                  >
+                    Open a room
+                  </button>
+                </div>
               </div>
 
               <div className="calibration">
@@ -557,7 +594,9 @@ export function NewGameView({
                 <button
                   type="button"
                   aria-pressed={isGeneral}
-                  className={`bot-row${isGeneral ? ' is-selected' : ''}`}
+                  className={`bot-row${isGeneral ? ' is-selected' : ''}${
+                    beatenBots.has(GENERAL_BOT.id) ? ' is-beaten' : ''
+                  }`}
                   onClick={() => setOpponentId(GENERAL_BOT.id)}
                 >
                   <OpponentAvatar opponent={GENERAL_BOT} size="sm" loading="eager" />
@@ -593,15 +632,19 @@ export function NewGameView({
                         <div className="bot-grid">
                           {opponents.map((opponent) => {
                             const active = opponent.id === opponentId;
+                            const beaten = beatenBots.has(opponent.id);
                             const name = opponentFullName(opponent);
                             return (
                               <button
                                 key={opponent.id}
                                 type="button"
-                                title={name}
+                                title={beaten ? `${name} — beaten` : name}
                                 aria-pressed={active}
-                                aria-label={name}
-                                className={`bot-tile${active ? ' is-selected' : ''}`}
+                                aria-label={beaten ? `${name} — beaten` : name}
+                                data-beaten={beaten || undefined}
+                                className={`bot-tile${active ? ' is-selected' : ''}${
+                                  beaten ? ' is-beaten' : ''
+                                }`}
                                 onClick={() => setOpponentId(opponent.id)}
                               >
                                 <OpponentAvatar opponent={opponent} size="lg" loading="eager" />
@@ -660,27 +703,13 @@ export function NewGameView({
 
               <div className="friend-setup__row">
                 <span className="friend-row__label">Time control</span>
-                <div className="play-times-chips" role="group" aria-label="Time control">
-                  {FRIEND_TILE_IDS.map((id) => {
-                    const preset = PVP_PRESETS.find((entry) => entry.id === id);
-                    const label = preset?.untimed
-                      ? 'Unlimited'
-                      : preset
-                        ? `${preset.initialSeconds / 60}+${preset.bonusSeconds}`
-                        : id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={friendTimeId === id}
-                        className={`play-time${friendTimeId === id ? ' is-selected' : ''}`}
-                        onClick={() => setFriendTimeId(id)}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
+                <TimeControlMenu
+                  value={friendTimeId}
+                  summary={friendClockSummary}
+                  choices={friendChoices}
+                  onPick={setFriendTimeId}
+                  ariaLabel="Challenge time control"
+                />
               </div>
 
               <div className="friend-setup__row">
@@ -911,7 +940,7 @@ export function NewGameView({
                 <div className="match-card__identity">
                   <p className="play-eyebrow">Play a friend</p>
                   <h2>Private room</h2>
-                  <p className="match-card__meta">{friendClock} · code shared</p>
+                  <p className="match-card__meta">{friendClockSummary} · code shared</p>
                 </div>
               </div>
 
@@ -954,7 +983,7 @@ export function NewGameView({
           userId={cardUserId}
           relation="friend"
           online={online.onlineIds.has(cardUserId)}
-          challengeLabel={friendClock}
+          challengeLabel={friendClockSummary}
           busy={challengeBusy === cardUserId}
           onClose={() => setCardUserId(null)}
           onChallenge={(id) => void challengeFriend(id)}

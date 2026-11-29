@@ -21,7 +21,6 @@ import { OpponentAvatar } from './OpponentAvatar';
 import { PracticeSetupView, type PracticeStartOptions } from './PracticeSetupView';
 import { PracticeFeedback, PracticeStrip } from './PracticePanel';
 import { PvpSection } from './PvpSection';
-import { SavedGamesView } from './SavedGamesView';
 import { TitleUnlockModal } from './TitleUnlockModal';
 import EmptyBoardArt from '../EmptyBoardArt';
 import './play.css';
@@ -38,6 +37,16 @@ function liveLabel(opponent: OpponentProfile): string {
   return `${stage} · ${opponent.name}`;
 }
 
+/** The four ways into a game, all inside the single Play tab. */
+type HubTab = 'online' | 'bot' | 'friend' | 'opening';
+
+const HUB_MODES: ReadonlyArray<{ id: HubTab; label: string }> = [
+  { id: 'online', label: 'Online' },
+  { id: 'bot', label: 'Bots' },
+  { id: 'friend', label: 'Friends' },
+  { id: 'opening', label: 'Opening' },
+];
+
 export type PlayView =
   | 'new'
   | 'practice'
@@ -47,7 +56,6 @@ export type PlayView =
   | 'pvp'
   | 'friends'
   | 'history'
-  | 'saved'
   | 'review';
 
 /** The two-player lobby's starting state, as chosen outside the section. */
@@ -90,12 +98,10 @@ export interface PlaySectionProps {
 
 export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
   const [view, setView] = useState<PlayView>('new');
-  /* Which of the three setup panes the Vs. tabs are showing. */
-  const [hubTab, setHubTab] = useState<'online' | 'bot' | 'friend'>('online');
+  /* Which setup pane the single Play tab is showing; all four ways into a
+     game live behind one tab now, chosen by the mode strip above the hub. */
+  const [hubTab, setHubTab] = useState<HubTab>('online');
   const [reviewId, setReviewId] = useState<string | null>(null);
-  /* Set when a practice game is over and the player asks for a new one: the
-     finished board stays mounted behind its end card until then. */
-  const [practiceSetup, setPracticeSetup] = useState(false);
   /* What the New Game split chose for the two-player lobby: a colour and a
      clock. The lobby owns the room itself, so only these two travel. */
   const [pvpSetup, setPvpSetup] = useState<PvpSetup | null>(null);
@@ -154,13 +160,6 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
     window.scrollTo({ top: 0 });
   };
 
-  /* The Vs. tabs all land on the same setup screen, on a different pane. */
-  const openHub = (tab: 'online' | 'bot' | 'friend') => {
-    setHubTab(tab);
-    setView('new');
-    window.scrollTo({ top: 0 });
-  };
-
   const liveClock =
     liveSession && !liveSession.config.untimed
       ? formatClock(liveSession.playerColor === 'w' ? game.clock.whiteMs : game.clock.blackMs)
@@ -169,56 +168,24 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
   return (
     <div className="play">
       <div className="play-topbar">
-        {/* One strip, in the order a player meets the room: the two ways to
-            get a game, the opening rep, the spectating, then what has already
-            happened. Friends lives in the rail, so it is not repeated here. */}
+        {/* One strip, in the order a player meets the room: getting a game,
+            the spectating, then what has already happened. Every way into a
+            game (online, bots, friends, an opening) is one Play tab with its
+            own mode strip inside, so the bar no longer grows with each mode. */}
         <div className="play-tabs" role="tablist" aria-label="Playing views">
           <button
             type="button"
             role="tab"
-            aria-selected={
-              view === 'pvp' || (view === 'new' && hubTab === 'online')
-            }
+            aria-selected={view === 'new' || view === 'pvp' || view === 'practice'}
             className={`play-tabs__tab${
-              view === 'pvp' || (view === 'new' && hubTab === 'online') ? ' is-active' : ''
+              view === 'new' || view === 'pvp' || view === 'practice' ? ' is-active' : ''
             }`}
-            onClick={() => openHub('online')}
-          >
-            Vs. Online
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'new' && hubTab === 'bot'}
-            className={`play-tabs__tab${
-              view === 'new' && hubTab === 'bot' ? ' is-active' : ''
-            }`}
-            onClick={() => openHub('bot')}
-          >
-            Vs. Bots
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'new' && hubTab === 'friend'}
-            className={`play-tabs__tab${
-              view === 'new' && hubTab === 'friend' ? ' is-active' : ''
-            }`}
-            onClick={() => openHub('friend')}
-          >
-            Vs. Friends
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'practice'}
-            className={`play-tabs__tab${view === 'practice' ? ' is-active' : ''}`}
             onClick={() => {
-              setView('practice');
+              setView('new');
               window.scrollTo({ top: 0 });
             }}
           >
-            Vs. Opening
+            Play
             {game.session?.practice ? (
               <span className="play-tabs__dot" aria-label="Practice game in progress" />
             ) : null}
@@ -256,18 +223,6 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
           >
             History
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'saved'}
-            className={`play-tabs__tab${view === 'saved' ? ' is-active' : ''}`}
-            onClick={() => {
-              setView('saved');
-              window.scrollTo({ top: 0 });
-            }}
-          >
-            Saved Games
-          </button>
         </div>
 
         {hasUnfinished && view !== 'current' ? (
@@ -288,6 +243,31 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
       </div>
 
       {view === 'new' ? (
+        <div className="play-setup-page">
+          <div className="play-mode" role="tablist" aria-label="Opponent">
+            {HUB_MODES.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                role="tab"
+                aria-selected={hubTab === mode.id}
+                className={`play-mode__btn${hubTab === mode.id ? ' is-active' : ''}`}
+                onClick={() => setHubTab(mode.id)}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+
+          {hubTab === 'opening' ? (
+            <PracticeSetupView
+              onStart={(options: PracticeStartOptions) => {
+                game.startPractice(options);
+                setView('practice');
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          ) : (
         <NewGameView
           tab={hubTab}
           hasLiveGame={hasLiveGame}
@@ -313,10 +293,13 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
             window.scrollTo({ top: 0 });
           }}
         />
+          )}
+        </div>
       ) : null}
 
-      {view === 'practice' ? (
-        game.session?.practice && !practiceSetup ? (
+      {/* Practice has one way in — the hub's Opening mode — and one screen
+          once started. A finished practice game returns to that mode. */}
+      {view === 'practice' && game.session?.practice ? (
           <div className="practice-live">
             {game.session.practice ? <PracticeStrip practice={game.session.practice} /> : null}
             <CurrentGameView
@@ -330,7 +313,11 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
               onResign={game.resign}
               onDraw={() => void game.offerDraw()}
               onRematch={game.rematch}
-              onNewGame={() => setPracticeSetup(true)}
+              onNewGame={() => {
+                setHubTab('opening');
+                setView('new');
+                window.scrollTo({ top: 0 });
+              }}
               onHistory={() => setView('history')}
               onFlip={game.flipBoard}
               onReview={onReviewGame ?? openReview}
@@ -342,15 +329,6 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
               }
             />
           </div>
-        ) : (
-          <PracticeSetupView
-            onStart={(options: PracticeStartOptions) => {
-              setPracticeSetup(false);
-              game.startPractice(options);
-              window.scrollTo({ top: 0 });
-            }}
-          />
-        )
       ) : null}
 
       {view === 'current' ? (
@@ -495,10 +473,6 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
 
       {view === 'history' ? (
         <HistoryView onStartGame={() => setView('new')} onOpenGame={openReview} />
-      ) : null}
-
-      {view === 'saved' ? (
-        <SavedGamesView onOpenGame={openReview} onReviewGame={onReviewGame} />
       ) : null}
 
       <TitleUnlockModal />

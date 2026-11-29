@@ -26,8 +26,22 @@ export interface EndgameProgress {
   unlockedTier: number;
   mastered: string[];
   quizzes: Record<string, TierQuizResult>;
+  /**
+   * Where each module was left: the puzzle index, and how many of its puzzles
+   * are solved. Without this a learner who leaves halfway through a module
+   * starts the module over, which reads as lost progress.
+   */
+  modules: Record<string, ModuleProgress>;
   /** Set when the placement test skipped the gates. */
   placedAt?: number;
+}
+
+export interface ModuleProgress {
+  /** 0-based puzzle the module should reopen on. */
+  index: number;
+  solved: number;
+  total: number;
+  updatedAt: number;
 }
 
 import { TIER_COUNT } from './syllabus';
@@ -39,6 +53,7 @@ export const EMPTY_PROGRESS: EndgameProgress = {
   unlockedTier: 1,
   mastered: [],
   quizzes: {},
+  modules: {},
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -85,13 +100,36 @@ function readQuizzes(value: unknown): Record<string, TierQuizResult> {
   return quizzes;
 }
 
+function readModules(value: unknown): Record<string, ModuleProgress> {
+  if (!isRecord(value)) return {};
+  const modules: Record<string, ModuleProgress> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (!isRecord(entry)) continue;
+    if (typeof entry.index !== 'number' || typeof entry.solved !== 'number') continue;
+    modules[key] = {
+      index: Math.max(0, Math.floor(entry.index)),
+      solved: Math.max(0, Math.floor(entry.solved)),
+      total: typeof entry.total === 'number' ? Math.max(0, Math.floor(entry.total)) : 0,
+      updatedAt: typeof entry.updatedAt === 'number' ? entry.updatedAt : 0,
+    };
+  }
+  return modules;
+}
+
+const emptyProgress = (): EndgameProgress => ({
+  ...EMPTY_PROGRESS,
+  mastered: [],
+  quizzes: {},
+  modules: {},
+});
+
 export function readProgress(): EndgameProgress {
-  if (typeof window === 'undefined') return { ...EMPTY_PROGRESS, mastered: [], quizzes: {} };
+  if (typeof window === 'undefined') return emptyProgress();
   try {
     const raw = window.localStorage.getItem(PROGRESS_KEY);
-    if (!raw) return { ...EMPTY_PROGRESS, mastered: [], quizzes: {} };
+    if (!raw) return emptyProgress();
     const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed)) return { ...EMPTY_PROGRESS, mastered: [], quizzes: {} };
+    if (!isRecord(parsed)) return emptyProgress();
     const unlockedTier =
       typeof parsed.unlockedTier === 'number' && parsed.unlockedTier >= 1
         ? Math.min(TIER_COUNT, Math.floor(parsed.unlockedTier))
@@ -103,10 +141,11 @@ export function readProgress(): EndgameProgress {
       unlockedTier,
       mastered,
       quizzes: readQuizzes(parsed.quizzes),
+      modules: readModules(parsed.modules),
       placedAt: typeof parsed.placedAt === 'number' ? parsed.placedAt : undefined,
     };
   } catch {
-    return { ...EMPTY_PROGRESS, mastered: [], quizzes: {} };
+    return emptyProgress();
   }
 }
 
@@ -117,6 +156,30 @@ export function writeProgress(progress: EndgameProgress): void {
   } catch {
     /* Private mode or a full quota: the roadmap still works for this visit. */
   }
+}
+
+/** Records where a module was left. Returns the same object when nothing moved. */
+export function withModuleProgress(
+  progress: EndgameProgress,
+  moduleId: string,
+  entry: { index: number; solved: number; total: number },
+): EndgameProgress {
+  const current = progress.modules[moduleId];
+  if (
+    current &&
+    current.index === entry.index &&
+    current.solved === entry.solved &&
+    current.total === entry.total
+  ) {
+    return progress;
+  }
+  return {
+    ...progress,
+    modules: {
+      ...progress.modules,
+      [moduleId]: { ...entry, updatedAt: Date.now() },
+    },
+  };
 }
 
 export function withMastered(

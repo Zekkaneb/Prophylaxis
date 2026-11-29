@@ -17,7 +17,9 @@ export type TabId =
   | 'review'
   | 'analysis'
   | 'puzzles'
-  | 'rankings';
+  | 'rankings'
+  | 'saved'
+  | 'rating';
 
 interface TabDef {
   id: TabId;
@@ -58,6 +60,7 @@ const TRAIN: GroupDef = {
     { id: 'courses', label: 'Courses', href: '#/courses', glyph: '♜' },
     { id: 'endgames', label: 'Endgames', href: '#/endgames', glyph: '♚' },
     { id: 'puzzles', label: 'Puzzles', href: '#/puzzles', glyph: '✧' },
+    { id: 'rating', label: 'Rating calculator', href: '#/rating', glyph: '±' },
   ],
 };
 
@@ -67,6 +70,7 @@ const ANALYZE: GroupDef = {
   items: [
     { id: 'review', label: 'Game Review', href: '#/review', glyph: '⌕' },
     { id: 'analysis', label: 'Board Analysis', href: '#/analysis', glyph: '⌗' },
+    { id: 'saved', label: 'Saved Games', href: '#/saved', glyph: '▤' },
   ],
 };
 

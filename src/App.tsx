@@ -11,11 +11,13 @@ import Leaderboard from './components/Leaderboard';
 import EndgamesPage from './components/EndgamesPage';
 import GameReviewDashboard from './components/GameReviewDashboard';
 import AnalysisPage from './components/AnalysisPage';
+import RatingCalculator from './components/RatingCalculator';
 import SettingsDrawer from './components/SettingsDrawer';
 import PlayerCard from './components/PlayerCard';
 import ChallengePill from './components/ChallengePill';
 import WhatsNew from './components/WhatsNew';
 import SearchPalette from './components/SearchPalette';
+import { SavedGamesView } from './components/play/SavedGamesView';
 import type { PlayRequest } from './components/play/PlaySection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PersistentBoardProvider } from './board/PersistentBoard';
@@ -46,6 +48,8 @@ const ROOM_LABELS: Record<TabId, string> = {
   play: 'Play',
   review: 'Review',
   analysis: 'Analysis',
+  saved: 'Saved Games',
+  rating: 'Rating calculator',
 };
 
 const TAB_IDS: TabId[] = [
@@ -56,7 +60,9 @@ const TAB_IDS: TabId[] = [
   'play',
   'review',
   'analysis',
+  'saved',
   'puzzles',
+  'rating',
   'rankings',
 ];
 
@@ -497,6 +503,24 @@ export default function App() {
             </div>
           )}
 
+          {route.tab === 'saved' && (
+            <div className="page page--saved">
+              <div className="page-heading">
+                <div>
+                  <p className="eyebrow">Analyze</p>
+                  <h1>
+                    Saved <em>games.</em>
+                  </h1>
+                  <p className="subheading">
+                    Event files: name a tournament or a match, then file finished games
+                    under it.
+                  </p>
+                </div>
+              </div>
+              <SavedGamesView onOpenGame={startGameReview} onReviewGame={startGameReview} />
+            </div>
+          )}
+
           {route.tab === 'puzzles' && (
             <div className="page page--puzzles">
               <div className="page-heading">
@@ -512,6 +536,24 @@ export default function App() {
                 </div>
               </div>
               <WoodpeckerTrainer />
+            </div>
+          )}
+
+          {route.tab === 'rating' && (
+            <div className="page page--rating">
+              <div className="page-heading">
+                <div>
+                  <p className="eyebrow">Toolkit</p>
+                  <h1>
+                    USCF <em>rating estimate.</em>
+                  </h1>
+                  <p className="subheading">
+                    Enter your rating, add the rounds, and read the result under the
+                    federation&apos;s provisional and standard formulas.
+                  </p>
+                </div>
+              </div>
+              <RatingCalculator />
             </div>
           )}
 

@@ -10,6 +10,7 @@ import SaveToFile from './play/SaveToFile';
 import { recordSyncedChange } from '../sync/outbox.ts';
 import { useStockfish, type EngineCandidate } from '../engine/useStockfish';
 import ActionSheet from './ActionSheet';
+import BoardSizeInline from './BoardSizeInline';
 import { getPlayedGame } from '../play/gameStore';
 import {
   SUMMARY_CLASSIFICATIONS,
@@ -1267,6 +1268,9 @@ export default function GameReviewDashboard({
                   >
                     ±
                   </button>
+                  {/* Size steps live on the transport row here; the floating
+                      strip under the board stands down while they are mounted. */}
+                  <BoardSizeInline />
                 </div>
               )}
         </div>

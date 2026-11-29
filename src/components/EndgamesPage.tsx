@@ -25,6 +25,7 @@ import {
   TIER_COUNT,
   readProgress,
   withMastered,
+  withModuleProgress,
   withPlacement,
   withQuizResult,
   writeProgress,
@@ -230,6 +231,19 @@ export default function EndgamesPage() {
           <EndgameTrainer
             module={module}
             tierLabel={`Tier ${tier.tier} · ${tier.name}`}
+            /* Reopening a module resumes the puzzle it was left on instead of
+               starting over; every move of the session is written through so a
+               reload or a trip to the lobby cannot lose the work. */
+            initialIndex={progress.modules[module.module_id]?.index ?? 0}
+            onProgress={(entry) =>
+              commit((previous) =>
+                withModuleProgress(previous, module.module_id, {
+                  index: entry.index,
+                  solved: entry.solved,
+                  total: entry.total,
+                }),
+              )
+            }
             /* The completion card's primary action: back to the lobby. */
             onExit={back}
             onComplete={(summary) => {

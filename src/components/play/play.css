@@ -83,6 +83,185 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
+/* ------------------------------- play hub ------------------------------- */
+
+/* The single Play tab holds four modes: a strip above the hub picks one. */
+.play-setup-page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.play-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-1);
+}
+
+.play-mode__btn {
+  flex: 1 1 auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background 150ms var(--ease);
+}
+
+.play-mode__btn:hover {
+  color: var(--text);
+}
+
+.play-mode__btn.is-active {
+  background: var(--accent-dark);
+  color: var(--accent-strong);
+}
+
+/* One clock control for every mode: a button that names the clock, and a panel
+   that lists the whole catalogue grouped by speed. The panel sits in the flow
+   (not floating) so it can never be clipped by a scrolling setup column. */
+.tc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tc-menu__trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease);
+}
+
+.tc-menu__trigger:hover {
+  border-color: var(--line-strong);
+}
+
+.tc-menu__clock {
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.tc-menu__summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-menu__caret {
+  color: var(--muted);
+  font-size: 11px;
+  transition: transform 160ms var(--ease);
+}
+
+.tc-menu__caret.is-open {
+  transform: rotate(180deg);
+}
+
+.tc-menu__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-1);
+}
+
+.tc-menu__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tc-menu__label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tc-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tc-menu__option {
+  padding: 9px 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.tc-menu__option:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.tc-menu__option.is-selected {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* Quick pairing: the clock decides the pool, so it is the one control here. */
+.online-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.online-clock__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.online-clock__actions .primary-btn {
+  flex: 1 1 auto;
+}
+
 /* Compact reminder that a clock is still running elsewhere in the section. */
 .play-live {
   display: inline-flex;
@@ -238,76 +417,6 @@
   color: var(--muted);
 }
 
-/* One row per category; three clocks each, one click each. */
-.online-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.online-group__head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.online-group__head span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--soft);
-}
-
-.online-group__head small {
-  font-size: 10.5px;
-  color: var(--muted);
-}
-
-.online-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.online-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition:
-    border-color var(--dur) var(--ease),
-    background var(--dur) var(--ease);
-}
-
-.online-tile strong {
-  font: 700 17px/1.1 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.online-tile span {
-  font-size: 10.5px;
-  text-transform: capitalize;
-  color: var(--muted);
-}
-
-.online-tile:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  background: var(--accent-dark);
-}
-
-.online-tile--custom {
-  border-style: dashed;
-}
-
 /* The placement choice, demoted to a pill until it is used once. */
 .calibration {
   position: relative;
@@ -363,6 +472,12 @@
   flex-direction: column;
   gap: 6px;
   min-height: 0;
+}
+
+/* The roster scrolls as a whole: a row or an open shelf keeps its height in a
+   short window instead of being squeezed and clipping its portraits. */
+.bot-accordion > * {
+  flex: none;
 }
 
 .bot-row {
@@ -466,6 +581,33 @@
 
 .bot-tile:hover {
   border-color: var(--line-strong);
+}
+
+/* A beaten bot keeps a quiet accent ring and a corner bead: the ladder doubles
+   as a trophy shelf. Its hover and selected states stay louder than this. */
+.bot-tile.is-beaten {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.bot-tile.is-beaten::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--panel) 85%, transparent);
+}
+
+.bot-row.is-beaten {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.bot-row.is-beaten .bot-row__count {
+  color: var(--accent);
 }
 
 .bot-tile.is-selected {
@@ -650,11 +792,17 @@
 
 @media (min-width: 1150px) {
   /* The room is a fixed-height frame: the setup card keeps its own scroll, and
-     the match card never leaves the screen. */
+     the match card never leaves the screen. One row only — both columns take
+     the room's height, so a short window scrolls the panels rather than
+     pushing the Start button below the bottom edge. */
+  .play-setup-page {
+    overflow: hidden;
+  }
+
   .play-hub {
     flex: 1 1 auto;
     min-height: 0;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .play-hub__body {
@@ -694,7 +842,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .play-hub__tab,
-  .online-tile,
   .bot-row {
     transition: none;
   }
@@ -2348,7 +2495,8 @@
 .play-history__open {
   flex: 1;
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto auto 12px;
+  /* avatar · who · rating delta · when · result · chevron */
+  grid-template-columns: 36px minmax(0, 1fr) auto auto auto 12px;
   align-items: center;
   gap: 14px;
   min-width: 0;
@@ -2794,11 +2942,16 @@
   }
 
   .play-history__open {
-    grid-template-columns: 36px minmax(0, 1fr) auto 12px;
+    grid-template-columns: 36px minmax(0, 1fr) auto auto 12px;
     grid-template-areas:
-      'avatar who result chevron'
-      'avatar when when chevron';
+      'avatar who delta result chevron'
+      'avatar when when when chevron';
     gap: 4px 12px;
+  }
+
+  .play-history__elo {
+    grid-area: delta;
+    justify-self: end;
   }
 
   .play-history__open .play-avatar {
@@ -2924,7 +3077,8 @@
       'avatar when result';
   }
 
-  .play-history__chevron {
+  .play-history__chevron,
+  .play-history__elo {
     display: none;
   }
 
@@ -4293,9 +4447,11 @@
 }
 
 .play-history__elo {
+  min-width: 34px;
   font-size: 11.5px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 /* ------------------------------------------------------------ title unlock --

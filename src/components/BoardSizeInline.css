@@ -1,0 +1,81 @@
+/* Board size controls inside the review/analysis transport bar.
+   The row is already the home of every board control, so the size steps sit at
+   its end as a small pill rather than floating under the board. */
+.board-inline {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: 4px;
+  padding: 2px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-1) 65%, transparent);
+}
+
+.board-inline__btn {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 26px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    background 160ms var(--ease);
+}
+
+.board-inline__btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.board-inline__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.board-inline__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* The lock: muted while it holds, accent-tinted while the handle is live. */
+.board-inline__btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.board-inline__btn.is-unlocked {
+  color: var(--accent);
+}
+
+.board-inline__value {
+  min-width: 34px;
+  color: var(--soft);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* While the transport carries the controls, the floating strip stands down. */
+:root[data-board-size-inline] .board-size {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-inline__btn {
+    transition: none;
+  }
+}

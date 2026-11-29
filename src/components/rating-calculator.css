@@ -1,0 +1,526 @@
+/* USCF rating estimator: the inputs and rounds on the left, the estimate
+   pinned on the right so editing a round never scrolls the answer away. */
+.uscf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.uscf__form,
+.uscf__output {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.uscf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.uscf-card h2 {
+  margin: 0;
+  font: 700 15px/1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.uscf-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.uscf-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uscf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.uscf-field > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.uscf-field input,
+.uscf-field select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.uscf-field select {
+  font-family: var(--font-sans);
+}
+
+.uscf-field input:focus-visible,
+.uscf-field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.uscf-field small {
+  font-size: 10.8px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.uscf-info {
+  color: var(--muted);
+  font-size: 11px;
+  cursor: help;
+}
+
+.uscf-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Bonus eligibility: a real checkbox under a drawn box, so keyboard and touch
+   both work while the row keeps the card's rhythm. */
+.uscf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.uscf-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.uscf-toggle__box {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-deep);
+  transition:
+    background 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.uscf-toggle__box::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--accent-strong);
+  border-bottom: 2px solid var(--accent-strong);
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  transition: transform 150ms var(--ease);
+}
+
+.uscf-toggle input:checked + .uscf-toggle__box {
+  border-color: var(--accent);
+  background: var(--accent-dark);
+}
+
+.uscf-toggle input:checked + .uscf-toggle__box::after {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+
+.uscf-toggle input:focus-visible + .uscf-toggle__box {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.uscf-toggle__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Rounds: number, opponent, result, remove — one line per round. */
+.uscf-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uscf-round {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) minmax(0, 0.8fr) 30px;
+  gap: 8px;
+  align-items: center;
+}
+
+.uscf-round__number {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-align: right;
+}
+
+.uscf-field--inline {
+  gap: 0;
+}
+
+.uscf-field--result select {
+  cursor: pointer;
+}
+
+.uscf-round__remove {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background 150ms var(--ease);
+}
+
+.uscf-round__remove:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.uscf-round__remove:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The answer: one big number, then the arithmetic behind it. */
+.uscf-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      120% 140% at 100% 0%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 60%
+    ),
+    var(--surface-1);
+}
+
+.uscf-hero__label {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.uscf-hero__rating {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(38px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.uscf-hero__change {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.uscf-hero__change.is-up,
+.uscf-breakdown dd.is-up {
+  color: #2f9e5f;
+}
+
+.uscf-hero__change.is-down {
+  color: #cf4646;
+}
+
+.uscf-hero__note {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.uscf-breakdown dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.uscf-breakdown dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.uscf-breakdown dl > div:last-child {
+  border-bottom: 0;
+}
+
+.uscf-breakdown dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.uscf-breakdown dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* Saving a prediction: the name field rides on the hero, the shelf of saved
+   events sits under the rounds. */
+.uscf-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.uscf-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.uscf-save__input {
+  flex: 1 1 150px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-deep);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.uscf-save__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.uscf-saved {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uscf-saved__count {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.uscf-saved__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.uscf-saved__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.uscf-saved__name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uscf-saved__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.uscf-saved__action {
+  flex: none;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease),
+    background 150ms var(--ease);
+}
+
+.uscf-saved__action:hover {
+  background: var(--surface-1);
+  color: var(--text);
+}
+
+.uscf-saved__action--danger:hover,
+.uscf-saved__action.is-confirming {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Norm tracker: three thresholds, each met, short by a number, or still
+   waiting for its fourth round. */
+.uscf-norms__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uscf-norm {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.uscf-norm:last-child {
+  border-bottom: 0;
+}
+
+.uscf-norm__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.uscf-norm__name small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.uscf-norm__status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.uscf-norm.is-met .uscf-norm__status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #2f9e5f 16%, transparent);
+  color: #2f9e5f;
+  font-weight: 600;
+}
+
+.uscf-norm.is-short .uscf-norm__status {
+  color: #cf4646;
+}
+
+.uscf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .uscf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Phones read the answer first, then the form that produced it. */
+  .uscf__output {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .uscf-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uscf-round {
+    grid-template-columns: 18px minmax(0, 1fr) 30px;
+  }
+
+  .uscf-field--result {
+    grid-column: 2 / 3;
+  }
+
+  .uscf-round__remove {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uscf-toggle__box,
+  .uscf-toggle__box::after,
+  .uscf-round__remove {
+    transition: none;
+  }
+}

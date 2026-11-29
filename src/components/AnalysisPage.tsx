@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { Chess, type Move } from 'chess.js';
 import { BoardSlot } from '../board/PersistentBoard';
 import ShareSheet from './ShareSheet';
+import BoardSizeInline from './BoardSizeInline';
 import SaveToFile from './play/SaveToFile';
 import { saveAnalysisLine } from '../play/saveToFiles.ts';
 import { START_FEN } from './ChessBoardWrapper';
@@ -594,6 +595,9 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
             >
               ⇅
             </button>
+            {/* Size steps live on the transport row here; the floating strip
+                under the board stands down while they are mounted. */}
+            <BoardSizeInline />
           </div>
         </div>
       </div>

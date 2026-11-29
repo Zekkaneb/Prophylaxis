@@ -725,6 +725,18 @@
   line-height: 1;
 }
 
+/* The one transport button with words in it. Every other button is a fixed
+   36px square, which clipped this label and pushed it into the flip button
+   beside it; this one grows to its label instead. */
+.gr-nav .button.gr-nav__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
 .gr-nav__flip {
   margin-left: 8px;
 }
