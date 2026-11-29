@@ -124,6 +124,41 @@ function controlId(control: PvpTimeControl): string {
   return control.untimed ? 'unlimited' : `${control.initialSeconds / 60}+${control.bonusSeconds}`;
 }
 
+/**
+ * True when an `invoke` failed because the function is not deployed at all.
+ *
+ * The gateway answers 404 `NOT_FOUND` for a name no deployment matches, which
+ * is a different thing from a function that ran and refused the request.
+ */
+function isMissingFunction(error: unknown): boolean {
+  const context = (error as { context?: { status?: number } } | null)?.context;
+  if (context?.status === 404) return true;
+  const message = (error as { message?: unknown } | null)?.message;
+  return typeof message === 'string' && /not found/i.test(message);
+}
+
+/**
+ * Is `game-move` reachable?
+ *
+ * `create_game` and `join_game` live in Postgres, so a room can be seated on a
+ * project where the Edge Function was never deployed — and then no move can
+ * ever be played, because the function is what writes and broadcasts it. One
+ * cheap call with an empty body answers that before a board is opened: a
+ * deployed function refuses the body (400), a missing one is a 404.
+ *
+ * A network failure answers true: that is an outage, and the room's own
+ * connection state reports it rather than this probe guessing.
+ */
+async function probeGameServer(): Promise<boolean> {
+  if (!syncConfigured || !supabase) return false;
+  try {
+    const { error } = await supabase.functions.invoke('game-move', { body: {} });
+    return !error || !isMissingFunction(error);
+  } catch {
+    return true;
+  }
+}
+
 export interface OnlineRoomApi extends PvpRoomState {
   /** `code` opens a room matchmaking already put this player in. */
   create: (control: PvpTimeControl, identity: PvpIdentity, code?: string) => void;
@@ -294,6 +329,14 @@ export function useOnlineRoom(): OnlineRoomApi {
       });
 
       void (async () => {
+        /* Seating succeeds without the function, so a room that can never
+           progress would otherwise look healthy until the first move fails. */
+        if (!(await probeGameServer())) {
+          if (token !== openToken.current) return;
+          setState((current) => ({ ...current, status: 'error', error: GAME_SERVER_MISSING }));
+          return;
+        }
+
         const seat = await seatRoom(code, role, control);
         if (token !== openToken.current) return;
         if (!seat.gameId) {
@@ -476,6 +519,12 @@ export function useOnlineRoom(): OnlineRoomApi {
       })
       .then(({ error }) => {
         if (!error) return;
+        /* A missing deployment is not a rejected move; saying so is the only
+           thing that helps here, since no move will ever be accepted. */
+        if (isMissingFunction(error)) {
+          setState((current) => ({ ...current, error: GAME_SERVER_MISSING }));
+          return;
+        }
         setState((current) => ({
           ...current,
           error: 'The server did not accept that move. Reloading the position…',
