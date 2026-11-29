@@ -1,6 +1,6 @@
 import { playerDisplayName, type PlayerProfile } from '../profile/playerProfile.ts';
+import { uploadAvatar } from '../profile/avatar.ts';
 import { supabase, syncConfigured } from './client.ts';
-import { loadRatings } from '../play/ratingStore.ts';
 import { RATING_CATEGORIES, type RatingCategory } from '../play/customRating.ts';
 
 /**
@@ -20,7 +20,7 @@ export interface PublicProfile {
 }
 
 export const ONLINE_SETUP_MISSING =
-  'Online play is not installed on this account yet. Run the SQL files in supabase/migrations (0007 onward) in the Supabase SQL editor, then reload.';
+  'Online play is not installed on this account yet. Run the SQL files in supabase/migrations (0013 onward) in the Supabase SQL editor, then reload.';
 
 /** Missing table, missing function, or a stale PostgREST schema cache. */
 export function readableBackendError(message: string): string {
@@ -28,13 +28,15 @@ export function readableBackendError(message: string): string {
      whose tables were made by a role outside its default privileges answers
      every request with this. */
   if (/permission denied/i.test(message)) {
-    return 'The database has not granted the online tables to signed-in players yet. Run supabase/migrations/0008_online_play_grants.sql in the Supabase SQL editor, then reload.';
+    return 'The database has not granted the online tables to signed-in players yet. Run supabase/migrations/0008_online_play_grants.sql and 0013_harden_profiles_and_sync.sql in the Supabase SQL editor, then reload.';
   }
   if (
     /schema cache/i.test(message) ||
     /relation .* does not exist/i.test(message) ||
     /does not exist/i.test(message) ||
-    /find_match|cancel_match/i.test(message)
+    /find_match|cancel_match|publish_profile|accept_friend_request|create_game|join_game/i.test(
+      message,
+    )
   ) {
     return ONLINE_SETUP_MISSING;
   }
@@ -54,11 +56,18 @@ export async function currentUserId(): Promise<string | null> {
 /**
  * Mirrors the local profile into its public row.
  *
+ * The row itself is no longer writable by a client (migration 0013):
+ * `publish_profile` takes the name, flag and picture, and copies every rating
+ * from `player_ratings`, which only the game server writes. That is why no
+ * rating is passed here — a request body can no longer be the source of a
+ * number on the leaderboard.
+ *
+ * The picture is uploaded first. It is a 256px JPEG data URL in the local
+ * profile; the `upload-avatar` function stores it in the `avatars` bucket and
+ * answers with the CDN URL this row holds instead.
+ *
  * Best effort: a player who never opens a friends or online screen should not
  * be shown an error about a table they have not used yet.
- *
- * The four category ratings travel with the name and flag: the leaderboard
- * filters by time control, and the row is the only place it can read them.
  */
 export async function publishPublicProfile(profile: PlayerProfile): Promise<string | null> {
   if (!syncConfigured || !supabase) return null;
@@ -66,32 +75,12 @@ export async function publishPublicProfile(profile: PlayerProfile): Promise<stri
   if (!userId) return null;
 
   try {
-    const ratings = await loadRatings();
-    const { error } = await supabase.from('profiles').upsert(
-      {
-        user_id: userId,
-        display_name: playerDisplayName(profile),
-        elo: profile.elo,
-        country: profile.country ?? null,
-        bullet: ratings.bullet?.rating ?? null,
-        blitz: ratings.blitz?.rating ?? null,
-        rapid: ratings.rapid?.rating ?? null,
-        classical: ratings.classical?.rating ?? null,
-        bullet_delta: ratings.bullet?.last_delta ?? null,
-        blitz_delta: ratings.blitz?.last_delta ?? null,
-        rapid_delta: ratings.rapid?.last_delta ?? null,
-        classical_delta: ratings.classical?.last_delta ?? null,
-        /* The picture and the trend the ranked row draws. Published from the
-           same local rows, so the board never shows a stale shape. */
-        avatar: profile.avatar ?? null,
-        bullet_history: ratings.bullet?.history ?? null,
-        blitz_history: ratings.blitz?.history ?? null,
-        rapid_history: ratings.rapid?.history ?? null,
-        classical_history: ratings.classical?.history ?? null,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'user_id' },
-    );
+    const avatar = profile.avatar ? await uploadAvatar(profile.avatar) : null;
+    const { error } = await supabase.rpc('publish_profile', {
+      p_display_name: playerDisplayName(profile),
+      p_country: profile.country ?? null,
+      p_avatar: avatar,
+    });
     return error ? readableBackendError(error.message) : null;
   } catch {
     return ONLINE_SETUP_MISSING;

@@ -129,6 +129,41 @@ async function writeRow(row: UserRatingRow): Promise<void> {
   await recordSyncedChange('user_ratings', row.category, false);
 }
 
+/**
+ * Writes the rating the game server paid, without recomputing it.
+ *
+ * Online PvP no longer calls `applyRatedGame`: the server owns that result
+ * (`finish_game` in migration 0015) and broadcasts the new rating and delta.
+ * This mirrors the authoritative number into the local rows so the dashboard,
+ * the rating card and the ladder all print the same figure. It is still a
+ * *display* copy — nothing here is published to `profiles` except through
+ * `publish_profile`, which reads the server's `player_ratings`.
+ */
+export async function applyServerRating(input: {
+  category: RatingCategory;
+  rating: number;
+  delta: number;
+}): Promise<UserRatingRow> {
+  const existing = await db.user_ratings.get(input.category);
+  const rating = Math.round(input.rating);
+  const history = [...(existing?.history ?? [input.rating]), rating].slice(-HISTORY_POINTS);
+  const row: UserRatingRow = {
+    category: input.category,
+    rating,
+    peak: Math.max(existing?.peak ?? rating, rating),
+    floor: existing?.floor ?? 0,
+    streak: existing?.streak ?? 0,
+    games_played: (existing?.games_played ?? 0) + 1,
+    norm_games: existing?.norm_games,
+    last_delta: Math.round(input.delta),
+    history,
+    updated_at: Date.now(),
+  };
+  await writeRow(row);
+  notify();
+  return row;
+}
+
 export interface RatedGameInput {
   category: RatingCategory;
   opponentRating: number;

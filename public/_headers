@@ -1,0 +1,30 @@
+# Security headers for the static host.
+#
+# This file is the Netlify / Cloudflare Pages format. Vercel reads `vercel.json`
+# instead, and an nginx host needs the same directives as `add_header`. The
+# policy itself is what matters; only the container changes.
+#
+# What it fixes:
+#   * `script-src 'self'` — no injected <script>, no eval, no third-party JS.
+#     The theme bootstrap that used to be inline now lives in theme-init.js.
+#   * `connect-src` — the Supabase REST/Realtime origins and nothing else.
+#   * `frame-ancestors 'none'` + X-Frame-Options — the app cannot be framed for
+#     clickjacking on the account or resign buttons.
+#   * `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`.
+#
+# `style-src 'unsafe-inline'` stays because React writes `style` attributes;
+# it is a style-injection concession, not a script one.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# The theme bootstrap is content-addressed by name and small; it may be cached
+# like any other asset, but a stale copy must never outlive a rename.
+/theme-init.js
+  Cache-Control: public, max-age=3600

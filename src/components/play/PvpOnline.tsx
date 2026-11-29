@@ -20,8 +20,7 @@ import { PvpGameView } from './PvpGameView';
 import { playerDisplayName } from '../../profile/playerProfile.ts';
 import { usePlayerProfile } from '../../profile/usePlayerProfile.ts';
 import { useTitleState } from '../../play/titleStore.ts';
-import { ratingForSeconds, useRatingsMap } from '../../play/ratingStore.ts';
-import { applyRatedGame } from '../../play/ratingStore.ts';
+import { applyServerRating, ratingForSeconds, useRatingsMap } from '../../play/ratingStore.ts';
 import { categoryForSeconds } from '../../play/customRating.ts';
 
 /**
@@ -157,7 +156,12 @@ export function PvpOnlineLobby({
 
   useEffect(() => {
     const code = room.code;
-    if (!code || room.role !== 'host' || hostCode || joinCode || !controlKey) return;
+    /* `room.gameId` is the seat: the room must not be listed until the server
+       has created it, or a quick-pair guest can be handed a code whose game
+       row does not exist yet and `join_game` would refuse. */
+    if (!code || !room.gameId || room.role !== 'host' || hostCode || joinCode || !controlKey) {
+      return;
+    }
     if (room.opponentHere) {
       void withdrawRoom(code);
       return;
@@ -170,7 +174,7 @@ export function PvpOnlineLobby({
       window.clearInterval(timer);
       void withdrawRoom(code);
     };
-  }, [room.code, room.role, room.opponentHere, controlKey, hostCode, joinCode]);
+  }, [room.code, room.gameId, room.role, room.opponentHere, controlKey, hostCode, joinCode]);
 
   const [noHost, setNoHost] = useState(false);
   useEffect(() => {
@@ -514,30 +518,39 @@ export function PvpOnlineRoom({
     [ownerSide, room.onMove],
   );
 
-  /* One rating change per finished game, on each side's own ladder. The key
-     includes the start time so a rematch is a different game, and restoring a
-     finished game after a rejoin does not pay twice. */
+  /* The server pays the rating (`finish_game`), so this screen no longer calls
+     `applyRatedGame`: it adopts the result the game-move function broadcast,
+     ends the board from the authoritative snapshot if the local one has not
+     noticed, and mirrors the paid number into the local rows for display.
+
+     The key is the room plus the server's start time, so a rejoin or a repeated
+     broadcast cannot count the same game twice. */
   const ratedRef = useRef<string | null>(null);
   const [ratingMove, setRatingMove] = useState<{ delta: number; after: number } | null>(null);
   useEffect(() => {
-    const finished = game.state.status === 'finished' && game.state.result;
-    if (!finished || control.untimed) return;
-    const key = `${room.code}:${game.state.startedAt}`;
-    if (ratedRef.current === key) return;
-    ratedRef.current = key;
-    setRatingMove(null);
-
-    const whiteWon = game.state.result === '1-0';
-    void applyRatedGame({
-      category: categoryForSeconds(control.initialSeconds),
-      opponentRating: room.opponent?.elo || 1200,
-      score: game.state.result === '1/2-1/2' ? 0.5 : whiteWon === (ownerSide === 'w') ? 1 : 0,
-    }).then((move) => {
-      if (move) {
-        setRatingMove({ delta: Math.round(move.outcome.delta), after: Math.round(move.after.rating) });
+    if (control.untimed) return;
+    return room.onResult((payload) => {
+      const current = gameRef.current;
+      if (payload.snapshot.status === 'finished' && current.state.status !== 'finished') {
+        current.restore(payload.snapshot);
       }
+
+      const side = ownerSide === 'w' ? payload.ratings?.white : payload.ratings?.black;
+      if (!side || typeof side.after !== 'number') return;
+
+      const key = `${room.code}:${payload.snapshot.startedAt}`;
+      if (ratedRef.current === key) return;
+      ratedRef.current = key;
+
+      const delta = typeof side.delta === 'number' ? side.delta : 0;
+      setRatingMove({ delta, after: side.after });
+      void applyServerRating({
+        category: categoryForSeconds(control.initialSeconds),
+        rating: side.after,
+        delta,
+      });
     });
-  }, [game.state, control, ownerSide, room.code, room.opponent]);
+  }, [room.onResult, room.code, ownerSide, control.initialSeconds, control.untimed]);
 
   /* A finished game has nothing left to rejoin. */
   useEffect(() => {
@@ -607,6 +620,19 @@ export function PvpOnlineRoom({
       .then(() => setSavedGameId(record.game_id))
       .catch(() => setSaveError('This game could not be saved to your history.'));
   }, [game.state, control, ownerSide, profile, room.code, room.opponent, ownRating]);
+
+  /* A local flag is only this client's reading of the clock. Tell the server,
+     which re-checks it before ending the game and paying the result. Fires once
+     per flagged game: the finished state does not change again. */
+  const flaggedRef = useRef<string | null>(null);
+  useEffect(() => {
+    const state = game.state;
+    if (state.status !== 'finished' || state.reason !== 'timeout') return;
+    const key = `${room.code}:${state.startedAt}`;
+    if (flaggedRef.current === key) return;
+    flaggedRef.current = key;
+    room.sendFlag(state.flaggedColor ?? (state.result === '1-0' ? 'b' : 'w'));
+  }, [game.state, room.code, room.sendFlag]);
 
   /* Only the side that owns it may resign, and the other client is told. */
   useEffect(

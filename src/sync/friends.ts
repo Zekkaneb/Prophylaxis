@@ -86,10 +86,9 @@ export async function respondToRequest(
     return error ? readableBackendError(error.message) : null;
   }
 
-  const { error } = await supabase
-    .from('friendships')
-    .update({ status: 'accepted', responded_at: new Date().toISOString() })
-    .eq('id', id);
+  /* `friendships` has no UPDATE grant any more (migration 0013): the answer is
+     "accept my pending request", checked server-side against the addressee. */
+  const { error } = await supabase.rpc('accept_friend_request', { p_id: id });
 
   return error ? readableBackendError(error.message) : null;
 }

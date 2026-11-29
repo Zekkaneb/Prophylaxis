@@ -6,28 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#121214" id="theme-color" />
     <title>Prophylaxis</title>
-    <script>
-      /* Resolve the saved theme before first paint so the page never flashes
-         the wrong ground. Mirrors readAppearance() in ThemeProvider. */
-      (function () {
-        var root = document.documentElement;
-        try {
-          var raw = localStorage.getItem('chess-trainer.appearance.v1');
-          var saved = raw ? JSON.parse(raw) : {};
-          var mode = saved.mode === 'light' || saved.mode === 'system' ? saved.mode : 'dark';
-          if (mode === 'system') {
-            mode = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          }
-          root.dataset.theme = mode;
-          if (['gold', 'sage', 'azure', 'rose'].indexOf(saved.accent) >= 0) {
-            root.dataset.accent = saved.accent;
-          }
-          root.style.colorScheme = mode;
-        } catch (error) {
-          root.dataset.theme = 'dark';
-        }
-      })();
-    </script>
+    <!-- A static file, not an inline script, so the CSP can say script-src 'self'. -->
+    <script src="/theme-init.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

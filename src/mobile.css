@@ -74,6 +74,16 @@
     padding-inline: 10px;
   }
 
+  /* `backdrop-filter` turns the bar into the containing block for every fixed
+     child, which would trap the account panel and its scrim inside the 118px
+     app bar. An opaque bar keeps them anchored to the window, and the phone
+     bar sits over scrolling content anyway. */
+  .sidenav,
+  .sidenav.is-collapsed {
+    backdrop-filter: none;
+    background: var(--panel);
+  }
+
   /* Brand and settings sit together on the left; the search field takes the
      rest of the row. `flex-start` (not the desk's `space-between`) keeps the
      settings button out from under the account pill. */
@@ -118,9 +128,27 @@
   /* Two rows on a phone: search (with brand and settings), then the rooms. The
      four utility actions left the bar — sound, theme and premoves live in
      Settings, export/import in its "Your data" section — because a third row
-     of 44px icons cost the puzzle board a tenth of the screen. */
+     of 44px icons cost the puzzle board a tenth of the screen.
+
+     The account is the one footer row that stays: sign-in and the player card
+     have no other door, and a single 44px face fits on the search row after
+     the field instead of costing a row of its own. */
   .sidenav .sidebar-bottom {
+    order: 1;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+  }
+
+  .sidenav .sidenav__utilities {
     display: none;
+  }
+
+  .sidenav .sidenav__profile,
+  .sidenav .sidebar-bottom .account-corner--rail {
+    width: auto;
   }
 
   /* The mark alone: the wordmark is the one thing the bar can spare. */
@@ -151,18 +179,6 @@
      claim the rest of the first row. */
   .sidenav__spacer {
     display: none;
-  }
-
-  .sidenav .sidebar-bottom {
-    order: 3;
-    /* Its own line, gathered at the right edge, under the account pill rather
-       than colliding with it. */
-    flex: 1 0 100%;
-    flex-direction: row;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 4px;
-    margin: 2px 0 0;
   }
 
   /* 44px: the smallest region a thumb can be expected to hit first time. */

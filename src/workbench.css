@@ -31,6 +31,19 @@
   overscroll-behavior: contain;
 }
 
+/* Above the stacked layout the main region is the page's scroller, so the
+   document must not be one as well. A fractional viewport height — browser
+   zoom, or Windows display scaling — otherwise lets the page overflow by a
+   sub-pixel and paints a second scrollbar beside the main region's own, which
+   is what made the rating calculator look like it had two. */
+@media (min-width: 1150px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
 .app-shell--locked .app-main {
   overflow: hidden;
 }

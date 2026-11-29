@@ -4,16 +4,21 @@ import type { PlayColor, ResultReason } from './types.ts';
 import type { PvpTimeControl } from './pvp.ts';
 
 /**
- * Online PvP over a Supabase Realtime broadcast channel.
+ * Online PvP over a private Supabase Realtime channel.
  *
- * No table and no migration: a room is a channel name (`pvp:<code>`) and the
- * two clients exchange moves, clocks and resignations on it. The move itself is
- * authoritative because it carries the whole payload — the position after the
- * move and both clocks as the mover saw them — so a client that reconnects
- * mid-game can be brought up to date from one message.
+ * The room is a row now (`games` + `game_members`), not just a channel name:
+ * the channel `pvp:<code>` is private, and the policy on `realtime.messages`
+ * lets only the two seated accounts read or write it (migration 0014).
  *
- * Presence carries who is in the room, which side they took (host is White,
- * guest is Black) and the name and rating each seat is shown under.
+ * Moves are not sent by the players. `sendMove` posts to the `game-move` Edge
+ * Function, which validates the move with chess.js, deducts the clock from the
+ * server's `last_move_at`, writes the position and *then* broadcasts it to the
+ * room. `onMove` therefore only ever receives moves the server accepted, and a
+ * `resign` packet always comes from the function, never from the opponent's
+ * browser.
+ *
+ * Presence carries who is in the room and the name each seat is shown under.
+ * Nothing in it is authoritative: ratings come from the server's own record.
  */
 
 export interface PvpIdentity {
@@ -59,6 +64,24 @@ export interface PvpMovePayload {
   color: PlayColor;
 }
 
+/** One seat's rating move, as the server paid it. */
+export interface PvpRatingMove {
+  before: number | null;
+  after: number | null;
+  delta: number | null;
+}
+
+/** The authoritative end of a game, broadcast by the game-move function. */
+export interface PvpServerResult {
+  result: '1-0' | '0-1' | '1/2-1/2' | null;
+  reason: ResultReason | null;
+  snapshot: PvpSnapshot;
+  ratings?: {
+    white?: PvpRatingMove | null;
+    black?: PvpRatingMove | null;
+  } | null;
+}
+
 export type RoomStatus = 'idle' | 'connecting' | 'waiting' | 'ready' | 'error' | 'closed';
 
 export interface PvpRoomState {
@@ -70,6 +93,8 @@ export interface PvpRoomState {
   opponentHere: boolean;
   /** The other seat's name and rating, once it has announced them. */
   opponent: PvpIdentity | null;
+  /** The `games` row this room is playing. Null until the seat is created. */
+  gameId: string | null;
 }
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -80,6 +105,25 @@ export function newRoomCode(): string {
   return Array.from(bytes, (byte) => CODE_ALPHABET[byte % CODE_ALPHABET.length]).join('');
 }
 
+const GAME_SERVER_MISSING =
+  'The game server is not deployed on this account yet. Run supabase/migrations (0013 onward), then deploy the game-move function.';
+
+/** PostgREST answers "could not find the function" until the migration ran. */
+function readableRoomError(message: string): string {
+  if (/create_game|join_game|schema cache|could not find the function/i.test(message)) {
+    return GAME_SERVER_MISSING;
+  }
+  if (/requires an authenticated user/i.test(message)) {
+    return 'Online rooms need an account. Sign in from the account menu, then try again.';
+  }
+  return message;
+}
+
+/** What `finish_game`/`create_game` store as the control id. */
+function controlId(control: PvpTimeControl): string {
+  return control.untimed ? 'unlimited' : `${control.initialSeconds / 60}+${control.bonusSeconds}`;
+}
+
 export interface OnlineRoomApi extends PvpRoomState {
   /** `code` opens a room matchmaking already put this player in. */
   create: (control: PvpTimeControl, identity: PvpIdentity, code?: string) => void;
@@ -87,9 +131,14 @@ export interface OnlineRoomApi extends PvpRoomState {
   leave: () => void;
   sendMove: (payload: PvpMovePayload) => void;
   onMove: (handler: (payload: PvpMovePayload) => void) => () => void;
-  /** Only ever called for this screen's own side. */
+  /** Only ever called for this screen's own side; the server decides the result. */
   sendResign: (color: PlayColor) => void;
   onResign: (handler: (color: PlayColor) => void) => () => void;
+  /**
+   * Reports a fallen flag. The server verifies the flagged clock itself — this
+   * is a notification, not a result.
+   */
+  sendFlag: (color: PlayColor) => void;
   /** "Start" carries the time control, so both clients begin on the same one. */
   sendStart: (control: PvpTimeControl) => void;
   onStart: (handler: (control: PvpTimeControl) => void) => () => void;
@@ -97,6 +146,8 @@ export interface OnlineRoomApi extends PvpRoomState {
   requestSnapshot: () => void;
   sendSnapshot: (snapshot: PvpSnapshot) => void;
   onSnapshot: (handler: (snapshot: PvpSnapshot) => void) => () => void;
+  /** The verified end of the game, with the rating the server paid each side. */
+  onResult: (handler: (result: PvpServerResult) => void) => () => void;
   /**
    * The game as it stands, for answering a rejoin. The board registers this so
    * the channel can reply without holding any game state itself.
@@ -124,6 +175,46 @@ function send(channel: RoomChannel, message: BroadcastMessage): void {
   void channel.send(message).catch(() => {});
 }
 
+/**
+ * Creates or joins the `games` row this room plays in.
+ *
+ * This has to happen before subscribing: the policy on `realtime.messages`
+ * asks `game_members`, so a client with no seat would be refused.
+ */
+async function seatRoom(
+  code: string,
+  role: 'host' | 'guest',
+  control: PvpTimeControl,
+): Promise<{ gameId: string | null; error: string | null }> {
+  if (!syncConfigured || !supabase) {
+    return { gameId: null, error: GAME_SERVER_MISSING };
+  }
+
+  const initialMs = control.untimed ? 0 : Math.max(0, Math.round(control.initialSeconds * 1000));
+  const incrementMs = control.untimed ? 0 : Math.max(0, Math.round(control.bonusSeconds * 1000));
+
+  try {
+    const { data, error } =
+      role === 'host'
+        ? await supabase.rpc('create_game', {
+            p_code: code,
+            p_control: controlId(control),
+            p_initial_ms: initialMs,
+            p_increment_ms: incrementMs,
+            p_rated: !control.untimed,
+          })
+        : await supabase.rpc('join_game', { p_code: code });
+
+    if (error) return { gameId: null, error: readableRoomError(error.message) };
+    return { gameId: typeof data === 'string' ? data : null, error: null };
+  } catch (cause) {
+    return {
+      gameId: null,
+      error: cause instanceof Error ? readableRoomError(cause.message) : GAME_SERVER_MISSING,
+    };
+  }
+}
+
 export function useOnlineRoom(): OnlineRoomApi {
   const [state, setState] = useState<PvpRoomState>({
     code: null,
@@ -132,18 +223,26 @@ export function useOnlineRoom(): OnlineRoomApi {
     error: null,
     opponentHere: false,
     opponent: null,
+    gameId: null,
   });
 
-  const channelRef = useRef<ReturnType<NonNullable<typeof supabase>['channel']> | null>(null);
+  const channelRef = useRef<RoomChannel | null>(null);
+  const gameIdRef = useRef<string | null>(null);
+  /* Incremented on every open/leave: an in-flight seat request must not open a
+     channel for a room the player already left. */
+  const openToken = useRef(0);
   const moveHandlers = useRef(new Set<(payload: PvpMovePayload) => void>());
   const resignHandlers = useRef(new Set<(color: PlayColor) => void>());
   const startHandlers = useRef(new Set<(control: PvpTimeControl) => void>());
   const snapshotHandlers = useRef(new Set<(snapshot: PvpSnapshot) => void>());
+  const resultHandlers = useRef(new Set<(result: PvpServerResult) => void>());
   const snapshotProvider = useRef<(() => PvpSnapshot | null) | null>(null);
 
   const leave = useCallback(() => {
+    openToken.current += 1;
     const channel = channelRef.current;
     channelRef.current = null;
+    gameIdRef.current = null;
     if (channel) void supabase?.removeChannel(channel).catch(() => {});
     setState({
       code: null,
@@ -152,6 +251,7 @@ export function useOnlineRoom(): OnlineRoomApi {
       error: null,
       opponentHere: false,
       opponent: null,
+      gameId: null,
     });
   }, []);
 
@@ -167,15 +267,21 @@ export function useOnlineRoom(): OnlineRoomApi {
           error: 'Online play needs the app’s hosted backend, which this build does not have.',
           opponentHere: false,
           opponent: null,
+          gameId: null,
         });
         return;
       }
+
+      const client = supabase;
 
       /* Creating a room while another one is open replaces the channel; the
          old one has to be removed or it keeps receiving (and tracking
          presence) in the background. */
       const previous = channelRef.current;
-      if (previous) void supabase.removeChannel(previous).catch(() => {});
+      if (previous) void client.removeChannel(previous).catch(() => {});
+      channelRef.current = null;
+      gameIdRef.current = null;
+      const token = ++openToken.current;
 
       setState({
         code,
@@ -184,78 +290,117 @@ export function useOnlineRoom(): OnlineRoomApi {
         error: null,
         opponentHere: false,
         opponent: null,
+        gameId: null,
       });
 
-      const channel = supabase.channel(`pvp:${code}`, {
-        config: { broadcast: { self: false }, presence: { key: role } },
-      });
-      channelRef.current = channel;
-
-      channel.on('broadcast', { event: 'move' }, (message) => {
-        const payload = (message as { payload?: PvpMovePayload }).payload;
-        if (!payload) return;
-        for (const handler of moveHandlers.current) handler(payload);
-      });
-
-      channel.on('broadcast', { event: 'resign' }, (message) => {
-        const color = (message as { payload?: { color?: PlayColor } }).payload?.color;
-        if (color !== 'w' && color !== 'b') return;
-        for (const handler of resignHandlers.current) handler(color);
-      });
-
-      channel.on('broadcast', { event: 'start' }, (message) => {
-        const control = (message as { payload?: { control?: PvpTimeControl } }).payload?.control;
-        if (!control) return;
-        for (const handler of startHandlers.current) handler(control);
-      });
-
-      channel.on('broadcast', { event: 'state' }, (message) => {
-        const snapshot = (message as { payload?: PvpSnapshot }).payload;
-        if (!snapshot || !Array.isArray(snapshot.sans)) return;
-        for (const handler of snapshotHandlers.current) handler(snapshot);
-      });
-
-      /* The seat that has been in the room all along answers with the game. */
-      channel.on('broadcast', { event: 'state-request' }, () => {
-        const ask = snapshotProvider.current;
-        if (!ask) return;
-        const snapshot = ask();
-        if (!snapshot) return;
-        send(channel, { type: 'broadcast', event: 'state', payload: snapshot });
-      });
-
-      channel.on('presence', { event: 'sync' }, () => {
-        const states = channel.presenceState() as Record<
-          string,
-          Array<{ identity?: PvpIdentity }>
-        >;
-        const others = Object.entries(states)
-          .filter(([key]) => key !== role)
-          .flatMap(([, entries]) => entries);
-        const opponent = others.find((entry) => entry.identity)?.identity ?? null;
-        setState((current) => ({
-          ...current,
-          opponentHere: others.length > 0,
-          opponent,
-          status: others.length > 0 ? 'ready' : 'waiting',
-        }));
-      });
-
-      channel.subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
-          void channel.track({ role, control, identity }).catch(() => {});
-          setState((current) => ({
-            ...current,
-            status: current.opponentHere ? 'ready' : 'waiting',
-          }));
-        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+      void (async () => {
+        const seat = await seatRoom(code, role, control);
+        if (token !== openToken.current) return;
+        if (!seat.gameId) {
           setState((current) => ({
             ...current,
             status: 'error',
-            error: 'The room could not be reached. Check the connection and try again.',
+            error: seat.error ?? GAME_SERVER_MISSING,
           }));
+          return;
         }
-      });
+        gameIdRef.current = seat.gameId;
+
+        /* A private channel authorizes the socket with the account's JWT. */
+        try {
+          const { data } = await client.auth.getSession();
+          if (data.session?.access_token) {
+            await client.realtime.setAuth(data.session.access_token);
+          }
+        } catch {
+          /* The subscribe below reports the failure. */
+        }
+        if (token !== openToken.current) return;
+
+        const channel = client.channel(`pvp:${code}`, {
+          config: {
+            private: true,
+            broadcast: { self: false },
+            presence: { key: role },
+          },
+        });
+        channelRef.current = channel;
+
+        channel.on('broadcast', { event: 'move' }, (message) => {
+          const payload = (message as { payload?: PvpMovePayload }).payload;
+          if (!payload) return;
+          for (const handler of moveHandlers.current) handler(payload);
+        });
+
+        channel.on('broadcast', { event: 'resign' }, (message) => {
+          const color = (message as { payload?: { color?: PlayColor } }).payload?.color;
+          if (color !== 'w' && color !== 'b') return;
+          for (const handler of resignHandlers.current) handler(color);
+        });
+
+        channel.on('broadcast', { event: 'start' }, (message) => {
+          const control = (message as { payload?: { control?: PvpTimeControl } }).payload?.control;
+          if (!control) return;
+          for (const handler of startHandlers.current) handler(control);
+        });
+
+        channel.on('broadcast', { event: 'state' }, (message) => {
+          const snapshot = (message as { payload?: PvpSnapshot }).payload;
+          if (!snapshot || !Array.isArray(snapshot.sans)) return;
+          for (const handler of snapshotHandlers.current) handler(snapshot);
+        });
+
+        /* The authoritative end of the game, only ever sent by game-move. */
+        channel.on('broadcast', { event: 'result' }, (message) => {
+          const result = (message as { payload?: PvpServerResult }).payload;
+          if (!result || !result.snapshot) return;
+          for (const handler of resultHandlers.current) handler(result);
+        });
+
+        /* The seat that has been in the room all along answers with the game. */
+        channel.on('broadcast', { event: 'state-request' }, () => {
+          const ask = snapshotProvider.current;
+          if (!ask) return;
+          const snapshot = ask();
+          if (!snapshot) return;
+          send(channel, { type: 'broadcast', event: 'state', payload: snapshot });
+        });
+
+        channel.on('presence', { event: 'sync' }, () => {
+          const states = channel.presenceState() as Record<
+            string,
+            Array<{ identity?: PvpIdentity }>
+          >;
+          const others = Object.entries(states)
+            .filter(([key]) => key !== role)
+            .flatMap(([, entries]) => entries);
+          const opponent = others.find((entry) => entry.identity)?.identity ?? null;
+          setState((current) => ({
+            ...current,
+            opponentHere: others.length > 0,
+            opponent,
+            status: others.length > 0 ? 'ready' : 'waiting',
+            gameId: seat.gameId,
+          }));
+        });
+
+        channel.subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            void channel.track({ role, control, identity }).catch(() => {});
+            setState((current) => ({
+              ...current,
+              gameId: seat.gameId,
+              status: current.opponentHere ? 'ready' : 'waiting',
+            }));
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setState((current) => ({
+              ...current,
+              status: 'error',
+              error: 'The room could not be reached. Check the connection and try again.',
+            }));
+          }
+        });
+      })();
     },
     [],
   );
@@ -285,6 +430,13 @@ export function useOnlineRoom(): OnlineRoomApi {
     };
   }, []);
 
+  const onResult = useCallback((handler: (result: PvpServerResult) => void) => {
+    resultHandlers.current.add(handler);
+    return () => {
+      resultHandlers.current.delete(handler);
+    };
+  }, []);
+
   const join = useCallback(
     (code: string, control: PvpTimeControl, identity: PvpIdentity) => {
       const clean = code.trim().toUpperCase();
@@ -301,10 +453,39 @@ export function useOnlineRoom(): OnlineRoomApi {
     [open],
   );
 
+  /**
+   * Asks the server to play this move.
+   *
+   * The board has already drawn it (that is what makes the piece land under
+   * your finger), so a rejection is recovered by asking for the authoritative
+   * game rather than by silently leaving two different positions on screen.
+   */
   const sendMove = useCallback((payload: PvpMovePayload) => {
-    const channel = channelRef.current;
-    if (!channel) return;
-    send(channel, { type: 'broadcast', event: 'move', payload });
+    const gameId = gameIdRef.current;
+    if (!syncConfigured || !supabase || !gameId) return;
+
+    void supabase.functions
+      .invoke('game-move', {
+        body: {
+          gameId,
+          action: 'move',
+          from: payload.move.from,
+          to: payload.move.to,
+          promotion: payload.move.promotion,
+        },
+      })
+      .then(({ error }) => {
+        if (!error) return;
+        setState((current) => ({
+          ...current,
+          error: 'The server did not accept that move. Reloading the position…',
+        }));
+        const channel = channelRef.current;
+        if (channel) send(channel, { type: 'broadcast', event: 'state-request', payload: {} });
+      })
+      .catch(() => {
+        /* the room's connection state reports the outage */
+      });
   }, []);
 
   const onMove = useCallback((handler: (payload: PvpMovePayload) => void) => {
@@ -315,9 +496,11 @@ export function useOnlineRoom(): OnlineRoomApi {
   }, []);
 
   const sendResign = useCallback((color: PlayColor) => {
-    const channel = channelRef.current;
-    if (!channel) return;
-    send(channel, { type: 'broadcast', event: 'resign', payload: { color } });
+    const gameId = gameIdRef.current;
+    if (!syncConfigured || !supabase || !gameId) return;
+    void supabase.functions
+      .invoke('game-move', { body: { gameId, action: 'resign', color } })
+      .catch(() => {});
   }, []);
 
   const onResign = useCallback((handler: (color: PlayColor) => void) => {
@@ -325,6 +508,14 @@ export function useOnlineRoom(): OnlineRoomApi {
     return () => {
       resignHandlers.current.delete(handler);
     };
+  }, []);
+
+  const sendFlag = useCallback((color: PlayColor) => {
+    const gameId = gameIdRef.current;
+    if (!syncConfigured || !supabase || !gameId) return;
+    void supabase.functions
+      .invoke('game-move', { body: { gameId, action: 'flag', color } })
+      .catch(() => {});
   }, []);
 
   const provideSnapshot = useCallback((provider: (() => PvpSnapshot | null) | null) => {
@@ -359,11 +550,13 @@ export function useOnlineRoom(): OnlineRoomApi {
     onMove,
     sendResign,
     onResign,
+    sendFlag,
     sendStart,
     onStart,
     requestSnapshot,
     sendSnapshot,
     onSnapshot,
+    onResult,
     provideSnapshot,
     rejoin,
   };
