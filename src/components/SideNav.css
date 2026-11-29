@@ -600,11 +600,14 @@
     justify-content: initial;
   }
 
+  /* The retired bottom bar centred its items in a horizontal strip. Here the
+     rail is still a column, so rows keep the desk alignment: icon column at
+     the same inset as the brand, labels starting in one line. */
   .sidenav .nav-item {
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
-    padding: 10px 0;
+    padding: 10px 12px;
     font-size: 14px;
   }
 }

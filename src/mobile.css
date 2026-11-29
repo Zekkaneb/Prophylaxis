@@ -433,7 +433,17 @@
   .courses__side-btn,
   .courses__scope-btn,
   .course-card__side,
+  /* `__title-btn` was the old class name; the title is drawn by a plain
+     `.course-card__title` button, so that is the one that needs the height. */
   .course-card__title-btn,
+  .course-card__title,
+  /* The play hub's own mode strip and the clock seed picker are primary
+     controls on a phone, and the leaderboard's filters are the only way to
+     change format. */
+  .play-mode__btn,
+  .calibration__pill,
+  .leaderboard__filter,
+  .leaderboard__retry,
   .link-btn,
   .gr-nav .button,
   .settings__reset {

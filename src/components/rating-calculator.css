@@ -504,7 +504,21 @@
   }
 
   .uscf-round {
-    grid-template-columns: 18px minmax(0, 1fr) 30px;
+    grid-template-columns: 18px minmax(0, 1fr) 44px;
+  }
+
+  /* A 30px target is a coin flip for a thumb, and this one deletes a round. */
+  .uscf-round__remove {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* iOS zooms a field whose text is under 16px; 44px is the smallest control
+     a thumb hits first time. */
+  .uscf-field input,
+  .uscf-field select,
+  .uscf-save__input {
+    min-height: 44px;
   }
 
   .uscf-field--result {
