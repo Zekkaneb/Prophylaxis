@@ -1,0 +1,144 @@
+/* --------------------------------------------------------------------------
+   Application shell: top-nav layout + the page types inside it
+   -------------------------------------------------------------------------- */
+
+/* Rail + page: the navigation is a column on the left, so no room loses a
+   strip of the window to a horizontal bar. */
+.app-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100dvh;
+  min-width: 0;
+  column-gap: 0;
+  /* The account chip's right edge follows the page gutter, so it lines up with
+     the content column instead of hanging outside it. */
+  --account-inset: clamp(18px, 3.2%, 48px);
+}
+
+.app-shell__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.page .page-heading {
+  margin-bottom: 0;
+}
+
+/* The account pill floats over every page's top-right corner, so the heading and
+   its actions keep clear of it instead of sitting underneath. */
+.page-heading {
+  padding-right: 132px;
+}
+
+@media (max-width: 640px) {
+  .page-heading {
+    padding-right: 56px;
+  }
+}
+
+/* Review and Puzzles are workbenches, not landing pages. Their own panel
+   headings already say what the screen does, so the page intro only repeats it
+   and pushes the first useful control below the fold. Keep the heading in the
+   accessibility tree (and off-screen) so the page still has a real h1. */
+.page--review .page-heading,
+.page--analysis .page-heading,
+.page--puzzles .page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page--review,
+.page--analysis,
+.page--puzzles {
+  gap: 16px;
+}
+
+.heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.heading-actions .primary-btn,
+.heading-actions .secondary-btn {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.link-btn:hover {
+  color: var(--accent-strong);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  font-family: inherit;
+  font-size: 11px;
+  text-align: center;
+  color: var(--soft);
+}
+
+.notes {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.notes strong {
+  color: var(--text);
+}
+
+/* -------------------------------- responsive ------------------------------ */
+
+@media (max-width: 900px) {
+  .view {
+    padding-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-tab {
+    transition: none;
+  }
+}

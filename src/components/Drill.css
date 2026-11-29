@@ -1,0 +1,272 @@
+/* --------------------------------------------------------------------------
+   Drill tab: the spaced-repetition front door.
+   Stats first, then the repertoire cards, each one opening the board.
+   -------------------------------------------------------------------------- */
+
+.drill-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+}
+
+.drill-head__copy {
+  min-width: 0;
+}
+
+.drill-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drill-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+}
+
+.drill-stats__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 14px 24px;
+  border-left: 1px solid var(--line);
+}
+
+.drill-stats__cell:first-child {
+  border-left: 0;
+  padding-left: 2px;
+}
+
+.drill-stats dt {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.drill-stats dd {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.drill-stats__of {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.drill-stats__flame {
+  margin-left: 6px;
+  font-size: 16px;
+  color: var(--gold);
+}
+
+/* ------------------------------- groups -------------------------------- */
+
+.drill-group {
+  margin-top: 26px;
+}
+
+.drill-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+
+.drill-group__head h2 {
+  margin: 0;
+  font: 600 15px var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+.drill-group__head span {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.drill-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 12px;
+}
+
+/* -------------------------------- card --------------------------------- */
+
+.drill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 15px 16px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  transition:
+    border-color 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+
+.drill-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.drill-card[data-state='mastered'] {
+  border-color: color-mix(in srgb, var(--gold) 32%, var(--line));
+}
+
+.drill-card__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drill-card__eco {
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+}
+
+.drill-card__due {
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.drill-card__state {
+  margin-left: auto;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.drill-card[data-state='mastered'] .drill-card__state {
+  color: var(--gold);
+}
+
+.drill-card h3 {
+  margin: 2px 0 0;
+  font: 600 14.5px/1.35 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.drill-card__opening {
+  margin: 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+}
+
+.drill-card__meta {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.drill-card__mastery {
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.drill-card__mastery span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 280ms var(--ease);
+}
+
+.drill-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.drill-card__foot .secondary-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+/* -------------------------------- empty -------------------------------- */
+
+.drill-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.drill-empty p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+@media (max-width: 900px) {
+  .drill-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drill-stats__cell {
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .drill-stats__cell:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .drill-stats__cell:nth-child(odd) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .drill-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .drill-head__actions {
+    width: 100%;
+  }
+}

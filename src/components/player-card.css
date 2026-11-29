@@ -1,0 +1,163 @@
+/* Another player's card: a small modal over whatever screen opened it. */
+
+.player-card {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.player-card__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(0 0 0 / 55%);
+  cursor: pointer;
+}
+
+.player-card__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(460px, 100%);
+  max-height: min(84vh, 640px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--panel-2);
+  box-shadow:
+    0 30px 60px -30px rgb(0 0 0 / 90%),
+    0 6px 16px -8px rgb(0 0 0 / 60%);
+}
+
+.player-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.player-card__avatar {
+  flex: none;
+}
+
+.player-card__who {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.player-card__who h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.player-card__sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.player-card__online,
+.player-card__offline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+    font-size: 12px;
+}
+
+.player-card__online {
+  color: var(--online);
+}
+
+.player-card__close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.player-card__close:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.player-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.player-card__stats > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.player-card__stats dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.player-card__stats dd {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.player-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.player-card__pending {
+  align-self: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.player-card__notice {
+  margin: 0;
+  font-size: 12px;
+  color: var(--accent-strong);
+}
+
+.player-card__note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .player-card {
+    padding: 10px;
+  }
+
+  .player-card__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

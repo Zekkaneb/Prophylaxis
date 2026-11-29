@@ -1,0 +1,24 @@
+/* Flags sit next to names at every size the nameplates use. */
+.flag {
+  flex: none;
+  display: inline-block;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  vertical-align: middle;
+}
+
+.flag--sm {
+  width: 16px;
+  height: 12px;
+}
+
+.flag--md {
+  width: 21px;
+  height: 15px;
+}
+
+.flag--lg {
+  width: 28px;
+  height: 20px;
+}

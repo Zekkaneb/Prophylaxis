@@ -1,0 +1,479 @@
+/* --------------------------------------------------------------------------
+   Drill runner: the board on the left, the coach on the right.
+   The board keeps the visual weight; the panel holds the turn, history, the
+   reason for the last move, and the three actions that matter.
+   -------------------------------------------------------------------------- */
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* --------------------------------- top --------------------------------- */
+
+.quiz__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.quiz__back {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.quiz__back:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.quiz__flip {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.quiz__flip:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.quiz__titles {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.quiz__eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--accent-strong);
+}
+
+.quiz__titles h1 {
+  margin: 0;
+  font: 700 clamp(20px, 2.2vw, 28px) var(--font-sans);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.quiz__opening {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.quiz__eco {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+}
+
+.quiz__meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz__bar {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.quiz__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 320ms var(--ease);
+}
+
+/* -------------------------------- stage -------------------------------- */
+
+.quiz__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 360px);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.quiz__board {
+  /* Rigid viewport: the board is sized by the global scale, never by this
+     column. The shake is a transform on this box, so it never reflows. */
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: flex-start;
+  align-content: flex-start;
+}
+
+.quiz__board.is-shaking {
+  animation: quiz-shake 340ms var(--ease);
+}
+
+@keyframes quiz-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-4px);
+  }
+  35% {
+    transform: translateX(4px);
+  }
+  55% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* -------------------------------- panel -------------------------------- */
+
+.quiz__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+/* Whose turn it is, in one glance. */
+.quiz__turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 4px 11px 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  color: var(--soft);
+}
+
+.quiz__turn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.quiz__turn[data-turn='you'] {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--accent-strong);
+}
+
+.quiz__turn[data-turn='you'] .quiz__turn-dot {
+  background: var(--gold);
+  animation: quiz-turn-pulse 1500ms var(--ease) infinite;
+}
+
+.quiz__turn[data-turn='done'] {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--gold);
+}
+
+.quiz__turn[data-turn='done'] .quiz__turn-dot {
+  background: var(--gold);
+}
+
+@keyframes quiz-turn-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.quiz__message {
+  margin: 0;
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.quiz__pgn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  max-height: 84px;
+  overflow-y: auto;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--line-soft) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  scrollbar-width: thin;
+}
+
+.quiz__pgn-move {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--text-tertiary);
+}
+
+.quiz__pgn-move em {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.quiz__pgn-move[data-state='past'] {
+  color: var(--soft);
+}
+
+.quiz__pgn-move[data-state='now'] {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.quiz__pgn-move[data-state='future'] {
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+/* The reason behind the last move: short, quiet, framed. */
+.quiz__why {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gold) 5%, transparent);
+}
+
+.quiz__why h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.quiz__why p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.quiz__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.quiz__stats dt {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.quiz__stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.quiz__actions .secondary-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.quiz__keys {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.quiz__keys kbd {
+  display: inline-block;
+  min-width: 15px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 15px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.quiz__hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.quiz__hint--warn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  color: var(--gold);
+}
+
+/* ------------------------------ complete -------------------------------- */
+
+.quiz__complete {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz__score {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 54px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz__summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.quiz__takeaway {
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+}
+
+.quiz__takeaway h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.quiz__takeaway p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.quiz__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.quiz__done-actions .primary-btn {
+  flex: 1 1 100%;
+  justify-content: center;
+}
+
+/* The nothing-to-drill card. */
+.quiz__done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 520px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+@media (max-width: 980px) {
+  .quiz__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiz__panel {
+    padding: 14px;
+  }
+
+  .quiz__message {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .quiz__score {
+    font-size: 46px;
+  }
+
+  .quiz__meter {
+    align-items: flex-start;
+    margin-left: 0;
+    flex-direction: row;
+    gap: 10px;
+  }
+}

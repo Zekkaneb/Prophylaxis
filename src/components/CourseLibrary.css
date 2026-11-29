@@ -1,0 +1,827 @@
+/* --------------------------------------------------------------------------
+   PGN course library — dropzone + course cards
+   -------------------------------------------------------------------------- */
+
+.courses {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* -------------------------------- Dropzone -------------------------------- */
+
+/* The importer is one more panel on the page, not a banner of its own: the
+   same hairline, radius and flat fill as the cards around it. The dashed
+   outline is the drop affordance and only appears while a file is over it. */
+.courses__drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.courses__drop:hover {
+  border-color: var(--line-strong);
+}
+
+.courses__drop.is-dragging {
+  border: 1px dashed var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, var(--panel));
+}
+
+.courses__drop.is-busy {
+  opacity: 0.75;
+}
+
+/* Import duration depends on the file, so it is indeterminate: a spinner in
+   the same slot the icon uses, never a bar that pretends to know. */
+.courses__spinner {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+.courses__spinner::after {
+  content: '';
+  width: 17px;
+  height: 17px;
+  border: 2px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: courses-spin 720ms linear infinite;
+}
+
+@keyframes courses-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .courses__spinner::after {
+    animation-duration: 2.4s;
+  }
+}
+
+.courses__drop-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.courses__drop-text {
+  min-width: 0;
+}
+
+.courses__drop-text strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.courses__drop-text p {
+  margin: 3px 0 0;
+  max-width: 58ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.courses__drop-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.courses__side-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Same segmented control as the side filter below it: one shell, one active
+   treatment, so the two selectors on this page cannot disagree. */
+.courses__side-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+}
+
+.courses__side-btn {
+  padding: 3px 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.courses__side-btn:hover {
+  color: var(--text);
+}
+
+.courses__side-btn:active {
+  transform: translateY(1px);
+}
+
+.courses__side-btn.is-active {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* White and Black are the one place on this page where colour carries
+   meaning, so the selected side is painted in the side's own ink rather than
+   the neutral chip. Both grounds read the same fixed pair. */
+.courses__side-btn[data-side='w'].is-active,
+.courses__scope-btn[data-side='w'].is-active {
+  background: var(--side-white);
+  color: var(--side-white-ink);
+}
+
+.courses__side-btn[data-side='b'].is-active,
+.courses__scope-btn[data-side='b'].is-active {
+  background: var(--side-black);
+  color: var(--side-black-ink);
+  box-shadow: inset 0 0 0 1px var(--side-black-line);
+}
+
+.courses__drop-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.courses__drop-actions .primary-btn,
+.courses__drop-actions .secondary-btn {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.courses__drop-actions button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+
+.courses__alert {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid rgba(224, 122, 95, 0.4);
+  border-radius: 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* --------------------------------- Library -------------------------------- */
+
+.courses__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-top: 2px;
+}
+
+.courses__head h2 {
+  font-size: var(--type-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+/* Scope bar: the broader choice is the default, and the bar sits with the
+   results it filters rather than in the global search field. */
+.courses__scope {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+}
+
+.courses__scope-btn {
+  padding: 3px 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.courses__scope-btn:hover {
+  color: var(--text);
+}
+
+.courses__scope-btn:active {
+  transform: translateY(1px);
+}
+
+.courses__scope-btn.is-active {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.courses__count {
+  margin-left: auto;
+  font-size: var(--type-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.courses__empty-reset {
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.courses__empty {
+  padding: 26px 22px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--surface-1);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--type-sm);
+}
+
+.courses__empty p {
+  margin: 0;
+}
+
+.courses__empty p + p {
+  margin-top: 6px;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+
+.courses__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr));
+  gap: 12px;
+}
+
+/* One row per course: art, title, the one number that matters, two actions. */
+.course-card {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  transition:
+    transform 200ms var(--spring),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line);
+  box-shadow: 0 18px 36px -26px rgba(0, 0, 0, 0.9);
+}
+
+/* Keep an open piece picker above the cards below it. */
+.course-card:hover,
+.course-card:focus-within {
+  z-index: 5;
+}
+
+/* The cover is the course's opening as one piece, on a board-coloured tile.
+   The tile is a button: clicking it opens the piece picker. */
+.course-card__cover-wrap {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+}
+
+.course-card__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  padding: 11px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--spring),
+    box-shadow 160ms var(--ease);
+}
+
+/* White studies wear the ivory tile with the black piece on it; Black studies
+   the ink tile with the white piece. The faint checker is the board the piece
+   stands on, not decoration for its own sake. */
+.course-card__cover[data-side='w'] {
+  background:
+    repeating-conic-gradient(rgba(36, 31, 22, 0.055) 0% 25%, transparent 0% 50%) 50% / 22px 22px,
+    radial-gradient(120% 120% at 30% 12%, #fdf7e7, var(--side-white) 62%, #ddcfb0);
+  box-shadow:
+    inset 0 0 0 1px rgba(36, 31, 22, 0.12),
+    0 6px 16px -12px rgba(0, 0, 0, 0.9);
+}
+
+.course-card__cover[data-side='b'] {
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.05) 0% 25%, transparent 0% 50%) 50% / 22px 22px,
+    radial-gradient(120% 120% at 30% 12%, #2e2e35, var(--side-black) 62%, #0a0a0c);
+  box-shadow:
+    inset 0 0 0 1px var(--side-black-line),
+    0 6px 16px -12px rgba(0, 0, 0, 0.9);
+}
+
+.course-card__cover:hover {
+  transform: translateY(-1px);
+}
+
+.course-card__cover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.course-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22));
+}
+
+/* Says the tile is clickable without covering the art. */
+.course-card__cover-edit {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(12, 14, 20, 0.62);
+  color: #f5efe2;
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.55;
+}
+
+/* Piece picker: six pieces in one row, plus the way back to automatic. */
+.course-card__pieces {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(6, 26px);
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* Each option is a mini cover: the same tile colour as the card, so the piece
+   it shows is the piece you get and stays legible on the dark popover. */
+.course-card__piece {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 140ms var(--spring);
+}
+
+.course-card__pieces[data-side='w'] .course-card__piece {
+  background: var(--side-white);
+}
+
+.course-card__pieces[data-side='b'] .course-card__piece {
+  background: var(--side-black);
+  box-shadow: inset 0 0 0 1px var(--side-black-line);
+}
+
+.course-card__piece:hover {
+  transform: translateY(-1px);
+}
+
+.course-card__piece[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.course-card__piece img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.course-card__piece-reset {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 10.5px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.course-card__piece-reset:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.course-card__piece-reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.course-card__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.course-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.course-card__head h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.course-card__title {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.course-card__title:hover {
+  color: var(--accent-strong);
+}
+
+.course-card__tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Which side the course studies, and a one-click way to flip it. */
+.course-card__chip {
+  padding: 3px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+/* The chip is the course's side, worn as a colour: ivory for White, ink for
+   Black, with the glyph in the same ink as the label. */
+.course-card__chip[data-side='w'] {
+  border-color: transparent;
+  background: var(--side-white);
+  color: var(--side-white-ink);
+}
+
+.course-card__chip[data-side='b'] {
+  border-color: transparent;
+  background: var(--side-black);
+  color: var(--side-black-ink);
+  box-shadow: inset 0 0 0 1px var(--side-black-line);
+}
+
+.course-card__chip:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.course-card__chip[data-side='w']:hover {
+  border-color: transparent;
+  color: var(--side-white-ink);
+}
+
+.course-card__chip[data-side='b']:hover {
+  border-color: transparent;
+  color: var(--side-black-ink);
+}
+
+.course-card__more {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.course-card__more:hover,
+.course-card__more[aria-expanded='true'] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.course-card__count {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.course-card__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  overflow: hidden;
+}
+
+.course-card__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 280ms var(--ease);
+}
+
+.course-card__warn {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--gold);
+}
+
+.course-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+/* The card actions are the app's own controls, only stretched across the row:
+   Review wears the ghost treatment, Learn is the single gold primary. Colour,
+   border, press and disabled states all come from `.primary-btn` /
+   `.secondary-btn`, so the card cannot drift from the rest of the app. */
+.course-card__btn {
+  position: relative;
+  flex: 1 1 0;
+  min-height: var(--control-height);
+  padding-inline: 12px;
+  font-size: var(--type-sm);
+}
+
+/* Reviews waiting, in the corner of the green button. */
+.course-card__badge {
+  position: absolute;
+  top: -7px;
+  right: 8px;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.course-card__menu {
+  position: absolute;
+  top: 46px;
+  right: 12px;
+  z-index: 4;
+  min-width: 150px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+}
+
+.course-card__menu-item {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--danger);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.course-card__menu-item:hover {
+  background: var(--surface-3);
+}
+
+/* ------------------------------- Responsive ------------------------------- */
+
+/* Between the wide and phone layouts the dropzone has too many controls for
+   one line. Move the side switch and actions under the copy instead of letting
+   the "I play" label collapse into a two-word column. */
+@media (max-width: 1080px) {
+  .courses__drop {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon text text'
+      'icon side actions';
+    gap: 8px 16px;
+  }
+
+  .courses__drop-icon,
+  .courses__spinner {
+    grid-area: icon;
+    align-self: center;
+  }
+
+  .courses__drop-text {
+    grid-area: text;
+  }
+
+  .courses__drop-side {
+    grid-area: side;
+    margin-left: 0;
+  }
+
+  .courses__drop-actions {
+    grid-area: actions;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Two rows: the icon sits beside the copy instead of floating above it, and
+     the side switch shares a row with the actions. */
+  .courses__drop {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon text'
+      'side actions';
+    align-items: start;
+    gap: 12px 14px;
+    padding: 16px;
+  }
+
+  .courses__drop-icon,
+  .courses__spinner {
+    align-self: start;
+  }
+
+  .courses__drop-side {
+    align-self: center;
+    margin-left: 0;
+  }
+
+  .courses__drop-actions {
+    justify-self: end;
+    margin-left: 0;
+    width: auto;
+  }
+
+  .courses__drop-actions .primary-btn,
+  .courses__drop-actions .secondary-btn {
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Still beside the copy on a phone; only the two control rows go full width. */
+  .courses__drop {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon text'
+      'side side'
+      'actions actions';
+  }
+
+  .courses__drop-side {
+    align-self: start;
+  }
+
+  .courses__drop-actions {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .courses__drop-actions .primary-btn,
+  .courses__drop-actions .secondary-btn {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .courses__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .courses {
+    gap: 14px;
+  }
+
+  .course-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .course-card__cover {
+    width: 64px;
+    height: 64px;
+    padding: 9px;
+  }
+
+  .course-card__head h3 {
+    font-size: 15.5px;
+  }
+
+  .course-card__btn {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card,
+  .courses__drop {
+    transition: none;
+  }
+
+  .course-card:hover {
+    transform: none;
+  }
+}
