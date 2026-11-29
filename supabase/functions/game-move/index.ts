@@ -145,7 +145,7 @@ Deno.serve(async (request) => {
   const gameId = typeof body.gameId === 'string' ? body.gameId : '';
   const action = body.action;
   trace.gameId = gameId || undefined;
-  if (!/^[0-9a-f-]{36}$/i.test(gameId)) return refuse(400, 'Unknown game.');
+  if (!/^[0-9a-f-]{36}$/i.test(gameId)) return refuse(400, 'That move did not name a game.');
   if (action !== 'move' && action !== 'resign' && action !== 'flag') {
     return refuse(400, 'Unknown action.');
   }
@@ -155,10 +155,23 @@ Deno.serve(async (request) => {
     .select('*')
     .eq('id', gameId)
     .maybeSingle<GameRow>();
-  /* 400, not 404: the gateway answers 404 for a function that was never
-     deployed, and the client reads that status as exactly that. A game that
-     does not exist has to look different from a function that does not exist. */
-  if (gameError || !game) return refuse(400, 'Unknown game.');
+  /*
+   * Three different problems, three different answers — they used to share one
+   * "Unknown game.", which said nothing about which had happened:
+   *
+   *   * no usable id in the body: the client never seated itself, or the
+   *     deployed function and the client disagree about the field name;
+   *   * the read failed: the row may be there and Postgres would not answer;
+   *   * no row: the id the client holds is not a game in this project.
+   *
+   * 400, not 404: the gateway answers 404 for a function that was never
+   * deployed, and the client reads 404 as exactly that.
+   */
+  if (gameError) {
+    console.error('[game-move] game lookup failed', gameError.code, gameError.message, gameId);
+    return refuse(500, 'The game could not be read.');
+  }
+  if (!game) return refuse(400, `That game is not on the server (${gameId}).`);
 
   const { data: members } = await admin
     .from('game_members')
