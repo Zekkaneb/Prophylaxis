@@ -113,27 +113,53 @@ const GAME_SERVER_MISSING =
 const SOLO_ROOM =
   'This room has only your account in it. An online game needs two different accounts — sign in as a second player in the other window, or send the code to a friend.';
 
-/** PostgREST answers "could not find the function" until the migration ran. */
+/** Which of two very different problems a refused room call is. */
 function readableRoomError(message: string): string {
-  if (/create_game|join_game|schema cache|could not find the function/i.test(message)) {
-    return GAME_SERVER_MISSING;
-  }
-  if (/requires an authenticated user/i.test(message)) {
+  /* Postgres refuses the call before the function body runs when the caller is
+     not signed in: `authenticated` holds EXECUTE and `anon` does not, so a
+     visitor gets "permission denied for function create_game" rather than the
+     function's own "requires an authenticated user". Both mean one thing. */
+  if (/permission denied for function|requires an authenticated user/i.test(message)) {
     return 'Online rooms need an account. Sign in from the account menu, then try again.';
+  }
+  /* PostgREST answers this until the migration ran. */
+  if (/could not find the function|schema cache/i.test(message)) {
+    return GAME_SERVER_MISSING;
   }
   return message;
 }
 
-/** The message a refused function actually sent, when it sent one. */
-async function rejectionMessage(error: unknown): Promise<string | null> {
-  const context = (error as { context?: { json?: () => Promise<unknown> } } | null)?.context;
-  if (typeof context?.json !== 'function') return null;
-  try {
-    const body = (await context.json()) as { error?: unknown };
-    return typeof body?.error === 'string' ? body.error : null;
-  } catch {
-    return null;
+/**
+ * What an `invoke` failure actually was.
+ *
+ * A deployed function answers a refusal with an `error` of its own; the gateway
+ * answers 404 `NOT_FOUND` when no deployment matches the name. Only the body
+ * tells them apart — the status cannot — and telling them apart is the whole
+ * point: a refusal read as "the function was never deployed" sends the player
+ * off to run migrations that are already there.
+ */
+async function readInvokeError(
+  error: unknown,
+): Promise<{ missing: boolean; reason: string | null }> {
+  const context = (error as { context?: { status?: number; json?: () => Promise<unknown> } } | null)
+    ?.context;
+  let body: { error?: unknown } | null = null;
+  if (typeof context?.json === 'function') {
+    try {
+      body = (await context.json()) as { error?: unknown };
+    } catch {
+      body = null;
+    }
   }
+
+  const reason = typeof body?.error === 'string' ? body.error : null;
+  if (reason) return { missing: false, reason };
+
+  const message = (error as { message?: unknown } | null)?.message;
+  return {
+    missing: context?.status === 404 || (typeof message === 'string' && /not found/i.test(message)),
+    reason: null,
+  };
 }
 
 interface RoomSeat {
@@ -191,19 +217,6 @@ function controlId(control: PvpTimeControl): string {
 }
 
 /**
- * True when an `invoke` failed because the function is not deployed at all.
- *
- * The gateway answers 404 `NOT_FOUND` for a name no deployment matches, which
- * is a different thing from a function that ran and refused the request.
- */
-function isMissingFunction(error: unknown): boolean {
-  const context = (error as { context?: { status?: number } } | null)?.context;
-  if (context?.status === 404) return true;
-  const message = (error as { message?: unknown } | null)?.message;
-  return typeof message === 'string' && /not found/i.test(message);
-}
-
-/**
  * Is `game-move` reachable?
  *
  * `create_game` and `join_game` live in Postgres, so a room can be seated on a
@@ -219,7 +232,8 @@ async function probeGameServer(): Promise<boolean> {
   if (!syncConfigured || !supabase) return false;
   try {
     const { error } = await supabase.functions.invoke('game-move', { body: {} });
-    return !error || !isMissingFunction(error);
+    if (!error) return true;
+    return !(await readInvokeError(error)).missing;
   } catch {
     return true;
   }
@@ -646,16 +660,16 @@ export function useOnlineRoom(): OnlineRoomApi {
             setState((current) => (current.error ? { ...current, error: null } : current));
             return;
           }
+          const { missing, reason } = await readInvokeError(error);
           /* A missing deployment is not a rejected move; saying so is the only
              thing that helps, since no move will ever be accepted. */
-          if (isMissingFunction(error)) {
+          if (missing) {
             rejected(GAME_SERVER_MISSING, null);
             return;
           }
           /* The function answers with its reason ("It is not your turn.").
              Passing it through is what turns a dead board into something the
              player can act on. */
-          const reason = await rejectionMessage(error);
           rejected(reason ?? 'The server did not accept that move. Reloading the position…', reason);
         })
         /* The request never reached the function: offline, DNS, a proxy, CORS.
@@ -700,11 +714,10 @@ export function useOnlineRoom(): OnlineRoomApi {
             if (channel) send(channel, { type: 'broadcast', event: 'resign', payload: { color } });
             return;
           }
-          if (isMissingFunction(error)) {
-            report(GAME_SERVER_MISSING);
-            return;
-          }
-          report((await rejectionMessage(error)) ?? 'The server did not record the resignation.');
+          const { missing, reason } = await readInvokeError(error);
+          report(
+            missing ? GAME_SERVER_MISSING : (reason ?? 'The server did not record the resignation.'),
+          );
         })
         .catch(() =>
           report(
@@ -730,11 +743,8 @@ export function useOnlineRoom(): OnlineRoomApi {
         .invoke('game-move', { body: { gameId, action: 'flag', color } })
         .then(async ({ error }) => {
           if (!error) return;
-          if (isMissingFunction(error)) {
-            report(GAME_SERVER_MISSING);
-            return;
-          }
-          report((await rejectionMessage(error)) ?? 'The server did not record the clock.');
+          const { missing, reason } = await readInvokeError(error);
+          report(missing ? GAME_SERVER_MISSING : (reason ?? 'The server did not record the clock.'));
         })
         .catch(() =>
           report(

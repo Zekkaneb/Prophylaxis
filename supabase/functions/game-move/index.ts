@@ -155,7 +155,10 @@ Deno.serve(async (request) => {
     .select('*')
     .eq('id', gameId)
     .maybeSingle<GameRow>();
-  if (gameError || !game) return refuse(404, 'Unknown game.');
+  /* 400, not 404: the gateway answers 404 for a function that was never
+     deployed, and the client reads that status as exactly that. A game that
+     does not exist has to look different from a function that does not exist. */
+  if (gameError || !game) return refuse(400, 'Unknown game.');
 
   const { data: members } = await admin
     .from('game_members')
