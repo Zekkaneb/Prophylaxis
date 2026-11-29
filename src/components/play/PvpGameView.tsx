@@ -100,6 +100,7 @@ export function PvpGameView({
   ownSide,
   self,
   opponent,
+  error,
   onResign,
   onExit,
   ratingMove,
@@ -114,6 +115,8 @@ export function PvpGameView({
   ownSide: PlayColor;
   self: PvpSeatIdentity;
   opponent: PvpSeatIdentity | null;
+  /** Set when the server refused a move or the room dropped; shown on the board. */
+  error?: string | null;
   /** Ends the game for this screen's own side only. */
   onResign: () => void;
   onExit: () => void;
@@ -338,6 +341,12 @@ export function PvpGameView({
                   ? 'Your move'
                   : `${identityFor(topSide).name} to move`}
           </p>
+
+          {error ? (
+            <p className="pvp-error" role="alert">
+              {error}
+            </p>
+          ) : null}
 
           <div className="play-review__nav play-stage__nav" role="group" aria-label="Game state">
             <span className="play-review__turn">{finished ? 'Finished' : 'Live'}</span>

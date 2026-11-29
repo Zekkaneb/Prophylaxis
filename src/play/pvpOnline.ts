@@ -95,6 +95,8 @@ export interface PvpRoomState {
   opponent: PvpIdentity | null;
   /** The `games` row this room is playing. Null until the seat is created. */
   gameId: string | null;
+  /** The colour the server seated this account as. Null until it is known. */
+  color: PlayColor | null;
 }
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -108,6 +110,9 @@ export function newRoomCode(): string {
 const GAME_SERVER_MISSING =
   'The game server is not deployed on this account yet. Run supabase/migrations (0013 onward), then deploy the game-move function.';
 
+const SOLO_ROOM =
+  'This room has only your account in it. An online game needs two different accounts — sign in as a second player in the other window, or send the code to a friend.';
+
 /** PostgREST answers "could not find the function" until the migration ran. */
 function readableRoomError(message: string): string {
   if (/create_game|join_game|schema cache|could not find the function/i.test(message)) {
@@ -117,6 +122,67 @@ function readableRoomError(message: string): string {
     return 'Online rooms need an account. Sign in from the account menu, then try again.';
   }
   return message;
+}
+
+/** The message a refused function actually sent, when it sent one. */
+async function rejectionMessage(error: unknown): Promise<string | null> {
+  const context = (error as { context?: { json?: () => Promise<unknown> } } | null)?.context;
+  if (typeof context?.json !== 'function') return null;
+  try {
+    const body = (await context.json()) as { error?: unknown };
+    return typeof body?.error === 'string' ? body.error : null;
+  } catch {
+    return null;
+  }
+}
+
+interface RoomSeat {
+  user_id: string;
+  color: PlayColor;
+}
+
+/**
+ * The room's seats, read from Postgres.
+ *
+ * The policy on `game_members` shows a room to the accounts seated in it, so a
+ * seated client can see both rows — which is the only way to tell a guest that
+ * the second seat never appeared.
+ */
+async function readSeats(gameId: string): Promise<RoomSeat[] | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('game_members')
+    .select('user_id, color')
+    .eq('game_id', gameId);
+  if (error || !data) return null;
+  return data as RoomSeat[];
+}
+
+/**
+ * Which colour the server actually seated this account in.
+ *
+ * The lobby's role ("the host plays White") is a convention; the row is the
+ * truth. They come apart in one real case: joining a code this account already
+ * hosts, where `join_game` hands back the seat it already had instead of taking
+ * the empty one. That is also the only way one person ends up on both sides of
+ * their own board — and the game-move function will not run a game with one
+ * seat — so a guest that finds no second row is told here, instead of on a
+ * board where no move can ever be accepted.
+ */
+async function seatDetails(
+  gameId: string,
+  role: 'host' | 'guest',
+): Promise<{ color: PlayColor | null; error: string | null }> {
+  const client = supabase;
+  if (!client) return { color: null, error: null };
+  const seats = await readSeats(gameId);
+  if (!seats) return { color: null, error: null };
+
+  const { data } = await client.auth.getSession();
+  const me = data.session?.user.id ?? null;
+  const color = seats.find((seat) => seat.user_id === me)?.color ?? null;
+  if (role === 'guest' && seats.length < 2) return { color, error: SOLO_ROOM };
+  return { color, error: null };
 }
 
 /** What `finish_game`/`create_game` store as the control id. */
@@ -166,6 +232,12 @@ export interface OnlineRoomApi extends PvpRoomState {
   leave: () => void;
   sendMove: (payload: PvpMovePayload) => void;
   onMove: (handler: (payload: PvpMovePayload) => void) => () => void;
+  /**
+   * A move the server refused. The board takes its optimistic move back off and
+   * says why: keeping a move the game does not have leaves the two boards on two
+   * different positions, and neither can move again.
+   */
+  onReject: (handler: (reason: string | null) => void) => () => void;
   /** Only ever called for this screen's own side; the server decides the result. */
   sendResign: (color: PlayColor) => void;
   onResign: (handler: (color: PlayColor) => void) => () => void;
@@ -220,9 +292,9 @@ async function seatRoom(
   code: string,
   role: 'host' | 'guest',
   control: PvpTimeControl,
-): Promise<{ gameId: string | null; error: string | null }> {
+): Promise<{ gameId: string | null; color: PlayColor | null; error: string | null }> {
   if (!syncConfigured || !supabase) {
-    return { gameId: null, error: GAME_SERVER_MISSING };
+    return { gameId: null, color: null, error: GAME_SERVER_MISSING };
   }
 
   const initialMs = control.untimed ? 0 : Math.max(0, Math.round(control.initialSeconds * 1000));
@@ -240,11 +312,15 @@ async function seatRoom(
           })
         : await supabase.rpc('join_game', { p_code: code });
 
-    if (error) return { gameId: null, error: readableRoomError(error.message) };
-    return { gameId: typeof data === 'string' ? data : null, error: null };
+    if (error) return { gameId: null, color: null, error: readableRoomError(error.message) };
+    const gameId = typeof data === 'string' ? data : null;
+    if (!gameId) return { gameId: null, color: null, error: null };
+    const seat = await seatDetails(gameId, role);
+    return { gameId, color: seat.color, error: seat.error };
   } catch (cause) {
     return {
       gameId: null,
+      color: null,
       error: cause instanceof Error ? readableRoomError(cause.message) : GAME_SERVER_MISSING,
     };
   }
@@ -259,6 +335,7 @@ export function useOnlineRoom(): OnlineRoomApi {
     opponentHere: false,
     opponent: null,
     gameId: null,
+    color: null,
   });
 
   const channelRef = useRef<RoomChannel | null>(null);
@@ -271,6 +348,7 @@ export function useOnlineRoom(): OnlineRoomApi {
   const startHandlers = useRef(new Set<(control: PvpTimeControl) => void>());
   const snapshotHandlers = useRef(new Set<(snapshot: PvpSnapshot) => void>());
   const resultHandlers = useRef(new Set<(result: PvpServerResult) => void>());
+  const rejectHandlers = useRef(new Set<(reason: string | null) => void>());
   const snapshotProvider = useRef<(() => PvpSnapshot | null) | null>(null);
 
   const leave = useCallback(() => {
@@ -287,6 +365,7 @@ export function useOnlineRoom(): OnlineRoomApi {
       opponentHere: false,
       opponent: null,
       gameId: null,
+      color: null,
     });
   }, []);
 
@@ -303,6 +382,7 @@ export function useOnlineRoom(): OnlineRoomApi {
           opponentHere: false,
           opponent: null,
           gameId: null,
+          color: null,
         });
         return;
       }
@@ -326,6 +406,7 @@ export function useOnlineRoom(): OnlineRoomApi {
         opponentHere: false,
         opponent: null,
         gameId: null,
+        color: null,
       });
 
       void (async () => {
@@ -339,7 +420,7 @@ export function useOnlineRoom(): OnlineRoomApi {
 
         const seat = await seatRoom(code, role, control);
         if (token !== openToken.current) return;
-        if (!seat.gameId) {
+        if (!seat.gameId || seat.error) {
           setState((current) => ({
             ...current,
             status: 'error',
@@ -348,6 +429,9 @@ export function useOnlineRoom(): OnlineRoomApi {
           return;
         }
         gameIdRef.current = seat.gameId;
+        /* The seat row decides the side, not the lobby's role: a move is only
+           accepted for the colour the server seated this account in. */
+        setState((current) => ({ ...current, gameId: seat.gameId, color: seat.color }));
 
         /* A private channel authorizes the socket with the account's JWT. */
         try {
@@ -517,18 +601,29 @@ export function useOnlineRoom(): OnlineRoomApi {
           promotion: payload.move.promotion,
         },
       })
-      .then(({ error }) => {
-        if (!error) return;
+      .then(async ({ error }) => {
+        if (!error) {
+          /* Accepted: whatever the last refusal said is no longer true. */
+          setState((current) => (current.error ? { ...current, error: null } : current));
+          return;
+        }
         /* A missing deployment is not a rejected move; saying so is the only
            thing that helps here, since no move will ever be accepted. */
         if (isMissingFunction(error)) {
           setState((current) => ({ ...current, error: GAME_SERVER_MISSING }));
           return;
         }
+        /* The function answers with its reason ("It is not your turn.", "Your
+           opponent has not joined yet."). Passing it through is what turns a
+           dead board into something the player can act on. */
+        const reason = await rejectionMessage(error);
         setState((current) => ({
           ...current,
-          error: 'The server did not accept that move. Reloading the position…',
+          error: reason ?? 'The server did not accept that move. Reloading the position…',
         }));
+        /* The board drew the move before asking; the server does not have it,
+           so it comes back off rather than sitting there unconfirmed. */
+        for (const handler of rejectHandlers.current) handler(reason);
         const channel = channelRef.current;
         if (channel) send(channel, { type: 'broadcast', event: 'state-request', payload: {} });
       })
@@ -544,11 +639,26 @@ export function useOnlineRoom(): OnlineRoomApi {
     };
   }, []);
 
+  const onReject = useCallback((handler: (reason: string | null) => void) => {
+    rejectHandlers.current.add(handler);
+    return () => {
+      rejectHandlers.current.delete(handler);
+    };
+  }, []);
+
   const sendResign = useCallback((color: PlayColor) => {
     const gameId = gameIdRef.current;
     if (!syncConfigured || !supabase || !gameId) return;
     void supabase.functions
       .invoke('game-move', { body: { gameId, action: 'resign', color } })
+      .then(async ({ error }) => {
+        if (!error || isMissingFunction(error)) return;
+        const reason = await rejectionMessage(error);
+        setState((current) => ({
+          ...current,
+          error: reason ?? 'The server did not record the resignation.',
+        }));
+      })
       .catch(() => {});
   }, []);
 
@@ -564,6 +674,14 @@ export function useOnlineRoom(): OnlineRoomApi {
     if (!syncConfigured || !supabase || !gameId) return;
     void supabase.functions
       .invoke('game-move', { body: { gameId, action: 'flag', color } })
+      .then(async ({ error }) => {
+        if (!error || isMissingFunction(error)) return;
+        const reason = await rejectionMessage(error);
+        setState((current) => ({
+          ...current,
+          error: reason ?? 'The server did not record the clock.',
+        }));
+      })
       .catch(() => {});
   }, []);
 
@@ -597,6 +715,7 @@ export function useOnlineRoom(): OnlineRoomApi {
     leave,
     sendMove,
     onMove,
+    onReject,
     sendResign,
     onResign,
     sendFlag,

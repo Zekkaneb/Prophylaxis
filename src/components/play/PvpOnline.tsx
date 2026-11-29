@@ -195,9 +195,11 @@ export function PvpOnlineLobby({
   useEffect(
     () =>
       room.onStart((incoming) => {
+        /* A room that failed to seat has no game behind it to start. */
+        if (room.status === 'error') return;
         startRef.current({ control: incoming });
       }),
-    [room.onStart],
+    [room.onStart, room.status],
   );
 
   if (!control) {
@@ -353,7 +355,7 @@ export function PvpOnlineLobby({
             >
               {copied ? 'Copied' : 'Copy code'}
             </button>
-            {room.opponentHere ? (
+            {room.opponentHere && !room.error ? (
               <button
                 type="button"
                 className="primary-btn"
@@ -403,10 +405,13 @@ export function PvpOnlineRoom({
   const titles = useTitleState();
   const ratings = useRatingsMap();
   const ownRating = ratingForSeconds(ratings, control.initialSeconds, control.untimed);
-  const ownerSide: PlayColor = room.role === 'host' ? 'w' : 'b';
+  const ownerSide: PlayColor = room.color ?? (room.role === 'host' ? 'w' : 'b');
   /* Fixed orientation: an online game must not flip the board under you. */
   const game = useLocalPvp({ ...control, autoFlip: false, ownerSide });
   const sentPlyRef = useRef(0);
+  /* Set when the server refused a move: the next snapshot wins even if it is
+     not ahead of this board. */
+  const resyncRef = useRef(false);
   const gameRef = useRef(game);
   gameRef.current = game;
 
@@ -464,8 +469,12 @@ export function PvpOnlineRoom({
         const current = gameRef.current;
         const behind = snapshot.ply > current.state.sans.length;
         const ended = snapshot.status === 'finished' && current.state.status !== 'finished';
-        if (snapshot.ply < current.state.sans.length) return;
-        if (!behind && !ended) return;
+        /* After a refusal the server's game is the one to keep, even when it is
+           level with or behind this board. */
+        const forced = resyncRef.current;
+        if (!forced && snapshot.ply < current.state.sans.length) return;
+        if (!forced && !behind && !ended) return;
+        resyncRef.current = false;
         if (current.restore(snapshot)) sentPlyRef.current = snapshot.sans.length;
       }),
     [room.onSnapshot]
@@ -519,6 +528,33 @@ export function PvpOnlineRoom({
         }
       }),
     [ownerSide, room.onMove],
+  );
+
+  /* A move the server refused never happened, so the board takes it back off.
+     Keeping it would leave this board on a position the game does not have, and
+     then neither seat can move again. */
+  useEffect(
+    () =>
+      room.onReject(() => {
+        const current = gameRef.current;
+        const sans = current.state.sans;
+        if (sans.length === 0) return;
+        resyncRef.current = true;
+        /* `restore` replays SANs, so dropping the last one puts the position
+           back exactly as it stood before the refused move. */
+        current.restore({
+          sans: sans.slice(0, -1),
+          whiteTimeMs: Math.round(current.clock.whiteMs),
+          blackTimeMs: Math.round(current.clock.blackMs),
+          status: 'playing',
+          result: null,
+          reason: null,
+          flaggedColor: null,
+          startedAt: current.state.startedAt,
+        });
+        sentPlyRef.current = sans.length - 1;
+      }),
+    [room.onReject],
   );
 
   /* The server pays the rating (`finish_game`), so this screen no longer calls
@@ -662,6 +698,7 @@ export function PvpOnlineRoom({
         title: titles.worn,
       }}
       opponent={room.opponent}
+      error={room.error}
       ratingMove={ratingMove}
       savedGameId={savedGameId}
       saveError={saveError}
