@@ -44,6 +44,18 @@ export interface UserRatingRow {
   /** Rated games finished in this category. */
   games_played: number;
   /**
+   * The change the most recent rated game made to `rating`, signed.
+   *
+   * Published with the profile so the leaderboard can show which way a player
+   * is moving, not just where they stand.
+   */
+  last_delta?: number;
+  /**
+   * The last few ratings this category held, oldest first: the shape the
+   * leaderboard's trend line draws. Capped, so a row cannot grow forever.
+   */
+  history?: number[];
+  /**
    * The most recent rated games' performance ratings, newest first.
    *
    * This is the norm window: a title's norm is the average of the newest N of

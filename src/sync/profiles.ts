@@ -1,5 +1,6 @@
 import { playerDisplayName, type PlayerProfile } from '../profile/playerProfile.ts';
 import { supabase, syncConfigured } from './client.ts';
+import { loadRatings } from '../play/ratingStore.ts';
 
 /**
  * The public half of a player: name, rating and flag.
@@ -18,7 +19,7 @@ export interface PublicProfile {
 }
 
 export const ONLINE_SETUP_MISSING =
-  'Online play is not installed on this account yet. Run supabase/migrations/0007_online_play.sql and 0009_friend_challenges.sql in the Supabase SQL editor, then reload.';
+  'Online play is not installed on this account yet. Run the SQL files in supabase/migrations (0007 onward) in the Supabase SQL editor, then reload.';
 
 /** Missing table, missing function, or a stale PostgREST schema cache. */
 export function readableBackendError(message: string): string {
@@ -54,6 +55,9 @@ export async function currentUserId(): Promise<string | null> {
  *
  * Best effort: a player who never opens a friends or online screen should not
  * be shown an error about a table they have not used yet.
+ *
+ * The four category ratings travel with the name and flag: the leaderboard
+ * filters by time control, and the row is the only place it can read them.
  */
 export async function publishPublicProfile(profile: PlayerProfile): Promise<string | null> {
   if (!syncConfigured || !supabase) return null;
@@ -61,12 +65,28 @@ export async function publishPublicProfile(profile: PlayerProfile): Promise<stri
   if (!userId) return null;
 
   try {
+    const ratings = await loadRatings();
     const { error } = await supabase.from('profiles').upsert(
       {
         user_id: userId,
         display_name: playerDisplayName(profile),
         elo: profile.elo,
         country: profile.country ?? null,
+        bullet: ratings.bullet?.rating ?? null,
+        blitz: ratings.blitz?.rating ?? null,
+        rapid: ratings.rapid?.rating ?? null,
+        classical: ratings.classical?.rating ?? null,
+        bullet_delta: ratings.bullet?.last_delta ?? null,
+        blitz_delta: ratings.blitz?.last_delta ?? null,
+        rapid_delta: ratings.rapid?.last_delta ?? null,
+        classical_delta: ratings.classical?.last_delta ?? null,
+        /* The picture and the trend the ranked row draws. Published from the
+           same local rows, so the board never shows a stale shape. */
+        avatar: profile.avatar ?? null,
+        bullet_history: ratings.bullet?.history ?? null,
+        blitz_history: ratings.blitz?.history ?? null,
+        rapid_history: ratings.rapid?.history ?? null,
+        classical_history: ratings.classical?.history ?? null,
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'user_id' },

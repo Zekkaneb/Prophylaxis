@@ -44,8 +44,8 @@
 
 .dash-flame .streak-flame {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 27px;
+  height: 27px;
 }
 
 .dash-ring__track,
@@ -680,13 +680,13 @@
    rather than adding a column to the strip. */
 .dash-flame {
   position: absolute;
-  top: -3px;
-  right: -5px;
+  top: -4px;
+  right: -6px;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line-soft);
   background: var(--panel);
@@ -716,7 +716,15 @@
 }
 
 .streak-flame__core {
-  opacity: 0.42;
+  /* The inner core is the lit part of the flame: near-white over the accent,
+     fully opaque, so it reads as fire rather than as a darker hole. */
+  fill: color-mix(in srgb, #fff 62%, currentColor);
+  opacity: 1;
+}
+
+/* A small halo on the core, so it glows against the dried accent tone. */
+.streak-flame.is-lit .streak-flame__core {
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--accent) 70%, transparent));
 }
 
 /* Cold: a flat grey outline, no motion — the habit is there, unlit. */
@@ -724,12 +732,18 @@
   opacity: 0.55;
 }
 
+/* Cold core: still visible, but as a hollow outline rather than a light. */
+.streak-flame.is-cold .streak-flame__core {
+  fill: var(--panel);
+  opacity: 0.9;
+}
+
 .streak-flame.is-lit .streak-flame__body {
   animation: streak-flame-lick 1.7s var(--ease) infinite;
 }
 
 .streak-flame.is-lit .streak-flame__core {
-  opacity: 0.8;
+  opacity: 1;
   animation: streak-flame-core 1.05s var(--ease) infinite;
 }
 
@@ -750,11 +764,12 @@
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.85;
+    opacity: 1;
   }
   50% {
     transform: scale(0.88, 1.14);
-    opacity: 0.5;
+    /* The pulse is in the shape only: the core stays lit. */
+    opacity: 0.92;
   }
 }
 

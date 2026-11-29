@@ -1,32 +1,75 @@
+/* The board fills its room: a dense crosstable across the whole page width,
+   the way a rating list reads in print — rank, face, name, flag, rating, the
+   last move, and the shape of recent form. */
 .leaderboard {
-  max-width: 720px;
-  padding: 6px 0 40px;
+  --lb-up: #4ade80;
+  --lb-down: var(--danger);
+  --lb-columns: 84px minmax(0, 1fr) 118px 108px 92px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100dvh - 210px);
+  padding: 4px 0 32px;
+}
+
+[data-theme='light'] .leaderboard {
+  --lb-up: #1a7f37;
 }
 
 .leaderboard__bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 0 4px 12px;
   border-bottom: 1px solid var(--line-soft);
 }
 
-.leaderboard__note {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.02em;
+/* Time-control filters: the board ranks one format at a time, rapid first. */
+.leaderboard__filters {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--surface-1);
 }
 
-.leaderboard__note strong {
+.leaderboard__filter {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 15px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.leaderboard__filter:hover {
   color: var(--text);
+}
+
+.leaderboard__filter.is-active {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--text);
+}
+
+.leaderboard__filter:focus-visible,
+.leaderboard__retry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .leaderboard__retry {
   border: 1px solid var(--line-soft);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 6px 14px;
   background: var(--surface-1);
   color: var(--soft);
   font: inherit;
@@ -42,55 +85,114 @@
   border-color: var(--accent);
 }
 
-.leaderboard__retry:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Column labels, on the same grid as the rows. */
+.leaderboard__head {
+  display: grid;
+  grid-template-columns: var(--lb-columns);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 8px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
-/* One grid for every row, so names and ratings line up down the page. */
+.leaderboard__head-right {
+  text-align: right;
+}
+
 .leaderboard__list {
+  flex: 1 1 auto;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--line-soft);
 }
 
 .leaderboard__row {
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) 44px 64px;
+  grid-template-columns: var(--lb-columns);
   align-items: center;
   gap: 10px;
-  padding: 11px 10px;
+  padding: 9px 16px;
   border-bottom: 1px solid var(--line-soft);
+  transition: background var(--dur) var(--ease);
 }
 
-.leaderboard__row.is-podium .leaderboard__rank {
+.leaderboard__row:hover {
+  background: var(--surface-1);
+}
+
+.leaderboard__row.is-podium .leaderboard__rank > span:first-child {
   color: var(--accent);
 }
 
 .leaderboard__row.is-me {
   background: color-mix(in srgb, var(--accent) 9%, transparent);
-  border-radius: 12px;
-  border-bottom-color: transparent;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
+/* Rank and the move it made since this browser last saw the board. */
 .leaderboard__rank {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+}
+
+.leaderboard__move {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.leaderboard__move.is-up {
+  color: var(--lb-up);
+}
+
+.leaderboard__move.is-down {
+  color: var(--lb-down);
 }
 
 .leaderboard__name {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
   color: var(--text);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 550;
+}
+
+.leaderboard__name-text {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* A face when the player has one, their initials when they do not. */
+.leaderboard__avatar {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line-soft);
+}
+
+.leaderboard__avatar--initials {
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .leaderboard__you {
@@ -105,25 +207,84 @@
   letter-spacing: 0.06em;
 }
 
-.leaderboard__flag {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-}
-
 .leaderboard__elo {
   color: var(--soft);
-  font-size: 14px;
+  font-size: 14.5px;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
-.leaderboard__empty-line,
-.leaderboard__mine {
-  margin: 14px 4px 0;
+/* Movement: ▲ green for a gain, ▼ red for a loss, a quiet dash for none. */
+.leaderboard__delta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.leaderboard__delta.is-up {
+  color: var(--lb-up);
+}
+
+.leaderboard__delta.is-down {
+  color: var(--lb-down);
+}
+
+.leaderboard__delta.is-flat {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.leaderboard__arrow {
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Trend: a sparkline of the last ratings, coloured by where it ended up. */
+.leaderboard__trend {
+  justify-self: end;
+  width: 76px;
+  height: 22px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.leaderboard__trend.is-up {
+  stroke: var(--lb-up);
+}
+
+.leaderboard__trend.is-down {
+  stroke: var(--lb-down);
+}
+
+.leaderboard__trend.is-empty {
+  display: block;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+.leaderboard__note {
+  margin: 14px 6px 0;
   color: var(--muted);
   font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.leaderboard__note strong {
+  color: var(--text);
+}
+
+.leaderboard__empty-line,
+.leaderboard__mine {
+  margin: 16px 6px 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .leaderboard__mine strong {
@@ -132,8 +293,8 @@
 
 /* Loading, signed-out and error states share one quiet panel. */
 .leaderboard--empty {
-  max-width: 560px;
-  padding: 22px 0;
+  max-width: 620px;
+  padding: 26px 4px;
 }
 
 .leaderboard--empty p {
@@ -149,10 +310,38 @@
   color: var(--muted);
 }
 
-@media (max-width: 560px) {
-  .leaderboard__row {
-    grid-template-columns: 38px minmax(0, 1fr) 34px 54px;
-    gap: 8px;
-    padding: 10px 4px;
+@media (max-width: 1000px) {
+  .leaderboard {
+    --lb-columns: 68px minmax(0, 1fr) 96px 96px 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .leaderboard {
+    --lb-columns: 60px minmax(0, 1fr) 88px 84px;
+  }
+
+  .leaderboard__row .leaderboard__trend,
+  .leaderboard__head > :last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .leaderboard {
+    --lb-columns: 50px minmax(0, 1fr) 76px;
+  }
+
+  .leaderboard__head {
+    display: none;
+  }
+
+  .leaderboard__row .leaderboard__delta,
+  .leaderboard__row .leaderboard__flag {
+    display: none;
+  }
+
+  .leaderboard__bar {
+    flex-wrap: wrap;
   }
 }

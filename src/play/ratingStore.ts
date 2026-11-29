@@ -24,6 +24,9 @@ import { evaluateTitles } from './titleStore.ts';
 
 export const RATING_EVENT = 'openinglab:ratings-changed';
 
+/** How many ratings the trend line keeps; roughly a dozen games of history. */
+export const HISTORY_POINTS = 14;
+
 /** What a player who has not chosen a seed yet starts from. */
 export const DEFAULT_SEED_RATING = 800;
 
@@ -216,6 +219,11 @@ async function applyNow(input: RatedGameInput): Promise<RatedGameResult> {
     streak: outcome.streak,
     games_played: outcome.gamesPlayed,
     norm_games: window,
+    /* Kept beside the rating: the leaderboard prints the last move, and a
+       rating row that forgot it could not answer "up or down?". */
+    last_delta: outcome.rating - before.rating,
+    /* The trend the leaderboard draws: the newest readings, oldest first. */
+    history: [...(before.history ?? [before.rating]), outcome.rating].slice(-HISTORY_POINTS),
     updated_at: Date.now(),
   };
 
