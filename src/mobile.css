@@ -134,19 +134,23 @@
     display: none;
   }
 
+  /* Same row as the brand and settings: the rooms are the row below it. It is
+     the search row of the rail's footer, so it opens the palette from here. */
   .sidenav__search {
-    /* Same row as the brand and settings: the rooms are the row below it. */
     order: 1;
-    flex: 1 1 90px;
+    flex: 1 1 44px;
     min-width: 0;
-    /* Leaves the floating account pill its corner instead of letting the field
-       run underneath it. */
-    margin-right: 74px;
   }
 
-  .sidenav__search form,
-  .sidenav__search-btn {
+  .sidenav__search-trigger {
     height: 44px;
+    justify-content: center;
+  }
+
+  /* The open spacer belongs to the desk column; in a wrapping bar it would
+     claim the rest of the first row. */
+  .sidenav__spacer {
+    display: none;
   }
 
   .sidenav .sidebar-bottom {
@@ -178,9 +182,9 @@
   .sidenav .main-nav {
     order: 2;
     display: grid;
-    /* Seven rooms, one row: the strip must never wrap its last room onto a
-       second line and double the height of the app bar. */
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    /* Five destinations, one row: the strip must never wrap its last one onto
+       a second line and double the height of the app bar. */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
     flex: 1 0 100%;
     width: 100%;

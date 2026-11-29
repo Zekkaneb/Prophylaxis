@@ -112,17 +112,35 @@
 }
 
 .leaderboard__row {
+  position: relative;
   display: grid;
   grid-template-columns: var(--lb-columns);
   align-items: center;
   gap: 10px;
   padding: 9px 16px;
   border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
   transition: background var(--dur) var(--ease);
 }
 
 .leaderboard__row:hover {
-  background: var(--surface-1);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+/* One button over the whole row: the profile is what a row means. */
+.leaderboard__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.leaderboard__hit:focus-visible {
+  outline-offset: -3px;
 }
 
 .leaderboard__row.is-podium .leaderboard__rank > span:first-child {

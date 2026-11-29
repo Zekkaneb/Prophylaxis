@@ -1,9 +1,9 @@
 /* --------------------------------------------------------------------------
    Side navigation rail
 
-   The old top bar folded into a left column. It keeps the brand, the room
-   links, search, board size, sound, settings and the local data actions, and
-   collapses to a strip of glyphs so a board room can reclaim the width.
+   Five destinations at the top, an open spacer, then the footer: search, the
+   player card and three utilities. The rail folds to a strip of glyphs so a
+   board room can reclaim the width; the flyouts still open beside it.
    -------------------------------------------------------------------------- */
 
 .sidenav {
@@ -17,9 +17,9 @@
   width: var(--nav-width);
   height: 100dvh;
   min-height: 0;
-  /* The rail owns its height: the room list scrolls inside it so the footer
-     actions keep their space on short windows. */
-  overflow: hidden;
+  /* Flyouts hang outside the rail, so nothing here may clip them. The rows fit
+     a short window without scrolling: five destinations and a compact footer. */
+  overflow: visible;
   padding: 16px 12px 18px;
   border-right: 1px solid var(--line-soft);
   background: var(--nav);
@@ -106,15 +106,9 @@
 /* ------------------------------- room links ------------------------------- */
 
 .sidenav .main-nav {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  /* Rows keep the height of their contents and the list scrolls, which is what
-     the rail rule above describes. Without this the grid stretches the rooms
-     over the whole rail — tall rows beside the footer's 47px buttons — so the
-     icons drift apart on a tall window and the last ones run off a short one. */
+  display: grid;
+  flex: none;
+  gap: 4px;
   align-content: start;
 }
 
@@ -124,7 +118,15 @@
   min-width: 0;
 }
 
-/* The current room keeps a thin gold rule on the rail's edge, so the active
+/* Every row answers the pointer with the accent, not a neutral grey. The wash
+   stays well under the selected plate, so only the page's own row ever reads
+   as the current one. */
+.sidenav .nav-item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--text);
+}
+
+/* The current room keeps a thin accent rule on the rail's edge, so the active
    tab reads even where the tinted background is subtle. */
 .sidenav .nav-item.active::before {
   content: '';
@@ -142,12 +144,19 @@
   left: -10px;
 }
 
+/* The page's own row keeps the accent even while the pointer is elsewhere, and
+   the hover tint never overrides it. */
+.sidenav .nav-item.active:hover {
+  background: var(--accent-dark);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .sidenav .nav-item em {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-
 
 .sidenav .nav-item:disabled {
   opacity: 0.5;
@@ -163,101 +172,409 @@
   width: auto;
 }
 
+/* --------------------------------- groups --------------------------------- */
+
+.nav-group {
+  position: relative;
+}
+
+.nav-group__trigger {
+  width: 100%;
+}
+
+/* A caret, not a second glyph column: it sits after the label, at the edge. */
+.nav-group__caret {
+  width: auto !important;
+  margin-left: auto;
+  color: var(--text-tertiary);
+  font-size: 13px !important;
+  line-height: 1;
+  transition: transform 160ms var(--ease);
+}
+
+.nav-group.is-open .nav-group__caret {
+  transform: rotate(90deg);
+}
+
+.nav-group__trigger.active .nav-group__caret {
+  color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* The panel floats beside the rail so opening it never shifts the rooms. It is
+   painted with the rail's own surface, so the flyout reads as the same column
+   unfolding rather than a separate menu. */
+.nav-flyout {
+  position: absolute;
+  top: -6px;
+  left: calc(100% + 10px);
+  z-index: 5;
+  display: grid;
+  gap: 4px;
+  min-width: 204px;
+  padding: 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  /* The rail's tone, laid over an opaque panel: a floating menu cannot be
+     translucent — the page behind it would read through the labels. */
+  background: linear-gradient(var(--nav), var(--nav)) var(--panel);
+  box-shadow: var(--elev-2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-4px);
+  transition:
+    opacity 140ms var(--ease),
+    transform 140ms var(--ease),
+    visibility 140ms var(--ease);
+}
+
+/* Bridges the gap between trigger and panel, so crossing it with the pointer
+   does not close the flyout on the way. */
+.nav-flyout::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+}
+
+.nav-group.is-open > .nav-flyout {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Hover is a mouse idea. On a touch screen `:hover` sticks after a tap, which
+   would leave the panel open with no way to dismiss it; there the button's
+   `aria-expanded` state is the only opener. */
+@media (hover: hover) and (pointer: fine) {
+  .nav-group:hover > .nav-flyout,
+  .nav-group:focus-within > .nav-flyout {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.nav-flyout__label {
+  margin: 2px 4px 4px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Same rhythm as a rail row: glyph, label, 10px radius, accent on hover. */
+.nav-flyout__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: var(--type-md);
+  text-decoration: none;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.nav-flyout__item > span {
+  width: 18px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.nav-flyout__item em {
+  font-style: normal;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nav-flyout__item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--text);
+}
+
+/* The room on screen, marked exactly like a rail row: tinted plate, accent
+   ink, and the thin rule the rail uses on its edge. */
+.nav-flyout__item.is-current {
+  background: var(--accent-dark);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-flyout__item.is-current::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+
+.nav-flyout__item.is-current:hover {
+  background: var(--accent-dark);
+  color: var(--accent);
+}
+
+/* ------------------------------ friends online ---------------------------- */
+
+/* Directly under the rooms: who is in the app, at a glance. */
+.sidenav__friends {
+  display: grid;
+  flex: none;
+  gap: 3px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.sidenav__friends-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 4px 3px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidenav__friends-head span {
+  padding: 1px 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}
+
+.sidenav__friends-empty {
+  margin: 0;
+  padding: 2px 4px 4px;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.sidenav__friends-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Six faces fit above the footer; a busier list scrolls instead of pushing
+     the utilities off the rail. */
+  max-height: 196px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sidenav__friend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--type-sm);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.sidenav__friend:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--text);
+}
+
+.sidenav__friend-face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-tertiary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sidenav__friend em {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The same online dot the friends page uses. */
+.sidenav__friend-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--online, #4ade80);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--online, #4ade80) 22%, transparent);
+}
+
+/* --------------------------------- spacer --------------------------------- */
+
+/* The rail's middle stays empty: navigation at the top, utilities at the foot. */
+.sidenav__spacer {
+  flex: 1 1 auto;
+  min-height: 16px;
+}
+
 /* --------------------------------- search --------------------------------- */
 
+/* Tier one of the footer: a row that opens the palette. */
 .sidenav__search {
   flex: none;
 }
 
-.sidenav__search form {
+.sidenav__search-trigger {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 9px;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
   border: 1px solid var(--field-border);
   border-radius: var(--field-radius);
   background: var(--field-bg);
   color: var(--muted);
+  font: inherit;
   font-size: var(--type-sm);
-  transition: border-color var(--dur) var(--ease);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    border-color 160ms var(--ease);
 }
 
-.sidenav__search form:focus-within {
+.sidenav__search-trigger:hover {
+  color: var(--text);
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
-.sidenav__search input {
-  flex: 1 1 auto;
-  min-width: 0;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font: inherit;
-  outline: none;
-}
-
-.sidenav__search input::placeholder {
-  color: var(--muted);
-}
-
-/* The field owns one clear affordance: the native cancel button would sit next
-   to ours and give the same action two different looks. */
-.sidenav__search input::-webkit-search-cancel-button,
-.sidenav__search input::-webkit-search-decoration {
-  display: none;
-  -webkit-appearance: none;
-}
-
-.sidenav__clear {
-  display: grid;
-  place-items: center;
+.sidenav__search-trigger > span {
   flex: none;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--surface-3);
-  color: var(--text-tertiary);
-  font-size: 9px;
+  font-size: 15px;
   line-height: 1;
-  transition:
-    color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
 }
 
-.sidenav__clear:hover {
-  color: var(--text);
+.sidenav__search-trigger em {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
 }
 
-.sidenav__clear:active {
-  transform: translateY(1px);
-}
-
-.sidenav__search-btn {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: var(--field-radius);
+.sidenav__search-trigger kbd {
+  flex: none;
+  padding: 2px 5px;
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
   background: var(--surface-1);
-  color: var(--muted);
-  font-size: 14px;
-  cursor: pointer;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
 }
 
-.sidenav__search-btn:hover {
-  color: var(--text);
+.sidenav.is-collapsed .sidenav__search-trigger {
+  justify-content: center;
+  padding: 0;
 }
 
 /* ---------------------------------- footer -------------------------------- */
 
 .sidenav .sidebar-bottom {
-  margin-top: auto;
-  gap: 3px;
+  display: grid;
   flex: none;
+  gap: 8px;
+}
+
+/* Tier two: the player card, one size larger than an action row. */
+.sidenav__profile {
+  width: 100%;
+}
+
+.sidenav .sidenav__profile .account-rail {
+  padding: 7px 10px;
+}
+
+.sidenav .sidenav__profile .account-rail__badge {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+
+/* Tier three: three evenly spaced utilities on one line. */
+.sidenav__utilities {
+  display: flex;
+  gap: 6px;
+}
+
+.sidenav__util {
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+  background: var(--surface-1);
+  color: var(--muted);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    background-color 160ms var(--ease);
+}
+
+.sidenav__util:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.sidenav__util svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Muted sound still shows the speaker, just quieter. */
+.sidenav__util[aria-pressed='false'] {
+  opacity: 0.62;
+}
+
+.sidenav.is-collapsed .sidenav__utilities {
+  flex-direction: column;
+}
+
+.sidenav.is-collapsed .sidenav__util {
+  flex: none;
+  width: 100%;
+  height: 30px;
 }
 
 /* The design system still carries the old phone rules for the retired bottom
@@ -266,17 +583,19 @@
 @media (max-width: 900px) {
   .sidenav .brand,
   .sidenav .sidebar-bottom {
+    display: grid;
+  }
+
+  .sidenav .brand {
     display: flex;
   }
 
   .sidenav .sidebar-bottom {
-    flex-direction: column;
+    gap: 8px;
   }
 
   .sidenav .main-nav {
     display: grid;
-    flex-direction: initial;
-    gap: 4px;
     width: 100%;
     justify-content: initial;
   }
@@ -287,6 +606,55 @@
     width: 100%;
     padding: 10px 0;
     font-size: 14px;
+  }
+}
+
+  /* On a phone the bar is horizontal, so the flyout drops below the whole bar
+     instead of hanging off a single cell and running past the screen edge. */
+@media (max-width: 640px) {
+  .nav-group {
+    position: static;
+  }
+
+  /* A wrapping bar has no column to put a friends list in. */
+  .sidenav__friends {
+    display: none;
+  }
+
+  .nav-flyout {
+    top: 100%;
+    left: 0;
+    right: 0;
+    min-width: 0;
+    transform: none;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .nav-flyout::before {
+    display: none;
+  }
+
+  /* The strip stacks glyph over label, so a trailing caret would wrap onto a
+     third line and poke out of the bar. Tap already means "open". */
+  .nav-group__caret {
+    display: none;
+  }
+
+  /* No keyboard on a phone: the shortcut chip is noise next to the label. */
+  .sidenav__search-trigger kbd {
+    display: none;
+  }
+
+  /* Only the button opens it here: hover would stick after a tap. */
+  .nav-group:hover > .nav-flyout,
+  .nav-group:focus-within > .nav-flyout {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .nav-group.is-open > .nav-flyout {
+    opacity: 1;
+    visibility: visible;
   }
 }
 

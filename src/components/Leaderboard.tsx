@@ -10,6 +10,7 @@ import {
   type LeaderboardRow,
 } from '../sync/leaderboard.ts';
 import Flag from './Flag';
+import PlayerCard from './PlayerCard';
 import './Leaderboard.css';
 
 /**
@@ -116,6 +117,8 @@ export default function Leaderboard() {
   const [result, setResult] = useState<LeaderboardResult | null>(null);
   const [moves, setMoves] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
+  /* The row whose profile is open; `self` reads this device's own card. */
+  const [openProfile, setOpenProfile] = useState<{ userId: string; self: boolean } | null>(null);
 
   const load = useCallback(async (next: LeaderboardCategory) => {
     setLoading(true);
@@ -258,6 +261,14 @@ export default function Leaderboard() {
                   rank <= 3 ? ' is-podium' : ''
                 }`}
               >
+                {/* The whole row opens the profile; the overlay keeps the
+                    crosstable's grid untouched. */}
+                <button
+                  type="button"
+                  className="leaderboard__hit"
+                  aria-label={`View ${row.display_name}'s profile`}
+                  onClick={() => setOpenProfile({ userId: row.user_id, self: isMe })}
+                />
                 <span className="leaderboard__rank">
                   <span aria-label={`Rank ${rank}`}>{MEDALS[rank] ?? rank}</span>
                   {move !== 0 ? (
@@ -286,7 +297,7 @@ export default function Leaderboard() {
                   {isMe ? <span className="leaderboard__you">You</span> : null}
                 </span>
 
-                <span className="leaderboard__elo">{row.rating.toFixed(1)}</span>
+                <span className="leaderboard__elo">{row.rating.toFixed(0)}</span>
                 <Delta value={row.delta} />
                 <Trend points={row.history} />
               </li>
@@ -300,6 +311,16 @@ export default function Leaderboard() {
           You are <strong>#{result.myRank}</strong> at {LEADERBOARD_LABEL[category].toLowerCase()},
           outside this list until your rating rises.
         </p>
+      ) : null}
+
+      {openProfile ? (
+        <PlayerCard
+          userId={openProfile.self ? undefined : openProfile.userId}
+          self={openProfile.self}
+          relation="none"
+          online={false}
+          onClose={() => setOpenProfile(null)}
+        />
       ) : null}
     </>,
   );

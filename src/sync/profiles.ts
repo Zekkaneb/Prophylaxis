@@ -1,6 +1,7 @@
 import { playerDisplayName, type PlayerProfile } from '../profile/playerProfile.ts';
 import { supabase, syncConfigured } from './client.ts';
 import { loadRatings } from '../play/ratingStore.ts';
+import { RATING_CATEGORIES, type RatingCategory } from '../play/customRating.ts';
 
 /**
  * The public half of a player: name, rating and flag.
@@ -144,6 +145,63 @@ export async function profileJoinedAt(userId: string): Promise<string | null> {
       .maybeSingle();
     if (error) return null;
     return (data as { created_at?: string | null } | null)?.created_at ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** One category as another player publishes it: the number, its last move, its trend. */
+export interface PublicRating {
+  rating: number;
+  delta: number | null;
+  history: number[];
+}
+
+export interface PublicProfileDetail {
+  /** The picture the board draws; null when they have not set one. */
+  avatar: string | null;
+  ratings: Partial<Record<RatingCategory, PublicRating>>;
+}
+
+/**
+ * The rest of a public row: picture, four category ratings and their trends.
+ *
+ * Read separately from the name lookup on purpose. These columns arrived in
+ * migrations 0011 and 0012, and PostgREST fails the whole request when one
+ * named column is missing — losing a trend is cheap, losing every name in the
+ * friends list is not.
+ */
+export async function loadPublicDetail(userId: string): Promise<PublicProfileDetail | null> {
+  if (!syncConfigured || !supabase) return null;
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select(
+        'avatar, bullet, bullet_delta, bullet_history, blitz, blitz_delta, blitz_history, rapid, rapid_delta, rapid_history, classical, classical_delta, classical_history',
+      )
+      .eq('user_id', userId)
+      .maybeSingle();
+    if (error || !data) return null;
+
+    const row = data as Record<string, unknown>;
+    const ratings: PublicProfileDetail['ratings'] = {};
+    for (const category of RATING_CATEGORIES) {
+      const rating = row[category];
+      if (typeof rating !== 'number') continue;
+      const delta = row[`${category}_delta`];
+      const history = row[`${category}_history`];
+      ratings[category] = {
+        rating,
+        delta: typeof delta === 'number' ? delta : null,
+        history: Array.isArray(history)
+          ? history.map((point) => Number(point)).filter((point) => Number.isFinite(point))
+          : [],
+      };
+    }
+    return {
+      avatar: typeof row.avatar === 'string' ? row.avatar : null,
+      ratings,
+    };
   } catch {
     return null;
   }

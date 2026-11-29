@@ -35,11 +35,14 @@ export interface AccountMenuProps {
   variant?: 'corner' | 'rail';
   /** In the rail, the name only shows while the rail is open. */
   collapsed?: boolean;
+  /** Opens the full profile view — the card with ratings, graphs and games. */
+  onOpenProfile?: () => void;
 }
 
 export default function AccountMenu({
   variant = 'corner',
   collapsed = false,
+  onOpenProfile,
 }: AccountMenuProps = {}) {
   const sync = useSync();
   const profile = usePlayerProfile();
@@ -346,9 +349,23 @@ export default function AccountMenu({
                 </h2>
                 {sync.email && <p className="account-muted">{sync.email}</p>}
               </div>
-              <button type="button" className="account-close" onClick={close} aria-label="Close">
-                ✕
-              </button>
+              <div className="account-popover__actions">
+                {onOpenProfile ? (
+                  <button
+                    type="button"
+                    className="account-profile-link"
+                    onClick={() => {
+                      close();
+                      onOpenProfile();
+                    }}
+                  >
+                    View profile
+                  </button>
+                ) : null}
+                <button type="button" className="account-close" onClick={close} aria-label="Close">
+                  ✕
+                </button>
+              </div>
             </header>
 
             {mode !== 'profile' && (

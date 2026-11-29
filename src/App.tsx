@@ -12,8 +12,10 @@ import EndgamesPage from './components/EndgamesPage';
 import GameReviewDashboard from './components/GameReviewDashboard';
 import AnalysisPage from './components/AnalysisPage';
 import SettingsDrawer from './components/SettingsDrawer';
+import PlayerCard from './components/PlayerCard';
 import ChallengePill from './components/ChallengePill';
 import WhatsNew from './components/WhatsNew';
+import SearchPalette from './components/SearchPalette';
 import type { PlayRequest } from './components/play/PlaySection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PersistentBoardProvider } from './board/PersistentBoard';
@@ -112,12 +114,16 @@ export default function App() {
   const [studyChapter, setStudyChapter] = useState<number | null>(null);
   /* A side line chosen from the course page, opened with its chapter. */
   const [studySide, setStudySide] = useState<{ ply: number; alt: number } | null>(null);
-  const [query, setQuery] = useState('');
+  /* The rail's search row opens a palette; the library is no longer filtered
+     by a text field in the navigation. */
+  const [searchOpen, setSearchOpen] = useState(false);
   /* A finished game handed from Play to Review, analysed as soon as it opens. */
   const [reviewGameId, setReviewGameId] = useState<string | null>(null);
   /* A line handed from the sandbox to Review, analysed the same way. */
   const [reviewPgn, setReviewPgn] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  /* This device's own profile card: the one behind every name, including yours. */
+  const [profileOpen, setProfileOpen] = useState(false);
   const [busy, setBusy] = useState<'export' | 'import' | null>(null);
   /* A play view asked for from the rail (Friends). The nonce makes a repeat
      request distinct, so pressing it twice still lands on the list. */
@@ -238,6 +244,18 @@ export default function App() {
     [go],
   );
   const openSettings = useCallback(() => setSettingsOpen(true), []);
+  const openProfile = useCallback(() => setProfileOpen(true), []);
+  const closeProfile = useCallback(() => setProfileOpen(false), []);
+  /* A game picked from the profile opens the reviewer, so the card gets out of
+     the way instead of sitting over the board. */
+  const reviewProfileGame = useCallback(
+    (gameId: string) => {
+      setProfileOpen(false);
+      setReviewGameId(gameId);
+      go({ tab: 'review', courseId: null });
+    },
+    [go],
+  );
   const exitStudy = useCallback(() => go({ courseId: null }), [go]);
   const backToOverview = useCallback(() => {
     setStudyChapter(null);
@@ -299,13 +317,35 @@ export default function App() {
     },
     [go],
   );
-  const handleSearchSubmit = useCallback(
-    () => go({ tab: 'courses', courseId: null }),
-    [go],
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  /* A hit opens the course page, or the named chapter straight onto the board. */
+  const openSearchHit = useCallback(
+    (courseId: string, chapterIndex: number | null) => {
+      setSearchOpen(false);
+      openCourse(courseId, 'learn', chapterIndex);
+    },
+    [openCourse],
   );
+  const browseLibrary = useCallback(() => {
+    setSearchOpen(false);
+    go({ tab: 'courses', courseId: null });
+  }, [go]);
   const handleToggleSound = useCallback(() => setSoundOn(!soundOn), [setSoundOn, soundOn]);
   const handleExportClick = useCallback(() => void handleExport(), [handleExport]);
   const handleImportClick = useCallback(() => fileInput.current?.click(), []);
+
+  /* ⌘K / Ctrl+K is the palette's own door, from any room. */
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+      if (event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      setSearchOpen((value) => !value);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   /* Every room opens on a fitted board: the corner grip is the only manual
      adjustment left, so a stale size never follows the user into a new board. */
@@ -336,11 +376,10 @@ export default function App() {
       <SideNav
         tab={route.tab}
         soundOn={soundOn}
-        query={query}
-        onQuery={setQuery}
-        onSearchSubmit={handleSearchSubmit}
+        onSearch={openSearch}
         onNavigate={navigateTab}
         onSettings={openSettings}
+        onOpenProfile={openProfile}
         onFriends={openFriends}
         onToggleSound={handleToggleSound}
       />
@@ -404,12 +443,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <CourseLibrary
-                  query={query}
-                  onClearSearch={() => setQuery('')}
-                  onStudy={openCourse}
-                  onNotify={notify}
-                />
+                <CourseLibrary onStudy={openCourse} onNotify={notify} />
               </div>
             ))}
 
@@ -525,7 +559,23 @@ export default function App() {
 
       {/* The knock and the release note both live outside the room boundary:
           a challenge arriving on a crashing tab is still worth seeing. */}
+      {profileOpen ? (
+        <PlayerCard
+          self
+          relation="self"
+          online
+          onClose={closeProfile}
+          onReviewGame={reviewProfileGame}
+        />
+      ) : null}
+
       <ChallengePill onJoin={joinChallenge} />
+      <SearchPalette
+        open={searchOpen}
+        onClose={closeSearch}
+        onOpen={openSearchHit}
+        onBrowse={browseLibrary}
+      />
       <WhatsNew />
 
       <input
