@@ -1,0 +1,119 @@
+[Event "The Nimzo-Indian Defense: Introduction - Starting Moves"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E20"]
+[Opening "Nimzo-Indian Defense"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "Introduction - Starting Moves"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/07UOLJ8J"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "17:56:18"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 *
+
+
+[Event "The Nimzo-Indian Defense: 4. e3 - St. Petersburg Variation"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E43"]
+[Opening "Nimzo-Indian Defense: St. Petersburg Variation"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "4. e3 - St. Petersburg Variation"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/UyfetYsp"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "17:57:30"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 b6 5. Nf3 (5. Ne2 Ba6 6. a3 (6. Qb3 c5 7. a3 (7. Bd2 Nc6 8. a3 Bxc3 9. Nxc3 cxd4 10. exd4 (10. Nb5 Ne4 11. exd4 Nxd2 12. Kxd2 Bxb5 13. cxb5 Nxd4) 10... Nxd4) (7. d5 O-O 8. a3 Ba5 9. Qa4 Qe7) 7... Ba5 (7... Bxc3+ 8. Nxc3 Nc6 9. d5 Na5 10. Qa4 Qc7 11. Bd2 (11. Be2 exd5 12. cxd5 Bxe2 13. Nxe2 c4) (11. b4 cxb4 12. axb4 Bxc4 13. d6 Qc8 14. Nb5 Bxb5 15. Bxb5 Nb7 16. Ba6 Qb8 17. Bb2 Nxd6 18. Be5 Nfe4 19. f3) 11... exd5 12. Nxd5 Nxd5) 8. Qa4 Nc6 9. Bd2 O-O 10. dxc5 bxc5 11. Nf4 Bb7) (6. Ng3 Bxc3+ 7. bxc3 d5 8. Qf3 O-O 9. cxd5 Qxd5 10. e4 Qa5 11. Bxa6 Qxa6 12. Bg5 Nbd7 13. e5 Nd5) 6... Bxc3+ 7. Nxc3 d5 8. Qa4+ (8. b3 O-O 9. Bd3 (9. Be2 Nc6) 9... Nc6 10. cxd5 (10. c5 Bxd3 11. Qxd3 bxc5 12. dxc5 Nd7) (10. b4 Bxc4) (10. a4 e5 11. Nxd5 (11. dxe5 Nxe5 12. cxd5 (12. Be2 dxc4) (12. O-O dxc4) 12... Nxd3+) 11... Nxd5 12. cxd5 Bxd3 13. Qxd3 Qxd5) 10... Bxd3 11. dxc6 Ba6) 8... c6 9. Qb4 dxc4 10. Bxc4 Nd5 11. Nxd5 exd5 12. Bxa6 Nxa6 13. Qa4 Nb8 14. Bd2 O-O) 5... Bb7 6. Bd3 O-O 7. O-O c5 8. Na4 cxd4 9. exd4 (9. Nxd4 d5 10. b3 Nc6 11. a3 Bd6) 9... Re8 10. a3 Bf8 11. Be3 (11. b4 d6 12. Be3 Nbd7 13. Rc1 Rc8 14. d5 (14. c5 dxc5 15. dxc5 bxc5 16. Nxc5 Nxc5 17. Bxc5 Bxc5 18. Rxc5 Rxc5 19. bxc5 Qa5 20. Qc2 Rc8) 14... exd5 15. cxd5) (11. Bf4 d6 { [%csl Ge6,Gd6] }) (11. Nc3 { [%csl Gc3] } 11... h6 { [%csl Gh6] } 12. d5 exd5 13. cxd5 Na6 14. b4 Nc7) 11... d5 12. c5 bxc5 13. Nxc5 Bxc5 14. dxc5 e5 15. Bg5 h6 16. Bh4 e4 17. Bb5 exf3 18. Bxe8 Qxe8 19. Bxf6 gxf6 20. Qxf3 Qc6 21. Qg4+ Kh7 22. Rae1 *
+
+
+[Event "The Nimzo-Indian Defense: 4. Qc2 - Berlin Variation"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E38"]
+[Opening "Nimzo-Indian Defense: Classical Variation, Berlin Variation"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "4. Qc2 - Berlin Variation"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/FklYgsSY"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "21:28:00"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 c5 5. e3 (5. dxc5 O-O 6. Nf3 (6. a3 Bxc5 7. Nf3 b6 8. Bf4 Bb7 9. Rd1 Nc6 10. e3 Nh5 11. Bg3 Be7 12. Nb5 Nxg3 13. hxg3 h6) 6... Na6 7. Bf4 Nxc5 8. e3 Nfe4 9. Be5 f6 10. Bd4) 5... Nc6 6. Nf3 (6. Ne2 d5 7. cxd5 exd5) 6... O-O 7. Bd3 d5 *
+
+
+[Event "The Nimzo-Indian Defense: 4. Nf3 - Kasparov Variation"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E43"]
+[Opening "Nimzo-Indian Defense: St. Petersburg Variation"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "4. Nf3 - Kasparov Variation"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/UuD302kv"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "21:33:42"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 b6 5. e3 (5. Qb3 c5 6. Bg5 Bb7 7. e3 O-O 8. a3 Bxc3+ 9. bxc3 Nc6) (5. Qc2 Bb7 6. a3 Bxc3+ 7. Qxc3 O-O 8. e3 d6 9. Be2 Ne4 10. Qc2 Nd7) (5. Bg5 h6 6. Bh4 Bb7 7. e3 g5 8. Bg3 Ne4 9. Qc2 Bxc3+ 10. bxc3 d6 11. Bd3 f5) 5... Bb7 (5... Ne4 6. Qc2 Bb7 7. Bd3 f5 8. Bxe4 (8. O-O Bxc3 9. bxc3 O-O) 8... fxe4 9. Nd2 Qh4) 6. Bd3 O-O 7. O-O c5 8. Na4 cxd4 9. exd4 Re8 10. a3 Bf8 11. b4 Nc6 *
+
+
+[Event "The Nimzo-Indian Defense: 4. g3 - Romanishin Variation"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E20"]
+[Opening "Nimzo-Indian Defense: Romanishin Variation"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "4. g3 - Romanishin Variation"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/3WaRBtPI"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "21:35:11"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. g3 O-O 5. Bg2 d5 6. Nf3 dxc4 7. O-O (7. a3 Bxc3+ 8. bxc3 c5 9. dxc5 (9. O-O cxd4 10. cxd4 Nc6) 9... Qxd1+ 10. Kxd1 Rd8+ 11. Nd2 Na6 12. c6 bxc6 13. Bxc6 Rb8) 7... Nc6 8. a3 (8. Ne5 Nxd4 9. e3 (9. Nxc4 Nc6 10. Bxc6 bxc6 11. Qb3 a5 12. a3 Be7 13. Ne5 Qe8 14. Rd1 c5)) 8... Be7 9. e4 (9. Be3 Na5) (9. Qa4 Nxd4 10. Rd1 c5 11. b4 Bd7 12. b5 Nd5) 9... Na5 10. Be3 Nb3 11. Rb1 c5 12. dxc5 (12. d5 exd5 13. exd5 Bf5) 12... Bxc5 13. Bxc5 Nxc5 14. Qxd8 Rxd8 15. Ne5 b6 16. Nc6 Rd7 17. Ne5 Rd8 18. Nc6 Re8 19. e5 Nd5 *
+
+
+[Event "The Nimzo-Indian Defense: 4. Bg5 - Leningrad Variation"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E31"]
+[Opening "Nimzo-Indian Defense: Leningrad Variation, Benoni Defense"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "4. Bg5 - Leningrad Variation"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/YsPpZ47u"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "21:38:07"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Bg5 c5 5. d5 (5. Nf3 h6 6. Bxf6 (6. Bh4 g5 7. Bg3 g4 8. Ne5 Ne4 9. Nxg4 Nxc3 10. bxc3 (10. Qc2 Ne4+ 11. Kd1 Nxg3 12. hxg3 Qg5) 10... Bxc3+) (6. Be3 d5 7. dxc5 Nc6 8. a3 Bxc3+ 9. bxc3 e5 10. cxd5 (10. g3 Be6) 10... Nxd5) 6... Qxf6) 5... h6 6. Bh4 d6 7. e3 Bxc3+ 8. bxc3 e5 9. Qc2 Qe7 10. Nf3 Nbd7 11. Nd2 g5 12. Bg3 Kd8 13. Bd3 Kc7 14. a4 a5 15. Bf5 Nh5 *
+
+
+[Event "The Nimzo-Indian Defense: 4. f3 - Kmoch Variation"]
+[Date "2026.11.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E25"]
+[Opening "Nimzo-Indian Defense: Sämisch Variation, Keres Variation"]
+[StudyName "The Nimzo-Indian Defense"]
+[ChapterName "4. f3 - Kmoch Variation"]
+[ChapterURL "https://lichess.org/study/VEG0eJ9b/neBuULp0"]
+[Annotator "https://lichess.org/@/Funnichessman335"]
+[UTCDate "2026.11.27"]
+[UTCTime "21:50:36"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. f3 d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 Nxd5 8. dxc5 Qa5 9. e4 Ne7 10. Be3 O-O 11. Qb3 Qc7 12. Bb5 Nec6 13. Ne2 Na5 14. Qb4 e5 15. O-O Na6 16. Bxa6 bxa6 17. Rad1 Be6 18. Rd5 Rfb8 19. Qa4 Bxd5 20. exd5 Rb5 21. d6 Qc6 22. Ng3 Rxc5 23. Qg4 Rc4 24. Nf5 (24. Ne4 Rxe4 25. Qxe4 Qxe4 26. fxe4 Nc4 27. Bc5 Rd8 28. Rd1 f6) 24... Rxg4 25. Ne7+ Kf8 26. Nxc6 Ra4 27. Nxa5 Rxa5 *
+
+

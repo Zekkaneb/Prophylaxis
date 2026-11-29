@@ -1,34 +1,261 @@
-[Event "Italian Game"]
-[StudyName "Italian Game — White"]
+[Event "The Italian 🍕🎏 Game📯🎯: Introduction"]
+[Date "2018.05.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game"]
+[StudyName "The Italian Game"]
+[ChapterName "Introduction"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/bu698sXW"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.14"]
+[UTCTime "23:58:04"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 { The Defining move of The Italian Game. White develops his bishop and aims at f7 } { [%csl Gc4,Rf7][%cal Bc4f7] } *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Giuoco Piano"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game: Giuoco Piano"]
+[StudyName "The Italian Game"]
+[ChapterName "Giuoco Piano"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/HRFJLKJk"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "00:00:18"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 { This leads to the Giuoco Piano. } { [%csl Bc4,Rf7,Rc5][%cal Gc4f7] } *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Quiet Variation"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C55"]
+[Opening "Italian Game: Two Knights Defense, Modern Bishop's Opening"]
+[StudyName "The Italian Game"]
+[ChapterName "Quiet Variation"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/icvtK2zl"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "18:17:29"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 { Is a very quiet option } 4... Be7 (4... Bc5 { Transposes back into the Giuoco Piannisimo (Chapter 5) }) 5. O-O O-O 6. Re1 d6 7. a4 Na5 8. Ba2 c5 9. c3 Nc6 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Classical Variation"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C54"]
+[Opening "Italian Game: Classical Variation, Greco Gambit, Traditional Line"]
+[StudyName "The Italian Game"]
+[ChapterName "Classical Variation"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/N6ovDLsh"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "00:07:40"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 { The Classical Variation } { [%csl Bc3,Yd4][%cal Gc3d4] } 4... Nf6 { [%csl Re4][%cal Rf6e4] } 5. d4 (5. d3 d6 6. O-O a6 7. Bb3 Ba7 8. Nbd2 O-O 9. h3 h6 10. Re1 Nh5 11. Nf1 Qf6 12. Be3 Nf4 13. Ng3 g6 14. d4 h5) (5. b4 Bb6 6. d3 d6 7. a4) 5... exd4 6. cxd4 Bb4+ 7. Bd2 (7. Nc3 { Is the Greco Gambit (See chapter 4) } 7... Nxe4 8. O-O Bxc3 9. d5 Bf6 10. Re1 Ne7 11. Rxe4 d6 12. Bg5 Bxg5 13. Nxg5 h6 14. Qe2 hxg5) 7... Bxd2+ (7... Nxe4 8. Bxb4 Nxb4) 8. Nbxd2 d5 { Breaking the center } { [%csl Gd5,Ge4,Gc4][%cal Gd5c4,Gd5e4] } 9. exd5 Nxd5 10. Qb3 Nce7 { When White has more active pieces, but Black has a target on d4 } { [%csl Rd4,Bb3,Bc4,Yf7][%cal Gb3f7,Gf3e5,Gf3g5,Gd2c4,Gd2e4,Gd2f3] } *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Greco Gambit"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C54"]
+[Opening "Italian Game: Classical Variation, Greco Gambit, Moeller-Bayonet Attack"]
+[StudyName "The Italian Game"]
+[ChapterName "Greco Gambit"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/aVJK7IBP"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "08:46:06"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 { [%anno "Goast4", goast4] This is the Greco Gambit } 7... Nxe4 8. O-O Bxc3 (8... Nxc3 9. bxc3 Bxc3 10. Qb3 Bxa1 11. Bxf7+ Kf8 12. Bg5 Ne7 13. Ne5 Bxd4 14. Bg6 d5 15. Qf3+ Kg8 16. Qf7#) 9. d5 Bf6 (9... Ne5 10. bxc3 Nxc4 11. Qd4 Ncd6 12. Qxg7 Qf6 13. Qxf6 Nxf6 14. Re1+ Kd8 (14... Kf8 15. Bh6+ Kg8 16. Re5 Nde4 17. Nd2 d6 18. Nxe4 dxe5 19. Nxf6#) 15. Bg5 Ne8 16. Rxe8+ Kxe8 17. Re1+ Kf8 18. Bh6+ Kg8 19. Re5 { [%anno "Goast4", goast4] 1-0 Greco-NN 1620 } 19... d6 20. Rg5# { [%csl Rg8,Rf8,Rh8,Rh7,Rf7][%cal Rh6f8,Gg5g8] }) 10. Re1 Ne7 11. Rxe4 d6 12. g4 h6 13. h4 { [%cal Rg2g4,Rh2h4,Rg4g5] } 13... g6 14. Qe2 Kf8 15. Bd2 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Giuoco Pianissimo"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C54"]
+[Opening "Italian Game: Classical Variation, Giuoco Pianissimo"]
+[StudyName "The Italian Game"]
 [ChapterName "Giuoco Pianissimo"]
-[White "You"]
-[Black "Opponent"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/BGCKYxgb"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "13:02:48"]
 [Orientation "white"]
+
+{ [%csl Gd5,Gc5,Gb5,Ga5,Ge5,Gf5,Gg5,Gh5] } 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 { White plays slowly, planning to play c2-c3 and d3-d4. } 4... Nf6 5. c3 d6 6. O-O a6 7. Bb3 Ba7 8. Nbd2 { This move protects the e4 pawn, and allows White to play d4. } 8... O-O 9. h3 h6 10. Re1 { Further protecting the pawn } 10... Nh5 11. Nf1 Qf6 12. Be3 Nf4 13. Ng3 g6 14. d4 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Evans Gambit"]
+[Date "2018.05.15"]
 [Result "*"]
-
-1. e4 e5 2. Nf3 Nc6 3. Bc4 {The Italian: the bishop on c4 is the whole point of
-the opening. It stares at f7 and makes Black think about castling.} Bc5 {Black
-copies the idea on f2.} 4. c3 {Prepares d4, and gives the bishop a retreat to c2
-if Black ever plays ...Na5.} Nf6 {Black develops and hits e4.} 5. d3 {The quiet
-Italian. d4 waits until Black has committed a square.} d6 {Black keeps the
-centre closed.} 6. O-O O-O 7. Re1 {The rook takes the file that opens when d4
-finally comes.} a6 {Stops Nb5 and prepares ...b5, the queenside expansion.}
-(7... d5 {The freeing break — but only once Black's development is finished and
-the e5 pawn is safe.}) 8. Bb3 {The bishop steps out of ...Na5's way and keeps
-the long diagonal aimed at f7.} Ba7 {Black keeps the bishop on the a7–g1
-diagonal, where it still watches f2.} *
-
-[Event "Italian Game"]
-[StudyName "Italian Game — White"]
-[ChapterName "The d3 plan"]
-[White "You"]
-[Black "Opponent"]
+[Variant "Standard"]
+[ECO "C52"]
+[Opening "Italian Game: Evans Gambit, Compromised Defense"]
+[StudyName "The Italian Game"]
+[ChapterName "Evans Gambit"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/V3aeD2sT"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "13:51:21"]
 [Orientation "white"]
-[Result "*"]
 
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 {Slower than c3, and very hard to break:
-the centre is held by pawns, so the pieces get the time to find good squares.}
-Nf6 5. c3 d6 6. O-O {King first, always.} h6 {Stops Bg5 and Ng5 tricks before
-they appear.} 7. Re1 O-O 8. Nbd2 {The knight heads for f1 and then g3 — the
-standard reroute when the f3 knight is needed elsewhere.} Re8 {Black mirrors it
-and defends e5 a second time.} *
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 { The fabulous Evans Gambit! } 4... Bxb4 (4... Nxb4 5. O-O d6 6. c3 Nc6 7. d4 exd4 8. cxd4 Nxd4 9. Nxd4) 5. c3 Ba5 6. d4 exd4 (6... Nf6 7. dxe5 Ng4 8. Bg5 f6 9. exf6 gxf6) 7. O-O dxc3 8. Qb3 { [%csl Yb3,Yc4,Rf7][%cal Bb3f7] } 8... Qe7 (8... Qf6 9. Bg5 Qg6) 9. Ba3 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Two Knights Defense"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C57"]
+[Opening "Italian Game: Two Knights Defense, Knight Attack, Normal Variation"]
+[StudyName "The Italian Game"]
+[ChapterName "Two Knights Defense"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/brTMJDCH"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "17:56:05"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 { This is an interesting way to deal with the Italian. Black attacks e4 immediately, and forces White to make a decision. Its drawback is that it blocks in the Queen and this leaves g5 vulnerable. } 4. Ng5 d5 5. exd5 (5. Bxd5 Nxd5) 5... Nxd5 6. Qf3 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Fried Liver Variation"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C59"]
+[Opening "Italian Game: Two Knights Defense, Polerio Defense, Suhle Defense"]
+[StudyName "The Italian Game"]
+[ChapterName "Fried Liver Variation"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/oDIh9bRJ"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "18:00:52"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 (3... d6 4. d4 (4. c3 Nf6 5. Ng5 Nxe4 (5... Be6 6. Nxe6 fxe6 7. Bxe6 Nxe4 8. Bf5 Nc5 9. d4 exd4 10. O-O))) 4. Ng5 { White attacks f7 } { [%csl Yf7,Rc4,Rg5][%cal Bg5f7,Bc4f7] } 4... d5 { Blacks only other playable move is Bc5 } (4... Bc5 { The Wilkes-Barre variation } 5. Bxf7+ Ke7 6. Bd5 Rf8 7. O-O d6 8. c3 Bg4 9. Nf3) 5. exd5 Na5 (5... Nxd5 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3 Nb4 9. O-O c6 10. d4 Qf6) 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 (8. Bd3 Nd5 9. Nf3 Bd6 10. O-O Nf4 11. Re1 Nxd3 12. cxd3) 8... h6 9. Nf3 e4 10. Ne5 Bd6 11. d4 exd3 12. Nxd3 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Four Knights: Italian Variation"]
+[Date "2018.05.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game: Giuoco Pianissimo, Canal Variation"]
+[StudyName "The Italian Game"]
+[ChapterName "Four Knights: Italian Variation"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/UAWmMm38"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.15"]
+[UTCTime "18:11:33"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 { Transposes into a Four Knights style position, except that the bishop is on c4 } 4... Bc5 (4... Nxe4 5. Nxe4 d5 { [%anno "Allonautilus", allonautilus] The center fork trick is possible in this variation. }) 5. d3 d6 6. Bg5 h6 7. Bxf6 { Is a quiet option } *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Anti-Fried Liver Defense"]
+[Date "2018.05.19"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game: Anti-Fried Liver Defense"]
+[StudyName "The Italian Game"]
+[ChapterName "Anti-Fried Liver Defense"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/xKPJEH6M"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.19"]
+[UTCTime "16:03:14"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 { Protecting g5. } 4. d4 { Taking advantage of Blacks wasted tempo } 4... exd4 5. Nxd4 (5. O-O Bc5 6. c3 d3 7. b4 Bb6 8. a4 a6 9. Qb3 Qe7 { GG } { [%anno "knwg11", knwg11] PUT THE SIGN OF COMPLeTELY WINNING }) 5... Qf6 6. Be3 Bc5 7. c3 Ne5 8. Be2 Qg6 9. O-O { Black is in trouble } *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Hungarian Variation"]
+[Date "2018.05.19"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game: Hungarian Defense"]
+[StudyName "The Italian Game"]
+[ChapterName "Hungarian Variation"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/4f7Jv2Wi"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.19"]
+[UTCTime "16:07:47"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 { Very passive } 4. d4 d6 (4... exd4) 5. dxe5 dxe5 6. Qxd8+ Bxd8 7. Nc3 Nf6 8. Be3 a6 9. h3 *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Bad move: 3...Bb4?"]
+[Date "2018.05.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game"]
+[StudyName "The Italian Game"]
+[ChapterName "Bad move: 3...Bb4?"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/lPWlliTf"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.22"]
+[UTCTime "19:31:51"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bb4 { [%anno "Allonautilus", allonautilus] This is an inferior move that allows white to gain all the advantages of the Evans Gambit but without having to give up a pawn. } { [%csl Gb2] } 4. c3 { [%anno "Allonautilus", allonautilus] This looks very similar to a position in the main line of the Evans Gambit, except here white has a pawn on b2. } { [%csl Gb2][%cal Gd2d4] } 4... Ba5 { [%csl Gb2][%cal Gd2d4] } (4... Bc5 { [%csl Gb2][%cal Gd2d4] } 5. d4 { [%csl Gb2] } 5... exd4 { [%csl Gb2] } 6. cxd4 { [%csl Gb2] } 6... Bb4+ { [%csl Gb2] } 7. Bd2 { [%csl Gb2] } 7... Bxd2+ { [%csl Gb2] } 8. Nbxd2 { [%csl Gb2] }) 5. d4 { [%anno "Allonautilus", allonautilus] In any case, white gets all the advantages of the Evans Gambit but retains the b pawn. } (5. O-O { [%csl Gb2][%cal Gd2d4] }) (5. b4 { [%csl Gb4][%cal Gd2d4] } 5... Bb6 { [%csl Gb4][%cal Gd2d4] } 6. d4 { [%csl Gb4] }) *
+
+
+[Event "The Italian 🍕🎏 Game📯🎯: Conclusion"]
+[Date "2018.05.19"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C50"]
+[Opening "Italian Game"]
+[StudyName "The Italian Game"]
+[ChapterName "Conclusion"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/018qI0OZ"]
+[Annotator "https://lichess.org/@/GBA87"]
+[UTCDate "2018.05.19"]
+[UTCTime "16:09:18"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 { Thanks for viewing my study! Please remember to give a heart, and start playing the Italian Game! } *
+
+
+[Event "Rated Bullet game"]
+[Site "https://lichess.org/ZV1RPkgZ"]
+[Date "2020.02.06"]
+[Round "-"]
+[White "immelnikoff"]
+[Black "Haribol"]
+[Result "1-0"]
+[WhiteElo "1525"]
+[BlackElo "1616"]
+[TimeControl "60+0"]
+[Termination "Time forfeit"]
+[Variant "Standard"]
+[ECO "C30"]
+[Opening "King's Gambit Declined: Queen's Knight Defense"]
+[StudyName "The Italian Game"]
+[ChapterName "immelnikoff - Haribol"]
+[ChapterURL "https://lichess.org/study/TBAbiTQe/e31kwqwe"]
+[Annotator "https://lichess.org/@/GBA87"]
+[Orientation "white"]
+
+1. e4 { [%clk 0:01:00] } 1... e5 { [%clk 0:01:00] } (1... c5) 2. f4 { [%clk 0:00:58] } 2... Nc6 { [%clk 0:00:59] } 3. Nf3 { [%clk 0:00:58] } 3... Bc5 { [%clk 0:00:58] } 4. Bc4 { [%clk 0:00:58] } 4... Nf6 { [%clk 0:00:57] } 5. c3 { [%clk 0:00:56] } 5... Ng4 { [%clk 0:00:56] } 6. d4 { [%clk 0:00:48] } 6... exd4 { [%clk 0:00:56] } 7. Nxd4 { [%clk 0:00:45] } 7... Nxd4 { [%clk 0:00:53] } 8. cxd4 { [%clk 0:00:41] } 8... Bb4+ { [%clk 0:00:52] } 9. Bd2 { [%clk 0:00:37] } 9... Ne3 { [%clk 0:00:51] } 10. Qb3 { [%clk 0:00:27] } 10... Bxd2+ { [%clk 0:00:44] } 11. Kxd2 { [%clk 0:00:23] } 11... Nxg2 { [%clk 0:00:41] } 12. Bxf7+ { [%clk 0:00:21] } 12... Kf8 { [%clk 0:00:40] } 13. Bh5 { [%clk 0:00:09] } 13... Qh4 { [%clk 0:00:38] } 14. Bf3 { [%clk 0:00:07] } 14... Qxf4+ { [%clk 0:00:35] } 15. Ke2 { [%clk 0:00:07] } 15... Nh4 { [%clk 0:00:27] } 16. Nd2 { [%clk 0:00:07] } 16... d6 { [%clk 0:00:21] } 17. Raf1 { [%clk 0:00:07] } 17... Qxd2+ { [%clk 0:00:12] } 18. Kxd2 { [%clk 0:00:06] } 18... Ke7 { [%clk 0:00:10] } 19. Qe3 { [%clk 0:00:04] } 19... Be6 { [%clk 0:00:09] } 20. Bg4 { [%clk 0:00:04] } 20... Bxg4 { [%clk 0:00:07] } 21. Qg5+ { [%clk 0:00:03] } 21... Kd7 { [%clk 0:00:04] } 22. Qxg4+ { [%clk 0:00:03] } 22... Kc6 { [%clk 0:00:03] } 23. Qxh4 { [%clk 0:00:03] } 23... Kb6 { [%clk 0:00:03] } 24. Qf2 { [%clk 0:00:02] } 24... c5 { [%clk 0:00:03] } 25. Qe2 { [%clk 0:00:02] } 25... cxd4 { [%clk 0:00:01] } 26. Rf7 { 1-0 White wins on time. } { [%clk 0:00:02] } 1-0
+
+

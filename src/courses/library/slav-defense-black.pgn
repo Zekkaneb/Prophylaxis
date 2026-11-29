@@ -1,0 +1,132 @@
+[Event "Openings (Black) : Slav Defense: Slav Defense : Pure Slav"]
+[Site "https://lichess.org/study/LGKgEao4/r3hBfrpz"]
+[Date "2020.04.20"]
+[Result "*"]
+[Annotator "https://lichess.org/@/MMatkun"]
+[Variant "Standard"]
+[ECO "D15"]
+[Opening "Slav Defense: Alekhine Variation"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Pure Slav"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/kP8Ass4m"]
+[UTCDate "2020.04.20"]
+[UTCTime "16:09:07"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4!? { This is so called "Pure Slav". The idea behind this is 5. ... b5 and black is keeping a pawn. Also, the blacks LSB now has 2 squares to go. That solves usual trouble black players have in Slav Defense. } 5. e3 { [%csl Gb5,Gc4,Gd3,Gb3][%cal Gb7b5,Gf1c4] } (5. a4 Bf5 { 5. a4 has a problem and that problem is that white gives up his e4 square for some time. Black naturally develops his LSB on a natural square and has a good game. } { [%csl Be4] } 6. e3 { [%cal Rf1c4] } 6... e6 { [%cal Bf8b4] } 7. Bxc4 { [%cal Bf8b4] } 7... Bb4 { 7. ... Bb4 is a lot better move than Be7. Be7 is not a bad move, but as white has closed DSB and there is no forking of knight over g5, Bb4 is more sound.
+It puts bishop on fairly active square and it cannot be forced away with a3. } 8. O-O O-O 9. Qe2 { [%cal Re3e4] } 9... Nbd7 10. e4 Bg6 { [%cal Bf6e4,Bb4c3,Bg6e4] } 11. Bd3 { White managed to get a good grip of center, just as planned.
+Black will have to either attack the center or try the a5 or seek a play over d file.
+One of the good plans is also Bh5, which pins the knight for quite some time. } 11... Bh5 { [%csl Bf7,Be6,Bc6,Bb7][%cal Bh5f3] }) (5. Ne5 { Variation if not played right, black can lose in few moves. Very tricky and knowing the theory and system of this line is very important if you ever want to play "Pure Slav". } 5... b5 6. g3 { Strongest move here for white. Any other move does not really give white and counterplay as fianchetting the bishop on g2. } 6... Bb7 7. Bg2 { [%cal Re5c6,Rg2c6] } 7... Nd5 { If you ask me, Nd5 is the only not so passive move. It forces white to either exchange knight on d5 ( which is not good ) or to push the knight away with e4.
+While e4 is building up the center it closes the LSB for very long time and loses pressure over weak c6 pawn.
+Some people recommend here 7. .. Nbd7 . but I personally dont like it. } 8. e4 Nxc3 9. bxc3 { [%cal Rg2e4] } 9... Nd7 10. f4 e6 11. Be3 Be7 { Black is pawn up, though in a cramped position. White has great kings side attack potential. Black will have to play on queens side with a5 and b4.
+Both sides have great potential and ideas. }) (5. e4 b5 6. e5 Nd5 7. a4 e6 8. axb5 Nxc3 9. bxc3 cxb5 10. Ng5 { Looks silly move, but it is not. White is pawn down, so logically white has to play attacking.
+10. .. h6 might look tempting but Qh5 make a lot of trouble. Also Qf3 is constant threat of mate or losing a rook. } { [%csl Ga8][%cal Rf3a8,Rd1h5,Rd1f3] } 10... Bb7 11. Qh5 g6 12. Qg4 Be7 13. Ne4 h5 14. Qf3 Bd5 15. Ba3 Bxa3 16. Rxa3 a5 17. Nf6+ Kf8 18. Nxd5 Qxd5 19. Qf6 Rg8 20. Be2 Qe4 { Very sharp and complicated game. It needs more analysis to be properly played. }) 5... b5 { Black is not giving white easy chance to recapture the c pawn. White needs to put some fight in order to get it back.
+Defending c4 pawn in Queens Gambit is always risky. } 6. a4 b4 7. Na2 { White will eventually recapture the c pawn. Black just got time to start developing his own pieces. } { [%cal Rf1c4,Ra2b4] } 7... e6 8. Bxc4 Nbd7 9. O-O Bb7 { 9. ... Bb7 is much more precise move than 9. ... Be7.
+Bb7 is somewhat a counter move for 10. Ne5 which can be very painful move for black. Ne5 cant be traded without any consequences, if not traded , Qf3 followup is very disturbing. } 10. Bd2 a5 11. Qe2 { White is following his plan, retaking the center with e4.
+Black will play c5 eventually and keep balance in the center. } 11... Be7 12. Rfd1 O-O 13. Nc1 { Looks very stupid at first glance, but b3 is just a perfect sport for the knight! } 13... Qb6 14. e4 c5 { This is most usual position to get from "Pure Slav". } { [%cal Ba8c8,Bf8d8,Rc1b3,Ra1c1,Rc4b5,Bf6d5,Re4e5] } *
+
+
+[Event "Opening Master - Slav Defense: Slav Defense - Quite Variation"]
+[Date "2020.04.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D12"]
+[Opening "Slav Defense: Quiet Variation, Schallopp Defense"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Quite Variation"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/Op55uqx6"]
+[Annotator "https://lichess.org/@/TheArchitech"]
+[UTCDate "2020.04.22"]
+[UTCTime "04:28:44"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 { With the move e3, white decides to play the quite slav, which now become a more positional game } 4... Bf5 (4... Bg4 5. h3 Bxf3 6. Qxf3 e6 7. Nc3 Nbd7) 5. Nc3 e6 6. Nh4 { Here, white should be trying to win the bishop, and get the bishop pair } (6. Bd2 h6 { If white play a slow move, white can simply play h6 and hide the bishop to h7 and suddenly the light square bishop is good } { [%cal Bf5h7] }) 6... Bg6 (6... Be4 { This move will provoke black to weaken the kingside by playing f3 adn white usually will castle queenside and start an attack on the king side or the center } { [%cal Rf2f3] } 7. f3 Bg6 8. Nxg6 hxg6 9. Qb3 Qc7 { [%cal Rb3d5,Rb3b7] } 10. Bd2 Nfd7 { [%cal Bf8d6] }) 7. Nxg6 hxg6 8. Bd2 Nbd7 9. g3 Be7 10. Bg2 dxc4 11. Qe2 Nb6 { [%cal Re1g1,Rh1g1,Be8g8,Bh8g8,Ra2a4,Ra4a5,Be7b4,Ba7a5,Ba8c8,Ra1c1,Rc1d1] } *
+
+
+[Event "Openings (Black) : Slav Defense: Slav Defense : Exchange variation"]
+[Site "https://lichess.org/study/LGKgEao4/wjgGeqiK"]
+[Date "2020.04.20"]
+[Result "*"]
+[Annotator "https://lichess.org/@/MMatkun"]
+[Variant "Standard"]
+[ECO "D10"]
+[Opening "Slav Defense: Exchange Variation"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Exchange Variation"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/vazl0Pud"]
+[UTCDate "2020.04.20"]
+[UTCTime "17:12:45"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 3. cxd5 cxd5 { Exchange variation often leads to London System positions. } 4. Bf4 Qb6 5. Nc3 Nf6 6. e3 Bg4 7. Qd2 e6 8. f3 Bf5 9. Bxb8 Rxb8 10. Bb5+ Kd8 11. Nge2 Bb4 12. Rc1 Rc8 { This is often the position you get in Slav exchange. Though it is less sharp and less rich than normal lines of Slav defense, it can give you good perspectives in the ideas around th exchange variation. } { [%cal Bd8e7,Re1g1,Rh1g1,Rg2g4,Bf5g6,Bh7h5,Bh8d8,Ra2a3,Be7f8] } *
+
+
+[Event "Opening Master - Slav Defense: Slav Defense - Schlechter Variation"]
+[Date "2020.04.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D15"]
+[Opening "Slav Defense: Schlechter Variation"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Schlechter Variation"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/a4xqL0mZ"]
+[Annotator "https://lichess.org/@/TheArchitech"]
+[UTCDate "2020.04.21"]
+[UTCTime "14:31:58"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 g6 { By moving the pawn to g6 black is intended to fianchetto the dark square bishop and castle king side. The move g6 also support to develop the bishop to f6 } 5. Bf4 Bg7 { you can either develop the bishop here to f4 or to g5 before closing down the position with e3 } { [%cal Rc1f4,Rf4g5] } 6. e3 O-O 7. Bd3 { Since you always wanted to play e6 in slav defence, your light square bishop is usually useless and really hard to develop. So you really wante to trade your light square bishop here either with a knight or the white's light square bishop } { [%cal Bc8g4,Bg4f3,Bf5d3,Be6c4] } 7... Bg4 (7... Be6 8. Qe2 Nbd7 9. O-O dxc4 10. Bxc4 Bxc4 11. Qxc4 e6 { [%cal Bd7b6,Bd8e7,Bf8d8,Ba8c8] }) (7... Bf5 8. Bxf5 gxf5 { [%cal Gf6e4] } 9. cxd5 cxd5 10. O-O e6 11. Ne5 Nbd7 { [%cal Bf6e4,Bd7b6,Bb6c4] }) 8. h3 Bxf3 9. Qxf3 e6 10. O-O Nbd7 { This is usually the postion you get from the Schlechter variation, where your knight is arguably is better that white's bishop and this postion is very easy to play with black } { [%cal Bd8e7,Bf8d8,Ba8c8,Rf4h2,Rf1d1,Ra1c1,Ba7a6,Bb7b5,Bd7b6,Bb6c4,Bf6e4] } *
+
+
+[Event "Semi-Slav: Classical Meran"]
+[Site "https://lichess.org/study/fhqc9dcu/oNDM2PnT"]
+[Date "2020.04.26"]
+[Result "*"]
+[Annotator "https://lichess.org/@/kentkorgan"]
+[Variant "Standard"]
+[ECO "D49"]
+[Opening "Semi-Slav Defense: Meran Variation, Blumenfeld Variation"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Semi-Slav Meran"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/SwdERV9g"]
+[UTCDate "2020.04.26"]
+[UTCTime "10:36:09"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 { Slav defense: keep two center pawns in case of an exchange, but takes away a good square for the knight to develop. } 3. Nf3 Nf6 4. Nc3 e6 { 4... e6 black plays the semi slav defense structure. While solidly protecting the d5 point, the light square bishop gets trapped behind the pawn structure. Black could have continued with the main line slav with dxc4, or the a6 chameleon variation. } (4... dxc4) (4... a6) 5. e3 { White defends his c4 pawn, this is played to stay solid and avoid complex theoretical lines with Bg5. The dark square bishop intends to develop to b2. } 5... Nbd7 { Develops a piece and supports an eventual c5 or e5 pawn break. Black tries to postpone development of the dark square bishop until he has played c5 in order to recapture without wasting any time. } { [%cal Gf1d3,Gd1c2] } 6. Bd3 { The old main line, developing and getting ready to castle. Now more popular is 6. Qc2, making another useful move without letting black capture on c4 with tempo. } (6. Qc2) 6... dxc4 { Capturing with tempo on the bishop. Intending b4 next and white has to move the same piece three times in a row. } 7. Bxc4 b5 { White has three options to retreat. D3 is most popular; keeping the bishop on an active diagonal. B3 is an aggressive option with some ideas of sacrificing on e3. E2 is passive, but allows the queen some scope down the d file. } { [%cal Gc4d3,Gc4b3,Gc4e2] } 8. Bd3 { Black's plan is to fianchetto the light square bishop and push c5 and to open it's scope on the long diagonal. He must defend the b pawn and/or the rook in the corner before pushing c5. This takes several moves and he has yet to castle. To be most efficient, c5 should be played so the bishop can recapture and develop in the same move. } 8... a6 { The classical variation. To take advantage of Black's slow play, White must advance in the center immediately with e4-e5. } 9. e4 { The b pawn is defended, c5 can be played. } 9... c5 { E5 and d5 are both equally popular in this particular position. E5 is more thematic for these types of positions, but gets very tactical. D5 tends to get closed and positional. } { [%cal Gd4d5,Ge4e5] } 10. e5 { In various positions in the Meran after e5, Black has to decide to move the knight, or counterattack with cxd4, c4, or even b4. Typically, Black does not want to play Nd5 unless his bishop is already fianchettoed and can recapture after a trade of knights; he does not want to recapture exd5. } (10. d5 c4 11. dxe6 fxe6 12. Bc2 Qc7 13. O-O Bb7 14. Nd4 Nc5 15. Be3 e5 16. Nf5 g6 17. Nh6 Bg7) 10... cxd4 { The tactics begin in this position. White cannot play Nxd4 due to ...Nxe5 revealing an attack down the d file. } 11. Nxb5 { White chooses a desperado capture for the b5 pawn in lieu of recapturing on c3 and messing up his structure. This allows Black's passed d pawn to survive, which White hopes to claim is a weakness later in the game. } (11. Nxd4 Nxe5) 11... axb5 { Black must take the knight; Nd5 allows Nbxd4 and Black is down a pawn with no compensation. } (11... Nd5 12. Nbxd4) 12. exf6 { Regaining the knight. Best is gxf6 to open the g file for the rook to attack. } 12... gxf6 { White cannot take either hanging pawn before castling; Nxd4 still has problems with Ne5 and the queen down the d file, and Bxb5 is met with Qa5+ picking up the bishop. } 13. O-O Qb6 { Defending both pawns. Black has plans of attacking with bishops on b7 and c5, and rook on g8 pointing at the white king. His king can settle on e7 or f8 and hope to use the protected passed d4 pawn to make a queen. } { [%cal Ba8g8,Be8e7,Bf8c5,Bc8b7,Rd1e2,Rf1d1,Bb5b4,Bb6c6,Rb2b3,Ra2a4,Ra1b1,Rb1c1,Rd3b5] } *
+
+
+[Event "Opening Master - Slav Defense: Slav Defense - Bogoljubov Trap"]
+[Date "2020.04.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D13"]
+[Opening "Slav Defense: Exchange Variation, Schallopp Variation"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Bogoljubov Trap"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/xdUMVhSD"]
+[Annotator "https://lichess.org/@/TheArchitech"]
+[UTCDate "2020.04.22"]
+[UTCTime "05:14:07"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 Bf5 5. cxd5 cxd5 6. Nc3 e6 7. Ne5 Nbd7 { The move knight b to d7 is a blunder and the correct move should be knight f to d7 or simply bishop to d6 } { [%cal Bf6d7,Bf8d6] } 8. g4 Nxe5 9. dxe5 Nxg4 (9... Bxg4 10. Bb5+ Nd7 (10... Ke7 11. exf6+ Kxf6 12. Qxg4) 11. Qxg4) 10. Qa4+ Ke7 11. Qb4+ Kd7 12. Qxb7+ Qc7 13. Bb5+ Kd8 14. Qxa8+ { [%cal Bc7c8,Ra8c8,Ra8a7] } 14... Ke7 15. Qe8# { Checkmate!!! } *
+
+
+[Event "Opening Master - Slav Defense: Slav Defense - Trap for Black"]
+[Date "2020.04.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D15"]
+[Opening "Slav Defense: Three Knights Variation"]
+[StudyName "The Slav Defense"]
+[ChapterName "Slav Defense - Trap for Black"]
+[ChapterURL "https://lichess.org/study/HZN0KEEO/TcMVPoER"]
+[Annotator "https://lichess.org/@/TheArchitech"]
+[UTCDate "2020.04.21"]
+[UTCTime "15:07:43"]
+[Orientation "black"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 Bf5 { Since you want to close the position with e6, developing your light square bishop seems like a normal move. White has a sneaky move to win a pawn. } 5. cxd5 cxd5 6. Qb3 { if black tries to save his pawn with the moving pawn to b6, this gives black a great attacking chances } 6... b6 (6... Bc8 7. Bf4 { With this move the bishop forced to go back and waste a move }) (6... Qb6 7. Nxd5 Nxd5 (7... Qxb3 8. Nxf6+ gxf6 9. axb3) 8. Qxd5 { winning a pawn }) (6... Qc7 7. Nxd5 Nxd5 8. Qxd5) 7. e4 dxe4 8. Ne5 { [%cal Rb3f7] } 8... Be6 9. Bb5+ Nfd7 10. d5 Bf5 11. Bg5 f6 12. d6 { [%cal Rb3f7] } 12... fxe5 13. Nd5 { [%cal Rd5c7,Rb3f7,Rg5d8] } 13... Qc8 14. Nc7+ Kd8 15. Qf7 { The black should sacrifice a queen here or... } { [%cal Rf7e8,Rc7e6] } 15... Bg6 16. Ne6# { Checkmate!! } *
+
+

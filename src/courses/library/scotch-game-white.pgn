@@ -1,0 +1,664 @@
+[Event "Scotch Game: The Scotch Game Basics"]
+[Date "2016.07.12"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game"]
+[StudyName "The Scotch Game"]
+[ChapterName "The Scotch Game Basics"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/OPYTHjMN"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.12"]
+[UTCTime "18:51:18"]
+[Orientation "white"]
+
+1. e4 { Immediately grabbing central space and preparing d4 } { [%cal Gd2d4] } 1... e5 2. Nf3 { Attacking e5 } { [%cal Gf3e5] } 2... Nc6 { We have arrived at a standard position. Whites aim is to acheive the advancement of the d2 pawn to d4 under favourable circumstances. } 3. d4 { This is the signature move of the Scotch opening.
+Advantages to moving the d2 pawn so early:
+-Black must react to the threat to the e5 pawn
+- Black does not have the option to play a passive move like d6. } 3... exd4 { Black has little choice but to take } 4. Nxd4 { White has forced black to xchange its strong center pawn. Nice centralized post for knight on d4. Scope is widened for dark squared bishop.
+Black can be excited due to early exchanges because. Black no longer has to worry about guarding an e5 pawn with his life. This allows black to develop a little more freely
+.
+Another reasy black can be happy is: in the current posiation white has made 2 moves with the knight on d4. } { [%csl Gd2,Ge3,Gf4,Gg5,Gh6][%cal Gc1h6] } *
+
+
+[Event "Scotch Game: Mistake"]
+[Date "2016.07.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C44"]
+[Opening "Scotch Game: Lolli Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Mistake"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/h5bj4Vxs"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.11"]
+[UTCTime "20:46:29"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 { [%csl Gd3] } 5. Qxd4 c5 { [%csl Gd4] } (5... Qf6) 6. Qd3 d5 7. exd5 *
+
+
+[Event "Scotch Game: Weak Players do this"]
+[Date "2016.07.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Scotch Game"]
+[ChapterName "Weak Players do this"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/jsMHVOyO"]
+[Annotator "https://lichess.org/@/LeBez"]
+[FEN "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2016.07.11"]
+[UTCTime "20:51:32"]
+[Orientation "white"]
+
+1... d6 2. dxe5 dxe5 (2... Nxe5 3. Nxe5 dxe5 4. Qxd8+ Kxd8 5. Be3) 3. Qxd8+ Kxd8 (3... Nxd8 4. Nxe5) *
+
+
+[Event "Scotch Game: 4... Bc5"]
+[Date "2016.07.12"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "4... Bc5"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/Kgpy81nT"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.12"]
+[UTCTime "19:08:32"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nxc6 { Whites argument is that both of blacks potential recaptures are hurtful in some form. However there is a sneaky third way of doing this (Qf6) } (5. Be3 { [%csl Gc6,Gd8,Bc5][%cal Gd4c6,Gc6d8,Be3c5] } 5... Qf6 { This is meant to continue to apply pressure to the knight on d4 and stops Nxc6 threat.
+This move threatening Nxc6 and winning material.
+In this position it is clear that white does not want to move its knight on d4, since it would expose the bishop on e3 } { [%cal Gf6d4,Gc5d4,Gc6d4] } 6. c3 { Reinforcing the knight. } 6... Nge7 { Black continues development.
+We reach an interesting point where black is very close to achieving the equalizing d5 thrust.
+White needs to react precicely to continue the initiative } { [%cal Gd7d5] } 7. Bc4 { Prevents black from achieving the ambitious d5 thrust. pawn f2 to f4 is still coming. } { [%csl Gf4][%cal Gf2f4] } 7... Ne5 { Blacks strongest continuation and pushing the bishop away. d5 of f5 coming at some point in the future for black. } 8. Be2 Qg6 { [%csl Be4,Bg2,Gd5,Gf5][%cal Bg6e4,Bg6g2,Gd7d5,Gf7f5] }) 5... dxc6 (5... bxc6 { The alternative capture leaves white with a pleasant situation after the upcoming developing move. } 6. Bd3 { White will one day castle, complete king side development and the looking to play f4 creating serious attacking chances. Black will be lacking any real counter plans. } { [%csl Gf4][%cal Gf2f4] }) (5... Qf6 { Threatening mate in one on f2. and defending that square isn't so easy.
+This is the best way for black to proceed. } { [%csl Gf2][%cal Gc5f2,Gf6f2,Gd1d2,Gd1f3] } 6. Qf3 Qxf3 (6... dxc6 { N } { Now black does not have to worry about the Qxd8 exchange of queens and displacing the king and not having castle right.
+White does have a structural advantage here, but black but black has fewer problems getting his pieces into the game. Black also still has the plan of getting counter play against the e pawn } { [%csl Be4] })) 6. Qxd8+ Kxd8 { Leaving black with a small but significant disadvantage. White can easily castle and connect rooks and bring their pieces to attractive locations. Black will struggle to harmonize his pieces. Pawn structures give white a better endgame. } { [%csl Gf7,Gg7,Gh7,Be4,Bf2,Bg2,Bh2,Gc6,Gc7] } *
+
+
+[Event "Scotch Game: Classical Variation - 4... Bc5 5 Be3"]
+[Date "2016.07.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Classical Variation - 4... Bc5 5 Be3"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/moL9CDbB"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.14"]
+[UTCTime "21:00:05"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 { White supports the knight in the
+centre with 5 iLe3 and 6 c3, and
+follows up by tactical play on the
+kingside. However there is still
+room for improvements in obscure
+variations so the line continues to
+be popular.
+Black immediately applies
+pressure by targeting the knight on
+d4. The modem variations have
+become fairly well known so Black
+has refined his defence in an
+attempt to secure equality. } { [%cal Gc2c3] } *
+
+
+[Event "Scotch Game: Classical Variation - 4...Bc5 5 Nb3"]
+[Date "2016.07.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Potter Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Classical Variation - 4...Bc5 5 Nb3"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/itcqhlBd"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.14"]
+[UTCTime "23:27:49"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nb3 { After
+5 . . . Bb6 I basically propose the
+set-up of Nc3 followed by the
+development of the dark-squared
+bishop and queen to facilitate
+queenside castling. Of course a lot
+depends on Black's set-up but this
+simple plan seems to work well in
+practice. The key to the line is that
+gives White a solid basis on which
+to shift the main struggle to the
+middlegame where White 's
+traditional space advantage will
+provide ample scope for piece
+manoeuvres.
+Black's immediate aim is to
+rapidly develop his kingside and
+castle. The task of coping with
+queenside castling is awkward so it
+is preferable to create counterplay
+with . . . a7-a5 in an effort to dislodge
+the knight on b3. A general rule here
+is that when White plays a2-a4 to
+hassle the dark-squared bishop on
+b6 then . . . . a7-a6 is the best way to
+provide an escape square. } { [%csl Ba6,Bb5,Bc4,Bd3,Be2][%cal Gc5b6,Bb1c3,Bf1a6,Be1g1,Bh1f1,Ga7a5,Ga5a4,Ga4b3,Gb3c5] } *
+
+
+[Event "Scotch Game: Scotch Gambit"]
+[Date "2016.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C44"]
+[Opening "Scotch Game: Vitzthum Attack"]
+[StudyName "The Scotch Game"]
+[ChapterName "Scotch Gambit"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/giT0F6AN"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.13"]
+[UTCTime "02:29:17"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 { [%csl Gf7][%cal Gc4f7] } 4... Bc5 { 3 main lines here will be showed } (4... Bb4+ 5. c3 dxc3 6. bxc3 { [%csl Gc5][%cal Gb4c5,Gc4f7,Ge8f7,Gd1d5,Gd5c5] } 6... Bc5 (6... Ba5 7. O-O { [%csl Gg5][%cal Gf3g5,Gg5f7] }) (6... Bd6 { blocking d7 pawn. chocking himself
+w } 7. O-O { [%csl Gb3,Bb2,Ba3][%cal Gf1e1,Ge4e5,Gd1b3,Gb3f7,Bc1a3] }) (6... Bf8 { terrible move }) 7. Bxf7+ Kxf7 8. Qd5+ Kf8 9. Qxc5+) (4... Be7 5. O-O { [%cal Gf1e1] } (5. Nxd4) (5. c3 dxc3 (5... Nf6 6. e5 Ne4 (6... d5 { [%csl Ge7] } 7. exf6 dxc4 8. fxe7) 7. Bd5 { [%cal Gd5c6,Gd5e4] }) 6. Qd5 { [%csl Gf7][%cal Gd5f7] } 6... Nh6 7. Bxh6 { [%csl Gf7][%cal Gd5f7] } 7... O-O 8. Nxc3 { ok for white to gove up bishop on h6 } 8... gxh6 9. Qh5 { [%csl Gf7][%cal Gh5f7,Gc4f7,Gh5h6] })) (4... Nf6 5. e5 Ng4 { [%csl Ge5][%cal Gc6e5,Gg4e5] } (5... Ne4 { [%cal Gd1e2] }) 6. O-O { [%cal Gf1e1,Ge1e8] } 6... Ngxe5 7. Nxe5 Nxe5 8. Re1 d6 9. f4) 5. Ng5 { [%csl Gf7][%cal Gg5f7] } (5. O-O) (5. c3 dxc3 (5... Nf6 { [%cal Ge4e5] } 6. e5 d5 (6... Ne4 7. Bd5 { [%csl Gc3][%cal Gd5c6,Gd5e4,Gd1b3,Gb3d5,Gb1c3] }) 7. Bb5) 6. Bxf7+ Kf8 (6... Kxf7 7. Qd5+ { [%csl Gf7][%cal Gd5f7] } 7... Kf6 (7... Kg6 8. Qf5#) (7... Ke8 8. Qxc5) 8. Bg5+ Kg6 9. Qf5+ Kh5 10. g4#) 7. Nxc3) 5... Nh6 { [%csl Gf7][%cal Gh6f7] } 6. Qh5 { [%csl Gf7,Gc5][%cal Gh5f7,Gg5f7,Bh6f7,Be8f7,Gh5c5] } *
+
+
+[Event "Scotch Game: Misses variation"]
+[Date "2016.07.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Schmidt Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Misses variation"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/VdFo4rro"]
+[Annotator "https://lichess.org/@/LeBez"]
+[FEN "r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2016.07.11"]
+[UTCTime "21:43:12"]
+[Orientation "white"]
+
+1... Nf6 2. Nc3 (2. Nxc6 bxc6 3. e5 (3. Bd3 d5 4. e5 Ng4 5. O-O Bc5 6. Qe2 Qe7 7. Bf4 g5 8. Bd2 Nxe5 9. Re1) 3... Qe7 (3... Nd5 4. c4 Nb6 5. Bd3 d5 6. exd6 Qxd6 7. O-O) 4. Qe2 Nd5 5. c4 { [%cal Gd5b6,Gc8a6] }) 2... Bb4 *
+
+
+[Event "Scotch Game: The Steinitz Variation: 4... Qh4"]
+[Date "2016.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Steinitz Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "The Steinitz Variation: 4... Qh4"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/M0m5IXHX"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.13"]
+[UTCTime "22:33:42"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 { White has to accept he will
+lose a pawn in the main line but that
+he will also have sufficient
+compensation in the fonn of faster
+development. The fact that Black
+gives up castling rights by
+volunteering to move the king will
+confer upon White a long-tenn
+advantage because it upsets the
+co-ordination of the black pieces.
+Black wants to win the e-pawn as
+if White decides to defend it then he
+will enjoy a strong initiative. In the
+main line Black grabs the pawn and
+hopes that the material advantage
+will be enough to win if the white
+attack is repelled. } *
+
+
+[Event "Scotch Game: Four Knights - Main Line"]
+[Date "2016.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Schmidt Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Four Knights - Main Line"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/7K1C5BxM"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.13"]
+[UTCTime "23:24:39"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 { WHITES PLAN: The idea is to develop the
+kingside rapidly and postpone any
+confrontation until the middlegame.
+In the main line the knights settle on c3 and f3, a bishop is posted on d3
+and then comes kingside castling.
+Of course the reason for the line's
+enduring popularity is that it is easy
+to play and there are a few tactical
+tricks for Black to watch out for in
+all variations. Thus it is ideal for
+those who want to play something
+sound in the opening yet have
+possibilities of a kingside attack.c3 and f3, a bishop is posted on d3
+and then comes kingside castling.
+Of course the reason for the line's
+enduring popularity is that it is easy
+to play and there are a few tactical
+tricks for Black to watch out for in
+all variations. Thus it is ideal for
+those who want to play something
+sound in the opening yet have
+possibilities of a kingside attack.
+BLACK PLAN: The main line has been fairly well
+worked out for the first ten moves
+so these should be navigated
+comfortably. It is then a matter of
+understanding the ideas behind
+White's manoeuvres which at times
+can be quite subtle. Therefore Black
+should take a little time to study the
+various lines and get to grips with
+them. Then a well prepared player
+will be able to find a route to
+equality and thereafter it is a matter
+of dealing with the middlegame
+battle. } 5... Bb4 { [%csl Gc3][%cal Gb4e1] } 6. Nxc6 bxc6 { preparing for later d5 push } { [%cal Gd7d5] } 7. Bd3 { Taking the knight with bishop would be bad for black } { [%csl Rc3][%cal Rb4c3] } 7... d5 8. exd5 cxd5 9. O-O O-O 10. Bg5 { [%csl Ge7][%cal Gb4e7] } 10... c6 { [%cal Gc3a4,Gc3e2,Gd1f3] } *
+
+
+[Event "Scotch Game: Main Line"]
+[Date "2016.07.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Modern Defense"]
+[StudyName "The Scotch Game"]
+[ChapterName "Main Line"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/C6ZtcMbf"]
+[Annotator "https://lichess.org/@/LeBez"]
+[FEN "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2016.07.11"]
+[UTCTime "20:56:41"]
+[Orientation "white"]
+
+1... exd4 2. Nxd4 Qh4 { [%csl Ge4][%cal Gh4e4] } (2... Nf6 3. Nxc6 bxc6 (3... dxc6 4. Qxd8+ Kxd8)) (2... Bc5 { [%csl Gc6,Ge3][%cal Gd4c6,Gc1e3] } 3. Nxc6 { [%csl Gc6,Gd7,Gb6][%cal Gb7c6,Gd7c6] } (3. Be3 Qf6 4. c3 (4. Nb5) 4... Nge7 5. Bc4 (5. g3 { [%csl Gd5][%cal Gf1g2,Gg2a8,Gd7d5] })) (3. Nb3 Bb6 4. Nc3 { [%csl Ge3,Gg5][%cal Gc1e3,Ge3g5,Gd1h5,Ga1d1,Be1c1,Ba1c1] }) 3... dxc6 (3... Qf6 4. Qd2 dxc6 { [%csl Ge4,Gf2,Gg2,Gh2,Gh7,Gg7,Gf7] } 5. Nc3 Be6 { [%csl Gd8,Gd2,Gf2][%cal Ga8d8,Gd8d2,Gc5f2] } 6. Na4 (6. Qf4)) (3... bxc6) 4. Qxd8+ Kxd8 { [%cal Gc1e3,Ge3f4] }) 3. Nc3 Bb4 4. Be2 (4. Bd2) 4... Qxe4 5. Nb5 { [%csl Gc7][%cal Gb5c7] } 5... Bxc3+ (5... a6 6. Nxc7+) 6. bxc3 Kd8 7. O-O *
+
+
+[Event "Scotch Game: 4... Bc5 4 Nxc6 -- Kasparov Variation"]
+[Date "2016.07.12"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Scotch Game"]
+[ChapterName "4... Bc5 4 Nxc6 -- Kasparov Variation"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/vMTwGTse"]
+[Annotator "https://lichess.org/@/LeBez"]
+[FEN "r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2016.07.12"]
+[UTCTime "19:57:26"]
+[Orientation "white"]
+
+{ [%cal Gd4b6] } 1. Qd2 bxc6 2. Bd3 (2. Nc3 Nh6 (2... Ne7)) (2. f4) 2... Nh6 3. Qf4 (3. Nc3 d6 4. Na4 Bb6 5. O-O O-O (5... Ng4 6. Nxb6 axb6 7. f4 { White has slight initiative }) 6. Kh1 Qh4 7. Nxb6 axb6 8. f3 f5 { Be6 needs to be considered. instead of this } 9. Qc3 c5 10. b3 { Intending to accelerate attack with queenside fianchetto. } 10... Be6 (10... Qf6 { Qf6 to avoid the attack is not convincing because of white's well placed pieces in the ending. } 11. Qxf6 Rxf6 { [%csl Gb2] } 12. Bb2 Rf8 13. Rfe1 Bd7 14. Bc4+ Kh8 15. e5 { This position gives white superior chances }) 11. Bb2 Rfe8 12. exf5 (12. Qxg7#) 12... Nxf5 13. Rfe1 Nd4 14. Qd2 Bd5 15. Be4 { White has an edge. }) 3... Qxf4 4. Bxf4 Ng4 (4... d6 5. Bxh6 (5. O-O) 5... gxh6 6. Nd2 { Slight edge for white due to black's double h pawns. }) 5. O-O d6 6. Nd2 a5 7. Nc4 f6 8. Be2 Be6 9. Bd2 a4 10. h3 Ne5 11. Ne3 *
+
+
+[Event "Scotch Game: Mieses Variation -- 8... Nb6 (Radjabov - Karjakin / Dos Hermanas 200S)"]
+[Date "2016.07.12"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Mieses Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Mieses Variation -- 8... Nb6 (Radjabov - Karjakin / Dos Hermanas 200S)"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/bolJFCh2"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.12"]
+[UTCTime "20:36:56"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 (5... dxc6 6. Qxd8+ Kxd8 7. Nc3 Bb4 8. Bd2 Re8 9. O-O-O Ke7 (9... Nxe4 { BLUNDER!! } 10. Bg5# (10. Bd3))) 6. e5 Qe7 { The idea of pinning the e-pawn has now been accepted as the best policy so as to prevent white from dictating play in the opening. Other alternative moves make it easy for white to develop. } (6... Nd5 7. c4 Nb6 (7... Bb4+ 8. Bd2 Bxd2+ 9. Qxd2 Nb6 10. Nc3 Qe7 11. O-O-O O-O 12. f4 a5 13. Qf2 { Comes with good kingside attacking chances }) 8. Bd3 Ba6 9. Nd2 d5 10. exd6 Bxd6 11. Qe2+ Qe7 12. b3 Qxe2+ 13. Kxe2 { This gives white a small edge because black's queenside pieces lack mobility. }) (6... Ne4 7. Qf3 Ng5 8. Qg3 Ne6 9. Bd3 d6 10. O-O { Whites better development gives him superior chances. }) 7. Qe2 Nd5 8. c4 Nb6 { White is dictating matters in the opening. White has various choices } { [%csl Gf4] } 9. Nc3 { This move is known to be good, easy to learn and played at he top attacking players in the world.
+Blacks plan is at move 8 whether to play ...Nb6 or ...Ba6 } 9... Qe6 { The queen attacks the c4 pawn and makes room for the development of the dark-squared bishop. } { [%csl Gc4][%cal Ge6c4] } (9... Ba6 { Another popular continuation. } 10. Qe4 (10. b3 O-O-O 11. Bb2 g6 12. O-O-O Bg7 13. f4 Rhe8 14. Qf2 Bb7 15. c5 { This will give white all the chances }) 10... O-O-O 11. c5 { White has the advantage } 11... Bxf1 12. cxb6 Ba6 13. bxa7 Kb7 14. Be3 d5 15. exd6 Qxd6 16. Rd1 Bd3 17. Qa4 Qg6 18. Ne2 Qd6 19. O-O Be7 20. a8=Q+ { [%cal Gd8a8] }) 10. Qe4 { volunteers black to a slightly inferior endgame. } 10... Ba6 { Black continues the pressure on the c4 pawn } { [%csl Gb4] } (10... Bb4 { Pinning knight and it must be respected. Gets another piece into the game,,,, but harmless. } 11. Bd2 Bxc3 (11... Bb7 12. Bd3 O-O-O 13. O-O-O Bxc3 14. Bxc3 Na4 15. Ba5 Nc5 16. Qf4 Nxd3+ 17. Rxd3 c5 18. f3 { Equal chances here }) 12. Bxc3 d5 13. cxd5 cxd5 14. Qb4 Nd7 15. Bb5 Ba6 (15... c6 { [%csl Ga4] } 16. Ba4) 16. Ba4 O-O-O 17. O-O-O Nxe5 18. Qd4) (10... d5) 11. b3 Bb4 (11... O-O-O 12. Bb2 Bb7 13. O-O-O Re8 14. f4 d5 15. cxd5 cxd5 16. Qc2 Kb8 { a careful move
+designed to safeguard the a7 pawn
+and avoid tactics based on Nb5
+BUT NOT with the 16... Qh6 variation } (16... Qh6 17. g3 Rxe5 18. Nb5 Re7 19. Be5) 17. Kb1 g6 18. Be2 c5 19. Bf3 Be7 20. g4) 12. Bd2 Bxc3 { The idea of the exchange is to
+enable Black to safely play . . . d7-d5. } (12... d5 13. cxd5 Nxd5 14. Bxa6 Bxc3 15. Bxc3 Nxc3 16. Qd4 Nd5 17. O-O { Better for white due to black's weak doubled c-pawns }) 13. Bxc3 d5 14. Qh4 dxc4 15. Rc1 { There is no need to worry aboutthe pawn on c4 because it is pinnedso White has time to adjust his pieces accordingly } { [%csl Gc4,Ba6][%cal Bf1a6] } (15. Be2 Nd5 16. Bd4 (16. Bxc4 g5 17. Qd4 (17. Qxg5 Bxc4) 17... Bxc4 18. Qxc4 Nf4 (18... O-O-O 19. Bd4 { better for white }) 19. Qxe6+ Nxe6 20. O-O-O Ke7 21. Rhe1 Rhd8 22. Rxd8 Rxd8 23. Re4 Rd5 24. Kc2 c5 25. Ra4 Nd4+ 26. Bxd4 cxd4 27. Rxa7 Kd7 28. Kd3 { with the better
+rook and pawn ending for white }) 16... c5 { [%cal Gd4c5] } (16... Qf5 { Great move because of the threat of Nf4 gives black initiative } { [%csl Gf4][%cal Gd5f4] } 17. O-O Nf4 18. Bf3 (18. Bxc4 Bxc4 19. bxc4 Qe4 { Mate threat on g2 and ... Ne2 } { [%csl Gg2][%cal Gf4e2,Gf4g2,Ge4g2] }) 18... O-O 19. Rfd1 cxb3) 17. Bxc5 Nc3 18. Bxc4 Qxe5+ 19. Be3 Ne4 20. O-O Bxc4 21. bxc4 O-O 22. Rfe1 { White has slight edge }) 15... O-O 16. Be2 Nd5 { Black would like to take the bishop on c3 so as to eliminate the defence of the e5 pawn. I a move like 16... d7 is played (variation is shown) to put pressure on the e5 pawn white will benefit. } (16... Nd7 17. O-O Nxe5 18. Rfe1 f6 19. Bxe5 fxe5 20. Bxc4 Bxc4 21. Qxc4 Qxc4 22. Rxc4 { white is good here }) 17. Ba1 Nb4 18. bxc4 Rad8 (18... Nxa2 19. Rb1 Rab8 20. O-O { A double edged position }) 19. O-O Nd3 (19... Nxa2 20. Rcd1 Rxd1 21. Rxd1 Nb4 22. Rd8 { With decent attacking chances }) 20. Rc3 Nxe5 21. Re3 Ng6 { An attempt to support the knight by 2 1 . . .f6 makes little impression upon. (See variation) } (21... f6 22. f4 Ng6 23. Rxe6 (23. Qxh7+ Kxh7 24. Rxe6 { This Variation also looks nice. }) 23... Nxh4 24. Rxc6 Bb7 25. Rxc7 Bxg2 26. Rd1 { ending is better for White. }) 22. Qg5 Qd7 23. h4 { White cannot resist increasing the attack by trying to push the knight out of the way } (23. Qa5 Qc8 24. Bd3 { Still leaves white with an influential bishop }) 23... f6 24. Qa5 Qc8 25. Rg3 Qe6 (25... Nxh4 26. Bg4 f5 27. Bh5 { when the pressure on the g7 pawn gives Black problems. }) 26. Re3 Qc8 27. Re1 Nxh4 { A risky venture allowing the hfile to be opened for the benefit of White 's rook. The following variation is possible } (27... c5 28. Qxc5 Bb7 { To get the black bishop into the action. White is still on top. }) 28. Rh3 { [%cal Gh4f5] } 28... Ng6 (28... Nf5 29. Ra3 Bb7 30. Bg4 g6 31. Rg3 { This gives white great attacking chances }) 29. Qh5 { The addition of the queen on the
+h-file seals Black's fate because 29. . .h 6 is of course inadequate due
+to 30 Qxg6 } 29... Qe6 30. Qxh7+ Kf7 31. Rg3 *
+
+
+[Event "Scotch Game: Mieses Variation -- 8... Ba6 / Najer - Sulskis Pardubice 2004"]
+[Date "2016.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Mieses Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Mieses Variation -- 8... Ba6 / Najer - Sulskis Pardubice 2004"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/oZtEVfzm"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.13"]
+[UTCTime "03:04:33"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. c4 { [%cal Gd5b6] } 8... Ba6 { We will be looking at 9 Nd2.
+A low maintenance line with a fair share of tricks and traps. The knight move adds extra protection to the c4 pawn in the hope that white can shut the enemy bishop on a6 out of the game.
+For black: the pin on the c4 pawn clears the path for queenside castling while allowing the knight to remainin the centre and increase vlack;s options. } { [%csl Gc4,Gd2,Ba6][%cal Gd2c4,Gb1d2] } 9. Nd2 O-O-O { Black moves his king out of theway so he can bring the queen's rook into play. } (9... f6 10. Nf3 (10. exf6 Nxf6 11. b3 O-O-O 12. Bb2 Re8 13. Qxe7 Rxe7+ 14. Be2 Re6 15. a3 Bc5 16. Kf1 Rhe8 17. Bf3 { Leads to equal oportunities }) (10. Qe4 Nb6 11. exf6 Qxe4+ 12. Nxe4 Bxc4 13. Bxc4 Nxc4 14. b3 Nd6 { Equal oportunities }) 10... fxe5 11. Qxe5 Qxe5+ 12. Nxe5 Nf6 13. Bd3 { An even }) (9... Nf4 10. Qe4 (10. Qe3 Ng6 11. f4 d6 12. g3 Qe6 13. Bg2 Ne7 14. O-O d5 15. Qf2 { Advantage for white }) 10... Ng6 11. f4 { (the advantageof having the queen on e4 is that a
+quick ... d7-d6 is ruled out because
+then the c6 pawn would be loose) } 11... O-O-O 12. g3 d5 13. cxd5 Bxf1 14. d6 Qd7 15. dxc7 Kxc7 { [%csl Gh3] } 16. Kxf1 Qh3+ 17. Ke2) 10. b3 { White prepares a queens ide
+fianchetto to help support the c4
+pawn and bring a bishop to b2 in
+order to defend e5 . White has
+various alternatives } (10. Nf3 { [%csl Ge5,Gf6] } 10... Re8 (10... f6 11. Qc2 Nb6 12. Bd3 fxe5 13. O-O h6 14. Re1 g5 (14... d6 { [%csl Gc5][%cal Gc4c5] } 15. c5 Bxd3 16. Qxd3 { Favours White }) 15. Rxe5 Qg7 16. Ra5 Bb7 17. Bd2 { White has a clear advantage }) 11. Qc2 Nb6 (11... Nb4 { allows White to seize
+the initiative } 12. Qa4 Bb7 13. a3 Na6 14. c5) 12. Be2 f6 13. O-O fxe5 14. Be3 c5 15. b4 { Leads to double-edged play }) (10. Qe4 { With the following to avoid the pin is a
+decent possibility } 10... Nb6 11. c5 Bxf1 12. cxb6 Ba6 13. bxa7 Kb7 { And now 3 alternatives } 14. b3 (14. Nb3 Qb4+ 15. Qxb4+ Bxb4+ 16. Bd2 Bxd2+ 17. Kxd2 d6 { Black rightly guards the cS square
+while preparing to shed the problem
+of his doubled c-pawns } 18. exd6 (18. f4 dxe5+ 19. Ke3 Rhe8 { equal position }) 18... cxd6 19. Rhe1 Rd7 20. Rac1 { Equal chances }) 14... f6 15. Nc4 Bxc4 (15... d5 16. Na5+ Ka8 17. Qe3 Qe6 { slightly better for Black
+because the white king is stuck in
+the middle of the board }) 16. bxc4 Qxe5 17. Qxe5 fxe5 18. Be3 c5 { equal position }) 10... g5 (10... f6 { critical because it forces
+an ending where White has to rely
+on his better co-ordinated pieces to
+seek an advantage } 11. Bb2 fxe5 12. O-O-O Nf6 13. Qxe5 Qxe5 14. Bxe5 Ng4 { 15 Bg3 or Bd4 are the moves... see variations } 15. Bg3 (15. Bd4 c5 { (the bishop cannot
+go back to b2 because of the threat
+against f2 } 16. Be2 cxd4 17. Bxg4 Bb7 18. Bf3 Re8 19. Bxb7+ Kxb7 20. Nf3 c5 21. Rhe1) 15... Ba3+ 16. Kc2 Rhf8 17. Nf3 Bc5 18. Rd2 d5 { White has
+prevented all the tactics so now the
+task is to use the bishop on a6 } 19. Bh4 Nf6 (19... dxc4 20. bxc4 { [%cal Gd8c6] }) 20. cxd5 Bxf1 21. Rxf1 cxd5 22. Rfd1 c6 23. Ne5 { with a level
+position }) 11. Bb2 Bg7 12. O-O-O { tucks his king away and
+brings the rook into play. } 12... Rhe8 13. h4 { White wants to undennine the
+kingside and open the g-file so he
+can break the pin on the c4 pawn by
+advantageously moving the queen. } 13... gxh4 (13... h6 14. hxg5 hxg5 15. Qg4 Nf4 16. Nf3 { with the better chances
+because the g-pawn is vulnerable }) 14. Qg4 f5 { The only move because the
+knight on d5 and the bishop on g7
+are under attack. } 15. Qd4 Nb4 (15... Nb6 16. Nf3 d6 17. Bd3 { continues to be in White's favour. }) 16. Qxa7 Bb7 17. a3 Na6 18. b4 { Maybe 18 Nf3 to secure the e5 pawn will halt any hint of counter play and allow white to make progress on the wueenside } { [%csl Ge5,Bg7][%cal Gd2f3,Gf3e5] } 18... c5 19. Nb3 Bxe5 20. b5 Qf6 (20... Nb8 21. Nxc5 Be4 22. Nxe4 Bxb2+ 23. Kxb2 Qxe4 24. Qd4 { gives White the advantage. }) 21. Bxe5 Qxe5 22. Rh3 Nb8 (22... Qf4+ 23. Kb1 Be4+ 24. Ka1 Nb8 25. f3 Bc2 26. Nxc5 { WINS for white }) 23. Qxc5 Qf4+ (23... Qxc5 24. Nxc5 Ba8 25. Rxh4) 24. Kb2 Re5 25. Qd4 Re4 26. Qa7 Rde8 27. Na5 { White has calculated that he has
+nothing to fear from a few harmless
+checks and goes for the attack. } 27... Re2+ 28. Kb3 Bxg2 (28... Qe4 29. Bxe2) 29. Bxg2 Qxf2 30. Bb7+ *
+
+
+[Event "Scotch Game: Mieses Variation -- 8... Ba6 / Arkhipov - Lukjanenko Voronezh 1 997"]
+[Date "2016.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Mieses Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Mieses Variation -- 8... Ba6 / Arkhipov - Lukjanenko Voronezh 1 997"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/kVuuVCMF"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.13"]
+[UTCTime "21:15:50"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e5 Qe7 7. Qe2 Nd5 8. c4 Ba6 9. Nd2 Nb4 { The knight targets the temporarily
+vulnerable c2 square to make the
+most of the knight being developed
+to d2. } 10. Nf3 c5 { Black provides a square for the
+knight to retreat. Black attempts to
+exploit the pin on the fl -a6 diagonal
+with 10 ... d5 } (10... d5 11. a3 Bxc4 12. Qd1 Bxf1 13. Kxf1 Na6 14. Qa4 Nb8 15. Bg5 { Black can try the following two continuations } 15... Qd7 (15... Qe6 16. Rc1 Be7 (16... h6 17. Bh4 Be7 18. Nd4 Qd7 19. e6 fxe6 20. Nxe6 g5 21. Re1) 17. Nd4 Qd7 { 3 continuations
+18 Bxe7 or h4 or e6 } 18. Bxe7 (18. h4 O-O 19. Rh3 Re8 20. Bxe7 Rxe7 (20... Qxe7 21. Nxc6 Nxc6 22. Qxc6 Rad8 { This is equal }) 21. Qb4 { WHITE HAS THE EDGE }) (18. e6 fxe6 19. Bxe7 Kxe7 (19... Qxe7 { Allows Nxe6 } { [%csl Ge6][%cal Gd4e6] } 20. Nxe6 { [%csl Ge7,Ge6][%cal Ge7e6,Gc1e1,Ge1e7] }) 20. Qb4+ (20. Nxe6 { Usless move since king can just take. } 20... Kxe6) 20... Qd6 21. Qb7 Nd7 22. Rxc6 Rhb8 23. Qa6 Qf4 24. Ne2 Qd2 25. g3 Rb6 { Black has all the chance }) 18... Qxe7 19. Nxc6 (19. e6 { This leads to being better for black } 19... O-O) 19... Qd7 20. Qc2 Nxc6 21. Qxc6 Qxc6 22. Rxc6 Kd7 23. Rc5 { This is equal }) 16. e6 { a great trick
+which swings the game hugely in
+White's favour } 16... fxe6 17. Ne5 Qd6 18. Qf4 Be7 19. Qf7+ Kd8 20. Qxg7) 11. a3 Nc6 12. Bd2 { White is keeping his options open
+by preparing Bc3 to protect the
+e-pawn, queenside castling or the
+adventurous b2-b4 } { [%csl Gb4,Ge5,Re6][%cal Gb2b4,Ge2e5,Gf3e5,Re7e6] } 12... O-O-O { Black follows the standard idea of
+castling queenside quickly but this
+allows White to stage an attack.
+Instead 1 2 ...Qe6 is a sterner test (see variation) } { [%cal Gd2g5] } (12... Qe6 13. O-O-O Be7 14. Qe4 Bb7 15. Bc3 Na5 16. Qf4 Nb3+ 17. Kc2 Rb8 18. Bd3 (18. Kxb3 { Fails in a spectacular way to 18... Bxf3 } { [%csl Rf3][%cal Rb7f3] }) 18... g6 19. h4 { Roughly euqal }) 13. b4 { The pawn advance sparks an
+aggressive attack on the queenside.
+Instead 13 Bc3 allows 13 . . . d5 ! to
+equalise after 14 exd6 (SEE VARIATION) } (13. Bc3 d5 14. exd6 Rxd6 15. Qxe7 Bxe7 16. Be2) (13. O-O-O Re8 (13... h6 14. Bc3 Qe6 15. h4 g6 16. Qe3 Kb8 17. Qf4 { White is better due to space advantage }) 14. Qd3 Nxe5 15. Nxe5 Qxe5 16. Re1 Qxe1+ 17. Bxe1 Rxe1+ 18. Kd2 { with a material
+advantage and the white queen able
+to accelerate the attacking chances }) (13. Bg5 f6 14. exf6 gxf6 15. Qxe7 Bxe7 16. Be3) 13... Bb7 { The pawn is taboo because
+13 . . . cxb4? invites complications
+that benefit White (SEE VARIATION) } (13... cxb4 14. axb4 Nxb4 15. Ra4 c5 16. Bxb4 cxb4 17. Rxa6 { White is winning }) 14. Rb1 d6 { Black wants to take out the
+stronghold represented by the e5
+pawn but this works out poorly. } 15. exd6 Rxd6 { Instead 15... cxd6 is shown as a variation } (15... cxd6 16. Be3 Qf6 17. Qc2 { intending to develop the
+light-squared bishop followed by
+castling kingside }) 16. bxc5 Re6 17. Be3 { White blocks the e-file and
+protects the c5 pawn. } { [%csl Gc5][%cal Ge3c5] } 17... Qf6 18. Ng5 Rxe3 { Black spots a chance to try and
+bamboozle White by giving uP the
+exchange.
+OR 18... Re7 continuation has better prospects (SEE VARIATION) } (18... Re7 19. Qg4+ Kb8 20. Ne4 Qe5 21. Nd2) 19. Qxe3 Bxc5 20. Ne4 { At this point white is happy to head for the ending thanks to his material adva } 20... Bxe3 21. Nxf6 Bb6 (21... Bxf2+ 22. Kxf2 gxf6 23. Bd3 { This is bleak for black }) 22. Nd5 Re8+ 23. Kd1 Ba5 24. Bd3 Nd4 25. Kc1 { White has to indulge in some
+manoeuvring before trying to
+convert his material advantage and
+the first stage is to co-ordinate the
+rooks. } 25... Bc6 26. Kb2 Kd7 27. Nb4 Ba4 28. c5 Re5 29. Rbc1 c6 30. Rhe1 Rh5 31. Re4 Nb3 { White has a definite advantage
+but misses a clear route to victory } 32. Rd1 (32. Be2 Rxh2 (32... Nxc1 33. Bxh5 Nb3 34. Bg4+ Kd8 35. Nd3 { revealing an attack against the
+bishop on a4 } { [%csl Ga4][%cal Ge4a4] }) 33. Rd1+ { now Black
+cannot avoid mate } 33... Kc7 34. Re7+ Kb8 35. Re8+ Kc7 36. Na6+ Kb7 37. Rb8#) *
+
+
+[Event "Scotch Game: Class Var. 4...Bc5 5 Be3 -- Nedev v. Sanz Alonso / Barbera 2000"]
+[Date "2016.07.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Class Var. 4...Bc5 5 Be3 -- Nedev v. Sanz Alonso / Barbera 2000"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/7mwFdPoy"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.14"]
+[UTCTime "22:15:54"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. Bc4 Ne5 8. Be2 d5 { This early advance i n the centre
+has a certain amount of venom and
+has the benefit of surprise value. } 9. O-O { White just ignores the threat to
+the e-pawn and whisks his king to
+safety.
+See other possible variations } (9. f4 { prompts a sharp reponse } 9... Ng4 10. Bxg4 Qh4+ 11. g3 Qxg4 { With equality }) (9. Nb5 Bxe3 10. fxe3 Qh4+ 11. Kf1 (11. g3 Qxe4 12. Rf1 Kd8 { Better for black }) 11... Ng4 12. Bxg4 (12. Qe1 Nxe3+ 13. Kg1 Qxe1+) 12... Bxg4 13. Qd4 Nc6 14. Qc5 (14. Qxd5 O-O { [%cal Ga8d8] }) 14... Qf6+ 15. Kg1 b6 16. Qxd5 Rd8 17. Nxc7+ Kf8 { Black is winning }) (9. Nd2 Qg6 (9... O-O 10. O-O) 10. Rg1 dxe4 11. Nb5 Bd6 (11... Bb6 12. Nxe4 { is e } 12... Qxe4 13. Bxb6 { White is great here }) 12. Nxe4 Qxe4 13. Qxd6 { With a spectacular victory in sight for white } 13... cxd6 (13... O-O 14. Qd4 Bf5) 14. Nxd6+ Kf8 15. Nxe4 b6 16. Bf4) 9... O-O (9... dxe4 { A temting move... but an error in judgement } 10. Nb5 Bd6 (10... Qb6 11. Bxc5 Qxc5 12. Qd4 { Winning for white }) 11. Bc5 O-O 12. Nxd6 cxd6 13. Qxd6 Qxd6 14. Bxd6 N5c6 15. Nd2 Re8 16. Rfe1 Bf5 17. Rad1 Rad8 18. Nb3 { Should lead to a great ending }) 10. f4 { The best response is to put pressure on black straight out of the opening. Instead protecting the e-pawn by 10 Nd2 is considered too passive } (10. Nd2 Bb6 11. f4 Qh6 12. Kh1 N5c6 (12... dxe4 13. Nxe4 N5c6 14. Nxc6 Qxc6 15. Bxb6 Qxb6 16. Bc4 Nf5 17. Re1 Ne3 18. Qb3 Nxc4 19. Qxc4 Be6 { when the
+bishop is superior to the knight and
+gives Black slightly the better
+opportunities, }) 13. Nxc6 bxc6 14. Bg1 dxe4 15. Nxe4 Nf5 16. Bd3 Bxg1 17. Rxg1 Qxf4 18. Rf1 Qh6 19. Qf3 Ne3 20. Rfe1 Nd5 { With a plus for black }) 10... Nc4 { The knight hops to c4 in order to
+harass the dark-squared bishop. } (10... N5c6 11. e5 Qh6 (11... Qh4 12. Bf2 Bxd4 13. Bxd4 Nf5 14. Na3 Ncxd4 15. cxd4 Qe7 16. Nc2 c5) (11... Qg6 12. Qd2 (12. f5 Bxf5 13. Nxf5 Bxe3+ 14. Nxe3 Nxe5 15. Qd4 { White has the advantage }) 12... Bxd4 13. cxd4 h5 14. Nc3 Bf5 15. Bf3 { Roughly equal }) 12. Qd2 Bxd4 13. cxd4 Nf5 14. Bf2 f6 15. Nc3 fxe5 (15... Be6 16. Rad1 { Slight plus for white }) 16. Nxd5 exd4 17. Nxc7 Rb8 18. Bc4+ Kh8 19. Rfe1 { Whites superior pieces give him the edge. }) 11. Bxc4 dxc4 12. Nd2 { White gains time developing by
+attacking the vulnerable c4 pawn. } 12... b5 13. a4 c6 { [%cal Gd1h5] } 14. Qe2 (14. Qh5 Qd6 15. b4 cxb3 16. N2xb3 Bxd4 17. Nxd4 bxa4 18. Rxa4 { gives White the better
+position due to his active pieces. }) 14... Rb8 15. f5 { The idea is to shut out the bishop
+on c8 although it has the the
+drawback of surrendering control of
+the e5 square. This should be fine if
+it means that White can continue
+making progress on the kins.side
+See 15. e5 alternative. } (15. e5 Qh4 16. N4f3 Bxe3+ 17. Qxe3 Qg4 18. Qxa7 { Looks good for white }) 15... Re8 16. N2f3 Qd6 (16... h6 17. e5 { trapped queen } { [%csl Rf6,Gd6,Ge6,Gg6,Gg5,Gh4][%cal Ge5d6,Ge5f6,Gf5e6,Gf5g6,Gf3g5,Gf3h4,Ge3g5] }) 17. Rad1 { [%cal Gd4b5,Gd1d6] } 17... Qc7 18. Ng5 { What is significant here is the fact
+that the bishop on c8 has never
+moved which means that the
+unprotected rook on e8 becomes a
+motif for White's tactics. } { [%cal Ge2h5] } 18... h6 (18... f6 19. Qh5 { [%csl Ge8,Gh7][%cal Gh5e8,Gh5h7] }) 19. Nxf7 Kxf7 20. Qh5+ Kg8 21. f6 *
+
+
+[Event "Scotch Game: Class Var. 4...Bc5 5. Be3 Bc5 - Hernanded Guerrero v. Garcia Fernandez / 2003"]
+[Date "2016.07.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Classical Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Class Var. 4...Bc5 5. Be3 Bc5 - Hernanded Guerrero v. Garcia Fernandez / 2003"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/1C5M3Dco"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.14"]
+[UTCTime "21:04:22"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 { A popular continuation which
+forces White to make a decision on
+how to deal with the threat to the
+knight. } 5. Be3 { The threat is 6 Nxc6 followed by Bxc5 } { [%csl Rc5,Gc6][%cal Gd4c6,Re3c5] } 5... Qf6 6. c3 Nge7 7. Bc4 { White points the bishop
+aggressively towards Black's
+kingside. } { [%csl Gf7][%cal Gc4f7] } 7... Ne5 { The knight knocks the bishop off
+its perch - this continuation is
+considered the main line. } 8. Be2 h5 { An unusual idea which has been
+used successfully by Black in an
+effort to attack on the kingside
+. while contemplating queenside
+castling. } 9. O-O { This seems to be the best plan of
+action - to ignore the pawn and
+carry on developing.
+9. Bxh5 is not a good move . Gives white initiative... see variation } { This seems to be the best plan of
+action - to ignore the pawn and
+carry on developing.
+Bxh5 is n } (9. Bxh5 Nc4 10. Bc1 Qe5 11. Bf3 Rxh2 12. Rxh2 Qxh2 { when
+Black has restored the material
+level and has a slight edge . }) (9. Nc2 { This line has been tried } 9... d6 (9... Bxe3 10. Nxe3 d6 11. Na3 { Leads to equal play }) 10. Nba3 Bd7 11. Qd2 O-O-O 12. f4 Ng4 13. Bd4 Qe6 14. O-O-O (14. h3 Nf6 15. e5 Ne4 16. Qe3 Bc6 17. Bc4 Qg6 { With superior chances for black }) 14... Nc6 (14... Qxe4 15. Bxg4 hxg4 16. Rde1 { Therefor the queen taking the d4 pawn was taboo as white just wins }) 15. h3 Nf6 16. e5 Bxa3 17. exf6 Qxa2 18. Nxa3 Na5 19. Qc2 (19. Bc4 { This is necessary }) 19... Nb3+ 20. Qxb3 Qxb3 21. fxg7 Rhg8 { and
+Black had achieved a winning
+advantage. }) (9. f3 d6 (9... Qh4+ 10. g3 Qf6) 10. Nd2 N7g6 11. N2b3 Nf4 12. Bf1 Bb6 13. Qd2 g5 { 13... Ne6 is necessary (SEE VARIATION) } (13... Ne6 14. O-O-O) 14. h4 Neg6 15. g3 Ne6 16. hxg5 Nxd4 17. Nxd4 Qe5 18. f4 Qxe4 19. Bg2 Qe7 20. O-O-O c6 21. Rde1 { with an excellent attack } { [%cal Ge1e8] }) 9... Ng4 { Having done the preparatory
+work Black is virtually obliged to
+plant the knight on g4. } 10. Bxg4 hxg4 11. Qxg4 d5 12. Qg3 { Removing his queen from the
+discovered attack whilst
+maintaining ambitions of a kingside
+onslaught backed up by his superior
+development } (12. Qg5 Bd6 13. h3 Qxg5 14. Bxg5 f6 15. Be3 dxe4 16. Nd2 { This is roughly equal }) 12... Bd6 13. f4 dxe4 14. Nd2 Bf5 15. Nb5 { [%csl Gh4][%cal Gf6h4] } 15... Nc6 (15... Qh4 16. Qxh4 Rxh4 17. Nc4 Kd7 18. Rad1 { White has the edge }) 16. Nc4 Kf8 { The king steps out of the firing
+line but without coordinated rooks
+his kingside attack will be harmless.
+If castles Queenside, this will lead to a wrecking of the queenside pawn barrier } (16... O-O-O 17. Ncxd6+ cxd6 18. Nxa7+ Nxa7 19. Bxa7 { Here, white is on top. }) 17. Ncxd6 cxd6 18. Rad1 Be6 { It is not worth defending the pawn with 18... Rd8 due to 19. Nxd6 Rxd6? 20 Bc5 With an excellent position while pinning the rook. } { [%csl Gd6][%cal Ra8d8,Rb5d6,Rd8d6,Re3c5] } 19. Rxd6 Qf5 20. Nc7 Bc4 { Black is in deep trouble } (20... Rc8 21. Nxe6+ fxe6 22. Rd7 { when the threat to the
+pawns on g7 and b7 spells victory
+for White. }) 21. Nxa8 Bxf1 22. Kxf1 Ke7 23. Rd2 Rxa8 24. Qxg7 { White is two pawns up and will cruise to a win } 24... Qb5+ 25. Kf2 *
+
+
+[Event "Scotch Game: Class Var. 4...Bc5 5 Nb3 -- Baklan v. Billot / Metz 2003"]
+[Date "2016.07.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Romanishin Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "Class Var. 4...Bc5 5 Nb3 -- Baklan v. Billot / Metz 2003"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/mZEhDO8I"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.14"]
+[UTCTime "23:35:44"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nb3 (5. Nf5 d5 { This move makes 5 Nf5 a risky project for white. } 6. Nxg7+ Kf8 7. Nh5 Qh4 8. Ng3 Nf6 9. Be2 (9. exd5 Ng4 10. dxc6 Bxf2+ 11. Ke2 Bxg3 12. Qd4 Qe7+ 13. Kf3 Be5 { White is in troublesd }) 9... dxe4 10. b4 Bxb4+ 11. c3 Bc5 12. Ba3 Bxa3 13. Nxa3 Qf4 14. Nc4 Be6 { Black with the advantage }) 5... Bb4+ { 5... Bb6 is the main line } 6. Bd2 (6. c3 { This is the main alternative } 6... Be7 7. Bf4 { It is not always clear
+where the dark-squared bishop
+should develop and depends on
+Black's set-up so this move has
+dipped in and out of fashion } (7. c4 Bf6 8. Bd3 d6 9. O-O Nge7 10. Nc3) 7... d6 8. c4 Nf6 9. Nc3 O-O 10. Be2 Nd7 11. Nd5 b6 12. O-O Nc5 13. f3 (13. Re1 Nxe4 14. Bf3 f5 15. Bxe4 fxe4 16. Rxe4 { With the edge }) 13... Bf6 14. Qd2 { Leads to equal chances }) *
+
+
+[Event "Scotch Game: The Steinitz Variation -- Fernandez Egea - Mitkov / Sitges 1 998"]
+[Date "2016.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Fraser Variation"]
+[StudyName "The Scotch Game"]
+[ChapterName "The Steinitz Variation -- Fernandez Egea - Mitkov / Sitges 1 998"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/QKqK0jQK"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.13"]
+[UTCTime "22:44:00"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 5. Nf3 { designed
+to chase around the black queen
+with gain of time and then to exploit
+White's superior development. It
+makes sense to see how a modem
+grandmaster copes with the set-up.
+There are 3 alternative (rare) lines } (5. Be3 { the Braune
+variation but it is not very good (SEE CONTINUATION) } 5... Qxe4 6. Nd2 Qe7 7. N2f3 Nxd4 8. Qxd4 Qb4+ 9. c3 Qxd4 10. Nxd4 c6) (5. Nf5 Qxe4+ 6. Ne3 Nf6 7. Bd3 Qe6 8. O-O Bc5 9. Re1 O-O 10. Nf5 Ne5 { Better for black }) (5. Nxc6 Qxe4+ 6. Be2 (6. Qe2 Qxe2+ 7. Bxe2 dxc6 8. O-O Bf5 { Great advantage for black }) 6... dxc6 7. O-O Be6 8. Nd2 Qd4 (8... Qg6 9. Nf3 Bd6 { Better for black }) 9. c4 O-O-O 10. Qa4 Kb8 11. Nf3 Qb6 12. a3 c5) 5... Qxe4+ 6. Be2 Qe7 { An excellent idea. Black retreats
+the queen in order to tuck it out of
+harm's way on d8. This idea
+attributed to Evans has really
+pushed White's opening idea of
+5 Nf3 into decline because Black
+can safely hang on to his material
+advantage without fearing an
+attack. } 7. Nc3 Qd8 { [%cal Gc1g5,Gf8e7] } (7... Nf6 8. Bg5 Qd8 9. Nd5 Be7) 8. Bf4 Nf6 9. Nd5 { White is striving to make an
+impression by offering to exchange
+the defensive black king's knight but it is rather a lightweight policy.
+Maybe 9 0-0 is the best bet with the
+hope of restricting Black's pieces
+although I think White will still
+struggle to prove it is worth a pawn. } 9... Nxd5 10. Qxd5 Be7 11. Ng5 O-O 12. h4 { Well, White has to be
+congratulated for going for the
+attack but this is not the right way to
+do it because he needs more active
+reinforcements to succeed. 12 0-0 is
+the safe choice although Black is
+better. } 12... Nb4 13. Qb3 d5 14. a3 Na6 15. O-O-O c6 16. Qf3 { White transfers the queen to the
+kingside but it is a slow process to
+force Black to make a concession. A
+better choice was 16 Bxa6 } (16. Bxa6 bxa6 17. Qd3 g6 18. Rhe1 { gives
+White some play although Black
+should still emerge on top. }) 16... Nc5 17. Be3 f6 18. Nh3 Be6 19. Bxc5 { The idea is to be able to put a
+bishop on d3 without fear of it
+being exchanged. The problem is
+that this exchange merely increases
+the effectiveness of Black's darksquared
+bishop. } 19... Bxc5 20. Bd3 Qd7 21. Qh5 g6 22. Qh6 Rae8 23. h5 g5 { entombs the
+white queen, snuffing out its
+effectiveness and with the plan of
+... Rf7 and ... Bf8 in view. } 24. f4 g4 25. Rde1 *
+
+
+[Event "Scotch Game: The Steinitz Variation -- Schuermans v. Lane / Le Touquet 1991"]
+[Date "2016.07.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C45"]
+[Opening "Scotch Game: Horwitz Attack"]
+[StudyName "The Scotch Game"]
+[ChapterName "The Steinitz Variation -- Schuermans v. Lane / Le Touquet 1991"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/qEQ8xmZ3"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.15"]
+[UTCTime "17:27:25"]
+[Orientation "white"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 { [%cal Gd4b5] } 5. Nb5 { The idea is to attack the c7 pawn and surrender the e4 pawn in return for rapid development. AKA the Horwitz variation. See alternate variations. } (5. Be2 Bc5 { This has proved to
+be the best move to press home the
+advantage } 6. Be3 (6. c3 Qxe4 7. Nxc6 Qxg2 { Black is winning }) 6... Bxd4 7. Bxd4 Qxe4 8. Be3 (8. Bxg7 Qxg2 9. Bxh8 Qxh1+ 10. Bf1 d6 { favours black }) 8... Qxg2 9. Bf3 Qh3 10. Nc3 Nge7 11. Nb5 Kd8 { is better
+for Black because he is rewarded
+with two pawns in return for loss of
+castling rights. }) (5. Qd3 Nf6 6. Nxc6 (6. Nd2 Ng4 7. g3 Qf6 8. f3 (8. N4f3 Nb4 { This destroys white } 9. Qb3 Qb6 { Black wins }) 8... Nb4 9. Qc3 Qxd4 10. Qxd4 Nxc2+ 11. Kd1 Nxd4 12. fxg4 { LEads to a clear advantage for black }) 6... dxc6 7. e5 (7. Nd2 Bc5 8. g3 Qh5 9. Bg2 { A natural move but played under difficult circumstances } (9. Nb3 Bg4 { black is intending Rd8 if the bishop is captured } { [%csl Gd8][%cal Ga8d8] }) 9... Ng4 10. Bf3 Bxf2+ 11. Ke2 Qc5) (7. Nc3 Bb4 8. Bd2 Bxc3 9. Bxc3 Nxe4 10. Qe3 (10. Bxg7 Qxf2+ 11. Kd1 Bg4+) 10... Bf5 11. Bxg7 Rg8 12. O-O-O Qxf2 13. Bd4 Qxe3+ 14. Bxe3 Nd6 15. g3 a6 (15... O-O-O { Is also possible } 16. Bxa7 b6 { TRaps the bishop } { [%csl Ra7] } 17. Ba6+ Kd7 { Leaves black on top }) 16. Bf4 O-O-O 17. Be2 { Equal but white is a pawn down }) 7... Ng4 8. g3 Qh5 9. f4 Bc5) (5. Nc3 Bb4 6. Be2) (5. Qf3 Nxd4) 5... Bc5 { the best way to play
+the line because taking immediately
+on e4 has a poor practical record. (See alternate options) } (5... Qxe4+ 6. Be2 Kd8 (6... Bd6 7. Qxd6 Qxe2+ (7... cxd6 8. Nxd6+ Ke7)) (6... Qe5 7. f4 Qc5 8. Nxc7+ Kd8 9. Nxa8) 7. O-O a6 8. N5c3 Qd4 9. Bd3 d6 10. Be3 Qh4 11. Ne4 { Intending Bg5+ } 11... h6 12. Nbd2 Ne5 13. Nf3 Nxf3+ 14. Qxf3 Be6 15. Nc3 { White a
+dangerous initiative. Black's poor development makes defence awkward. }) 6. Qe2 (6. Nxc7+ { A mistake because Kd8 leaves white in double trouble at c7 and f2 when 7 Bg5+ .... See variation } { [%csl Rf2,Rc7][%cal Rc5f2,Rh4f2] } 6... Kd8 7. Bg5+ Qxg5 8. Nxa8 Nf6 { Favours black, later black will round up the white knight } { [%csl Ra8][%cal Rc8b7,Rb7b6,Rb7a8] }) (6. Qf3 Nd4 7. Nxd4 Bxd4 8. c3 (8. Nc3 Nf6 9. Bf4 d6 10. Nb5 Bb6 11. Bd3 Nh5 12. Bg3 Nxg3 13. Qxg3 Qxg3 (13... Qf6 14. Nc3 Ba5 { Maintains the pressure }) 14. hxg3 Bd7 { Roughly equal chances }) 8... Bb6 9. Nd2 d6 10. h3 a6 11. Nc4 Ba7 12. Be3 Bxe3 13. Qxe3 Nf6 14. Bd3 O-O 15. O-O Be6 16. Nd2 Rae8 17. f4 Nd7 18. Qd4 Bxh3 19. Rae1 (19. gxh3 Qg3+ 20. Kh1 Qxh3+ 21. Kg1 Qg3+ 22. Kh1 Re6 { Leads to mate }) 19... Bg4) 6... Nd4 7. Nxd4 Bxd4 { [%cal Gb1d2,Gd2f3,Gf3h4,Gf3d4] } 8. c3 { White pushes the bishop back so
+he will be able to develop his
+queen's bishop which is currently
+tied down to protection of the b2
+pawn. 8 Nd2 planning 9 Nf3 to
+fork the bishop and queen is worthy
+of consideration } (8. Nd2 Qe7 9. c3 Bc5 10. g3 (10. e5 d5) 10... a5 11. Bg2 d6 12. Nb3 Bb6 13. O-O Nf6 14. Be3 a4 15. Nc1 Bxe3 16. Qxe3 O-O { Equal chances }) 8... Bb6 9. g3 Qe7 10. Bg2 d6 { I just want to get my pieces
+developed so before bringing out
+the king's knight I make sure that
+e4-e5 is ruled out. } 11. Be3 Nf6 12. Nd2 O-O 13. O-O Re8 { [%csl Ge4][%cal Ge8e4,Ge7e4] } 14. Rfe1 Bd7 15. a4 { White wants to exchange on e3 so white palns a4-a5 instead of Bxb6 axb6 is fine for black because the queen's rook can operate on the semi-open a-file } { [%csl Re3,Ra1][%cal Gb6e3,Re2e3,Ra4a5] } 15... Ng4 16. Nc4 { Perhaps white should capture on b6 to avoid the knight capture on e3 then... 16...axb6 17 b3 is about equal } { [%csl Gb6][%cal Ge3b6,Ra7b6,Gb2b3] } 16... Nxe3 17. Nxe3 c6 { The bishop now has the option of
+retreating to c7 in response to
+White's a4-a5, while additionally
+the pawn on c6 keeps out the knight
+from the influential d5 square. } 18. a5 Bc7 19. a6 { I suspect that White did not have
+to restrict his queen's rook to the
+defence of the a-pawn but on a6 it
+has the disadvantage of leaving
+White over-extended. } 19... b5 20. c4 Rab8 21. Rec1 bxc4 22. Rxc4 Rb5 23. Nd5 Rxd5 *
+
+
+[Event "Scotch Game: Other Black Defences --"]
+[Date "2016.07.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Scotch Game"]
+[ChapterName "Other Black Defences --"]
+[ChapterURL "https://lichess.org/study/QkmBE2hk/ILW02Cgt"]
+[Annotator "https://lichess.org/@/LeBez"]
+[UTCDate "2016.07.15"]
+[UTCTime "19:04:20"]
+[Orientation "white"]
+
+ *
+
+

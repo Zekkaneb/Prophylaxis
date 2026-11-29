@@ -1,0 +1,737 @@
+[Event "Queen's Gambit | Full Repertoire: ♕ Introduction ♕"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D06"]
+[Opening "Queen's Gambit"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "♕ Introduction ♕"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/fdXcXa6u"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+[ChapterMode "gamebook"]
+
+{ Hello, everyone! Welcome to my new study! Today, we're exploring the Queen's Gambit, a popular chess opening. It's widely favored by modern players, especially when starting with 1. d4. This opening is known for its solid and strategic approach.
+
+Top grandmasters around the world are frequently using the Queen's Gambit in their games. Feel free to use the chess engine and check out the Lichess database for more insights and variations.
+
+Let's begin! Play 1.d4! } 1. d4 (1. b3 { You found the Easter Egg ;)
+🥚 }) (1. e4 { You found the Easter Egg! :D
+🥚 }) 1... d5 { Now "sacrifice" a pawn! } 2. c4 { This is the beginning of the Queen's Gambit! The Queen's Gambit is not really regarded as a "gambit" because after 2. dxc4 white could just win the pawn back with 3. Qa4+, but white usually plays something else.
+Black has two options:
+1. Accept the gambit by taking c4
+2. Decline it by playing something else
+I have divided this study into four sections.
+- Queen's Gambit Accepted
+- Queen's Gambit Declined
+- Slav/Semi-Slav Defense
+- Move 2 sidelines
+There are many defenses for black, but hopefully I have covered most of them. I've also added plenty of traps :)
+Note: my lines will not always be the absolute top engine move, they are rather based on which one is more comfortable to play as a human and have a decent winrate.
+Go to the next chapter! :) } *
+
+
+[Event "Queen's Gambit | Full Repertoire: ✦ Section 1: Queen's Gambit Accepted ✦"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D21"]
+[Opening "Queen's Gambit Accepted: Normal Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "✦ Section 1: Queen's Gambit Accepted ✦"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/BrbC1nB8"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... dxc4 { This is the Queen's Gambit Accepted. It gets seen much more often at -1500 level. At higher levels you will mostly see 2...c6 or 2...e6. This move doesn't come without risk for black, 2. dxc4 is not really a "great" move for black, but with perfect play black will be okay. } 3. Nf3 { This is the Normal Variation, it's the most popular move in the masters database. Note that 2. e3/2. e4/Nf3 are all perfectly fine moves, but this study will only cover 2. Nf3. } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Rosenthal Defense 3...e6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D21"]
+[Opening "Queen's Gambit Accepted: Rosenthal Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Rosenthal Defense 3...e6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/N0x4kKuk"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... e6 { The Rosenthal Variation. It's the second most popular move. } 4. e3 { Aiming at the c4 pawn and keeping a solid pawn setup. } { [%csl Gc4,Bf2,Be3,Bd4][%cal Gf1c4,Bf2e3,Be3d4] } 4... c5 (4... b5?! 5. a4! { A common theme in the Queen's Gambit, we usually always respond to b5 with a4. } 5... c6 { Protecting b5. } 6. axb5 cxb5 7. b3 { Challenging the c pawn. } 7... Bb4+ { The most popular move. We just block it. } 8. Bd2 Bxd2+ 9. Nbxd2 $16 { Black's b and c are really weak, we'll probably win them later on. White's position is quite a bit better. Stockfish gives +1.1 for white. } { [%csl Rb5,Rc4,Ga1] }) (4... Nf6 { Getting one step closer to castling. } 5. Bxc4 { We transpose to the same position as chapter 2. }) (4... Bb4+?! { Black wants to trade the DSB's, this not so great because this is black's good bishop, ours was locked behind some pawns. } 5. Bd2 Bxd2+ 6. Nbxd2 $16 { [%csl Gd2,Gf3,Rc4] }) 5. Bxc4 { We just grab this. } 5... cxd4 (5... Nf6 { This transposes to the Classical Defense (chapter 4) }) (5... Nc6 6. O-O Nf6 7. Nc3 $14 { White gets a good game. The next step is to free up the DSB by either trading the e pawn or pushing it. } { [%csl Gc3,Gf3,Gc4] }) (5... a6 { Preparing for b5 } { [%csl Rb5][%cal Bb7b5,Ra6b5] } 6. O-O b5 7. Be2 { Tucking the bishop safely here. } 7... Bb7 8. dxc5 Qxd1 9. Rxd1 Bxc5 10. a4! $14 { Breaking open the queenside! White has a slight edge after this move. } { [%cal Bb1d2,Bd2b3] }) 6. O-O! { The top-engine move! } 6... dxe3 (6... Nf6 7. exd4 Be7 8. Nc3 $14 { White's doing well. White does have an isolated queen's pawn, but it's not really a huge problem. White will usually play d5 at some point to get trade it (get rid of it). } { [%csl Gf3,Gc3,Gc4,Gd4] }) (6... Nc6 7. exd4 Nf6 8. Nc3 $14 { It's the same thing as the previous chapter. } { [%csl Gf3,Gc3,Gc4] }) 7. Qxd8+ Kxd8 8. Bxe3 $14 { White has enough compensation for the lost pawn. All of Black's pieces are still stuck on the 8th rank, making it challenging for them to contribute actively. While Stockfish indicates a slight advantage for White, it's important to recognize that the technical nature of the position suggests a probable draw. The game is finely poised between White's compensation for the pawn and the potential for Black to hold the position, making it a complex and balanced situation where both players need to carefully maneuver to achieve their desired outcome } { [%csl Gc4,Ge3,Gf3,Gg1,Ra8,Rc8,Rb8,Rd8,Rf8,Rg8,Rh8,Bd1,Bc1][%cal Bb1c3,Ba1c1,Bc1d1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Classical Defense 3...Nf6-4...e6-5...c5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D27"]
+[Opening "Queen's Gambit Accepted: Classical Defense, Main Line"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Classical Defense 3...Nf6-4...e6-5...c5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/XJPoTJzs"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Nf6 { This is the most popular move, there are quite a few variations that arise after Nf6. The next few chapters will still cover them too. } 4. e3 { Forming a solid pawn chain and attacking c4. } { [%csl Gf1,Bd4,Bf2,Be3][%cal Bf2e3,Be3d4] } 4... e6 (4... b5 { Always respond b5 with a4! } { [%csl Gc4][%cal Gb5c4] } 5. a4! { [%csl Rb5] } 5... c6 6. axb5 cxb5 7. b3 $16 { White will soon win these two pawns. } { [%csl Ga1,Rc4,Rb5] }) 5. Bxc4 c5 { This marks the beginning of the Classical Defense. } 6. O-O a6 { The mainline. Black wants to expand on the queenside with b5. } { [%csl Bb5][%cal Ra6b5,Bb7b5] } (6... cxd4 { The Steinitz Variation. } 7. exd4 Be7 { Preparing to castle. } { [%csl Bg8][%cal Be8g8] } 8. Nc3 O-O 9. Re1 $14 { White is a bit more developed. Stockfish gives white a slight edge. } { [%csl Gc4,Gf3,Gc3,Ge1,Gg1,Rc8,Rb8,Ra8] }) 7. dxc5 { Wanting to exchange queens. Declining the queen exchange would be bad for black. } 7... Qxd1 (7... Bxc5 { The Furman Variation. White can just exchange the queens now. } 8. Qxd8+ Kxd8 $10 { It's a pretty drawish position. This position has been reached over 800 times in the master's database, 70% ended in a draw. }) (7... Qc7? 8. b4 $17 { White is up a pawn. } { [%csl Gc5,Gb4][%cal Gb4c5] }) (7... Qa5 8. a3 { [%csl Bb4][%cal Bb2b4,Ra3b4] } 8... Qxc5 9. Nbd2 $14 { [%csl Gd2,Gf3,Gc4,Ra8,Rb8,Rc8,Re8,Rf8,Rh8,Gg1][%cal Bb2b4,Bc1b2] }) 8. Rxd1 { We get a symphony of exchanges. } 8... Bxc5 9. b3 $14 { White plans to fianchetto the DSB on the next move. If black hits the light-squared-bishop with b5, white can retreat it to f1/e2. Stockfish gives white a very slight edge. } { [%csl Gb3,Gc4,Bb2,Be2,Bf1][%cal Ga2b3,Gb3c4,Bc1b2,Bc4e2,Be2f1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Smyslov Variation 3...Nf6 with 4...g6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D25"]
+[Opening "Queen's Gambit Accepted: Smyslov Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Smyslov Variation 3...Nf6 with 4...g6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/hnDWxzap"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+4... g6 { The Smylov Variation. Black wants to fianchetto the DSB and castle immediately. } 5. Bxc4 { We can grab that free pawn. } 5... Bg7 6. O-O { The king is now safely castled. } { [%csl Gg1] } 6... O-O { Doing the same. } (6... Bg4?? 7. Qb3! $18 { A fork! } { [%csl Gf7,Gb7][%cal Gb3f7,Gb3b7] } 7... O-O 8. Ne5! { Tripling up on f7! The b7 pawn is still left undefended. } { [%csl Gf7,Rb7][%cal Ge5f7,Yb3f7] } 8... e6 9. Qxb7 Nbd7 10. Nc6 { [%csl Gd8][%cal Gc6d8] } 10... Qe8 11. b3 $18 { White is completely winning. Black's position is completely crumbling. White has a +3.5 advantage. } { [%csl Ba3,Rc7,Gc6,Gb7,Gc4][%cal Bc1a3] }) 7. Nc3 $16 { White has a very comfortable position. The next step is to free up the DSB by pushing e4 sooner or later. } { [%csl Gc3,Gf3,Gc4,Bb3,Ba4,Be2,Gg1][%cal Bd1b3,Bd1e2,Bb3a4,Bf1e1,Be3e4] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Janowski-Larsen Variation 3...Nf6 with 4...Bg4"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D25"]
+[Opening "Queen's Gambit Accepted: Janowski-Larsen Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Janowski-Larsen Variation 3...Nf6 with 4...Bg4"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/2ZN3qA1g"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+4... Bg4 { The Janowski-Larsen Variation. Black pins the f3 knight. } 5. Bxc4! { Taking the free pawn and getting ready to castle. } 5... e6 { Freeing up the DSB. } { [%csl Gf8] } (5... Bxf3?! 6. Qxf3 $16 { [%csl Gf3,Gc4,Bg1,Rf8,Re8,Rd8,Rb8,Ra8,Rh8][%cal Be1g1,Bb1c3,Bb2b3,Bc1b2] }) (5... c6?? 6. Bxf7+! { Forcing black's king to come forward. } 6... Kxf7 7. Ne5+ { A fork! } { [%csl Gf7][%cal Ge5f7,Bd1g4,Ye5g4] } 7... Ke8 8. Nxg4 Nxg4 9. Qxg4 { White is up a pawn with an amazing position. } { [%csl Gg4] }) 6. O-O { [%csl Gg1] } 6... Be7 7. h3 { Kicking away the bishop. } { [%csl Gg4][%cal Gh3g4] } 7... Bh5 (7... Bxf3?! 8. Qxf3 $16 { The queen is now developed. Next up is Rd1 and push e3-e4. } { [%csl Gf3][%cal Bf1d1,Be3e4,Bb1c3] }) 8. Nc3 { Developing. } { [%csl Gc3] } 8... O-O $14 { Next up is g4, or if you fell uncomfortable with that you can just gain space by expanding on the queenside with a3-b4. } { [%csl Bb4,Ba3,Bg4][%cal Bg2g4,Ba2a3,Bb2b4] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Gunsberg Defense 3...c5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D21"]
+[Opening "Queen's Gambit Accepted: Gunsberg Defense"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Gunsberg Defense 3...c5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/LcijwWcd"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... c5 { The Gunsberg Defense, it's the 3rd most popular move. } 4. e3 { Attacking c4 and supporting d4. } { [%csl Bd4,Bc4][%cal Be3d4,Bf1c4] } 4... cxd4 (4... Nf6 5. Bxc4 { We just grab this. } 5... Bg4?? (5... cxd4 6. exd4 e6 7. Nc3 Nc6 8. O-O $16 { White has transposed to the same position as mentioned in the variation below. }) 6. Ne5!! { [%csl Rd1,Gg4,Bf7][%cal Ge5g4,Gd1g4,Be5f7,Bc4f7] } 6... Bxd1 { Oh no my queen!! } (6... Be6 7. Qa4+! { [%csl Gd7][%cal Ge5d7] } 7... Nbd7 8. Bxe6 fxe6 9. O-O $18 { White has an amazing position. Black has doubled pawns, and has a lot of trouble developing. } { [%csl Gg1,Ga4,Ge5,Re6,Re7,Rd8,Re8,Rf8,Rd7] }) 7. Bxf7# { Checkmate! } { [%csl Ge8,Gf7,Gd7,Rd8,Re7,Rf8][%cal Gf7e8,Ge5f7,Ge5d7] }) 5. Bxc4 dxe3?? { The MOST popular move! White has a nice way to immediately win the game. The most popular move for white now is Qxd8??, which would just throw the win away. } (5... Nc6 { The second most popular move. Black also protects the queen so that nothing wrong can happen. } { [%csl Gd8][%cal Gc6d8] } 6. exd4 Bg4?? { The most popular move. White has a veryyy beautiful trap now, it start with d5! } (6... e6 7. O-O Nf6 8. Nc3 $14 { We get a good game, Stockfish gives white a 0.5 advantage. White does have an isolated queen's pawn, we usually play d5 at some point. } { [%csl Gg1,Gf3,Gc4,Gc3,Gd4][%cal Bd4d5] }) (6... Nf6? 7. d5 Na5 8. Bb5+ Bd7 9. Qa4 b6 10. Ne5 $16 { [%csl Ge5,Gb5,Ga4,Ra5,Rd7,Rf6,Re8,Rd8,Rf8,Bg5,Bf4][%cal Be1g1,Bb1c3,Bc1g5] }) 7. d5! { Note that Bxf7 would have worked too, but this is a bit better :) } 7... Ne5 { Played 54% of the time! It looks like white is in a bit of trouble. White can't take the knight on e5 because our knight is pinned........ or can we? } { [%csl Rd1,Rf3][%cal Rg4d1] } (7... Bxf3 8. Qxf3 Ne5 9. Bb5+ Nd7 10. O-O $18 { White has an amazing position. } { [%csl Rd8,Rd7,Re8,Rg8,Rf8,Rh8,Ra8,Gf3,Gd5,Gb5,Gg1] }) 8. Nxe5!! Bxd1 (8... Qa5+ 9. Bd2! $18 { [%csl Rg4,Ra5][%cal Gd2a5] }) 9. Bb5+! { White dominates the d7 square, the only legal move for black is Qd7. } { [%csl Ge8,Gd7][%cal Gb5e8,Ge5d7] } 9... Qd7 10. Bxd7+ Kd8 11. Kxd1 $18 { It's +10 for white. } { [%csl Rf7,Rh8][%cal Be5f7,Bf7h8] }) 6. Bxf7+!! { The only winning move! White simply forces the black king to leave his queen unprotected. } 6... Kxf7 $7 { The only legal move. } 7. Qxd8 $18 { White can happily grab that queen, it's time for black to resign ;D } { [%csl Gd8,Rc8,Ra8,Rb8,Rg8,Rf8,Rh8,Rf7] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Alekhine Defense 3...a6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D22"]
+[Opening "Queen's Gambit Accepted: Alekhine Defense, Haberditz Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Alekhine Defense 3...a6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/LyEpYGpS"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... a6 { A much more rarer move online, but it is important to note that this is the second most popular move in the master's database. :) Black prepares to play b5 at some point, or just prevent any piece from white getting to b5. } { [%csl Bb5][%cal Ra6b5,Bb7b5] } 4. e3 { Opening the LSB } { [%csl Gf1,Rc4] } 4... b5?! { The most popular move online, it's not really great because of our response. } { [%csl Bb5,Bc4,Ba6] } (4... Nf6 { The best move. } 5. Bxc4 { We grab the free pawn. } 5... b5 (5... e6 6. O-O { [%csl Gd4,Ge3,Gf2][%cal Gf2e3,Ge3d4] }) 6. Be2 Bb7 7. a4! { Gaining space on the queenside. White gets a good game. }) (4... Bg4 5. h3 Bh5 6. Bxc4 $16 { White gets a good game. } { [%csl Bg1,Gc4,Rh5,Ra8,Rb8,Rd8,Rf8,Re8,Rg8,Rh8,Yf2,Ye3,Yd4,Gf3,Ba3,Bb2][%cal Be1g1,Yf2e3,Ye3d4,Bb2b3,Bc1a3,Bc1b2,Bb1d2,Bb1c3] }) (4... e6 5. Bxc4 $16 { [%csl Gf3,Gc4,Bg1,Ra8,Rb8,Rc8,Rd8,Re8,Rf8,Rg8,Rh8][%cal Be1g1] }) 5. a4! { gaining space on the queenside. Black's queenside is now weakened. } { [%csl Ga4,Rb5,Rc4] } 5... Bb7 (5... Bd7? 6. Ne5! { Getting rid of the LSB. } 6... c6 (6... Bc6 7. Nxc6 Nxc6 8. Qf3! { Hitting the knight. } 8... Nb4 9. axb5! Nc2+ 10. Kd1 Nxa1 11. Qc6+! { Forcing the queen away from the rook. } 11... Qd7 12. Qxa8+) 7. axb5 { axb5 loses the rook. } 7... cxb5 8. Qf3! { Threatening mate and hitting the rook. } { [%csl Rf7,Ga8][%cal Bf3f7,Re5f7,Gf3a8] } 8... f6 9. Qh5+! g6 10. Nxg6 $18 { A completely winning position for white. }) (5... c6 6. axb5 cxb5 7. b3! $16 { White wins back the sacrificed pawn in all lines. } { [%csl Bc4,Bb3,Ra8,Rb8,Rc8,Rd8,Rf8,Re8,Rg8,Rh8][%cal Bd1a4,Ba4c4,Ba4e8] }) 6. b3! { White wins back the sacrificed pawn in all lines. Stockfish gives white a 0.6 advantage. White has a 53% winrate. } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: Slav Gambit 3...b5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D21"]
+[Opening "Queen's Gambit Accepted: Slav Gambit"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: Slav Gambit 3...b5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/rbe6qhNK"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... b5 { This move is a pretty bad choice, the Slav Gambit. Black is trying to really hang on to the pawn. } 4. a4! { White attacks Black's pawn structure on the queenside. } 4... c6 { Defending. } (4... b4 { [%csl Gd3] } 5. e4! { White controls the center. Black has 2 weak pawns to worry about. } { [%csl Ge4,Gd4,Gf3,Rc4,Rb4][%cal Bf1c4] }) (4... Bd7? 5. axb5 Bxb5 6. Nc3 c6 7. d5 Qb6 8. e4 $16 { [%csl Ge4,Gd5,Gc3,Gf3,Rb5,Rb6,Rc6,Rc4,Ga1] }) 5. axb5 { Opening up the rook. } 5... cxb5 { [%csl Ga1] } 6. Nc3 { White develops a knight, putting pressure on the b5 pawn. } 6... Bd7?! { Black defends with Bd7. This is the most popular move, but we have a nice response. } (6... Qb6 { Protecting b5. This is the only move that doesn't give black a huge advantage. } 7. b3! { White is slightly better. } { [%csl Rc4,Rb5,Ga1][%cal Be2e4] }) (6... b4?? 7. Qa4+! Bd7 8. Qxb4 { White is obviously better. } { [%csl Gb4,Ga1,Gf3,Gc3,Rc4,Ra8,Rb8,Rd8,Re8,Rf8,Rg8,Rh8,Rd7][%cal Be2e4] }) (6... a6?? { An attempt to hang on to b5, but it fails. } 7. Nxb5 $16 { Black can't take the knight because of the pin. } { [%csl Rb5,Ba8][%cal Ra6b5,Ba1a8] }) 7. Ne5! { Trying to get rid of the LSB, which is defending b5. } 7... e6 (7... Nc6 8. Nxd7 { Trading the bishop. } 8... Qxd7 9. Nxb5 $16 { White has a nice position. } { [%csl Gb5,Rc4][%cal Be2e3,Bf1c4] }) 8. e3 { White prepares to play Qf3. } { [%csl Bf3][%cal Bd1f3] } 8... Bb4?? { The most popular move by a huge margin. It's a blunder because of our response. } (8... Nf6?? { The second most popular move. } 9. Qf3 $18 { White wins a piece in all lines, black can resign. } { [%csl Be5,Ra8,Rc6][%cal Be5c6,Rf3a8] }) (8... a6 9. Qf3! $18 { [%csl Ga8,Gf7][%cal Gf3a8,Gf3f7] }) 9. Qf3! { It's pretty much over at this point. White threatens mate in uno on f7 and hits the undefended rook in the corner. } { [%csl Ra8,Rf7] } 9... Bxc3+ 10. bxc3 f6 (10... Nf6 11. Qxa8 $18) 11. Qh5+ g6 (11... Ke7 { Leads to mate. } 12. Ba3+ { [%csl Ge7][%cal Ga3e7] } 12... b4 13. Bxb4# { Checkmate! } { [%csl Gf8,Ge7,Gd6,Be8,Rf6,Re6,Rd8,Rd7,Bf7][%cal Gb4f8,Bh5e8] }) 12. Nxg6 { Exploiting the pin. } { [%cal Rh7g6,Bh5h8] } 12... hxg6 13. Qxh8 $18 { White's completely winning. } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: 4...c5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: 4...c5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/KOeTNZVW"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/ppp1pppp/5n2/8/2pP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+4... c5 { The third most popular move online. } 5. Bxc4 { We can grab this, it's free! } 5... cxd4 6. O-O! { Delaying capturing d4, and setting up a sneaky trap ;). } 6... dxe3?? (6... e6 { Transposing to a position in chapter 4, the Classical Defense. }) (6... Nc6 7. exd4 Bg4?? { The most popular move, we have a nice response! } (7... e6 8. Nc3 $14 { You get a good game! } { [%csl Gc3,Gf3,Gc4,Gd4,Bg5,Be3][%cal Bc1e3,Be3g5,Bf1e1,Bd1e2] }) 8. d5! Ne5?? (8... Bxf3 9. Qxf3 { Recapturing. } 9... Ne5 10. Bb5+ { [%csl Ge8][%cal Gb5e8] } 10... Nfd7 11. Qg3 Ng6 12. Nc3 { White has a very comfy position, White has a +3 advantage. } { [%csl Gc3,Gb5,Gg3,Gd5,Re8,Rd7,Rg6,Rf8,Rd8] }) 9. Nxe5! Bxd1 { OH NO MY QUEEN! } 10. Bb5+ { White wins back the queen and a free piece in the process! } { [%csl Ge8,Rd7][%cal Gb5e8,Be5d7] }) 7. Bxf7+! { Forcing black to leave to queen undefended! } 7... Kxf7 $7 8. Qxd8 $18 { White is up a queen. This is the same trap we saw in chapter 7, the only difference is that there is a knight on f6. } { [%csl Gd8] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: 3...c6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: 3...c6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/ozZIR6VS"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... c6 { Black prepares for b5 or just free the queen. } { [%csl Bb5,Gd8][%cal Bb7b5,Rc6b5] } 4. e3 { Reinforcing d4. } { [%csl Ge3,Gd4][%cal Gf2e3,Ge3d4] } 4... b5 { Black responds by playing b5, expanding on the queenside } (4... Nf6 5. Bxc4 Bg4?? { A blunder made over 50,000 times! } (5... e6 6. O-O Be7 7. Qe2 O-O 8. e4! $16 { We're taking the center and freeing up the DSB. } { [%csl Ge4,Gd4] }) 6. Bxf7+! { A common tactic! } 6... Kxf7 7. Ne5+ { [%csl Gg4,Gf7][%cal Ge5g4,Ge5f7] } 7... Ke8 8. Nxg4 Nxg4 9. Qxg4 { White is up a clean pawn and black has lost his castling rights. }) 5. a4! $16 { White aggressively plays a4, a typical move in the Queen's Gambit Accepted. This move aims to exploit Black's pawn structure on the queenside and create weaknesses. The move attacks the b5 pawn, forcing Black to make a decision regarding its pawn structure. White is a bit better. } { [%csl Rc4,Rb5] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: 3...Bg4?!"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: 3...Bg4?!"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/F6zGW6Ug"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Bg4?! 4. Ne5 { Placing the knight in the center and hitting the bishop. } { [%csl Gg4][%cal Ge5g4] } 4... Bh5 (4... Be6 { The most popular move online. } 5. e4! { We take the center, hit c4. It's really hard for black to develop from here. White already has a 70% winrate. } { [%csl Rc4][%cal Bd4d5] }) 5. g4! { We insist that we want that bishop! } 5... Bg6 6. Bg2! { Developing, and preparing to castle. If we really want to grab the bishop, we can do so later. } 6... c6 7. O-O $16 { White has already castled, black's pieces are still on the 8th rank. We can quickly support g4 with h3 if we want at some point. } { [%csl Rg6,Rg8,Rf8,Re8,Rd8,Rh8,Rc4,Rb8,Gg2,Ge5,Gg1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGA: 3...Nc6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGA: 3...Nc6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/wy0jdNmY"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/8/2pP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Nc6? { This move makes no sense. The easiest way to deal with it is to kick it away. } 4. d5 Nb8 (4... Na5?? 5. Qa4+ { [%csl Ga5][%cal Ga4a5] } 5... c6 6. Bd2 b6 7. dxc6 { Black's in huge trouble, the queenside falls apart. }) 5. e4 { White has a completely amazing position. Controls the center, f3 knight is developed, and white's most likely to win c4 sooner or later. Black is completely 0% developed. The only thing black has is an awkward pawn on c4. } { [%csl Rc4,Ye4,Yd5,Gf3,Ra8,Rc8,Rb8,Rd8,Re8,Rf8,Rg8,Rh8][%cal Ye4d5] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: ✦ Section 2: Queen's Gambit Declined ✦"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D30"]
+[Opening "Queen's Gambit Declined"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "✦ Section 2: Queen's Gambit Declined ✦"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/Pktu0g0G"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... e6 { This move supports the d5 pawn, prepares for pawn exchanges in the center, and lays the groundwork for a solid, strategic defense. The game may continue with various lines, but at this point, Black is focusing on developing pieces and maintaining a strong pawn structure. } { [%csl Gd5][%cal Ge6d5] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGD: Exchange Variation 3...Nf6 4. cxd5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D36"]
+[Opening "Queen's Gambit Declined: Exchange Variation, Reshevsky Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGD: Exchange Variation 3...Nf6 4. cxd5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/gFQc1zg8"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... e6 3. Nc3 Nf6 4. cxd5 { This is the beginning of the Exchange Variation. It is the most popular variation in the Masters database. } 4... exd5 (4... Nxd5 5. e4 { White takes the center and kicks the knight. } { [%csl Ge4,Gd4] } 5... Nxc3 6. bxc3 { [%csl Gd4][%cal Gc3d4] } 6... c5 (6... Be7?! 7. Qg4 { [%csl Gg7][%cal Gg4g7] } 7... O-O? (7... g6 8. Nf3 $14 { We get an interesting game. White has a 68% winrate. }) 8. Bh6 $16 { White wins an exchange. Bf6 is responded with e5. } { [%csl Bf8,Yg7][%cal Bh6f8,Yg4g7] }) 7. Nf3 cxd4 8. cxd4 Bb4+ 9. Bd2 { Blocking the check. } 9... Bxd2+ 10. Qxd2 O-O 11. Bc4 $14 { You get a good game. } { [%csl Bg1,Gd4,Ge4,Gc4,Gf3][%cal Be1g1] }) 5. Bg5 { The Positional Variation, this is played 99% of the time in the masters database. White simply pins the f6 knight. } 5... Be7 { Breaking the pin and preparing to castle. } 6. e3 { Forming a solid pawn chain, the LSB is now ready to be free. } { [%csl Gf1,Ye3,Yf2,Yd4][%cal Yf2e3,Ye3d4] } 6... O-O { Bringing the king to safety. } 7. Bd3 { Staring at the h7 pawn and getting one step closer to castling. } { [%csl Gd3,Bg1,Rh7][%cal Bg1e2,Bg1f3,Be1g1] } 7... c6 { Black supports the d5 pawn, also the queen has more space to roam. } { [%csl Gd8,Yc6,Yd5,Yb7][%cal Yb7c6,Yc6d5] } 8. Qc2 Nbd7 { Placing the knight on a more flexible square. It can jump to b6, or even in the future to g6 with Re8-Nf8-Ng6. This move is being played 82% of the time in the masters database. } { [%cal Bd7b6,Bf8e8,Bd7f8,Bd7f6,Bf8g6] } 9. Nf3 { Getting ready to castle. } { [%csl Bg1][%cal Be1g1] } 9... Re8 { Black goes for the knight Nf8-Ng6 route. This move gets played 95% of the time in the masters database. } { [%csl Bg6,Bf8][%cal Bd7f8,Bf8g6] } 10. O-O { Finally, our king is brought to safety. } { [%csl Gg1] } 10... h6?! { Black wants to get rid of our annoying bishop. We have a nice trap ready now! } { [%csl Rg5][%cal Rh6g5] } (10... Nf8 { Rerouting the knight to g6, or it's quite happy here too! } { [%csl Bg6][%cal Bf8g6] } 11. h3 $14 { Controlling the g4 square to avoid any complications with Bg4/Ng4. } { [%csl Rg4,Bf2,Be3,Bd4,Bh3,Bg2,Gg5,Gf3,Gd3,Gc3,Gc2][%cal Rh3g4,Bf2e3,Be3d4,Bg2h3] }) (10... Ne4? { This just loses a pawn \('-')/ } 11. Bxe4 dxe4 12. Nxe4 Bxg5 13. Nexg5 $16 { White is up a clean pawn. }) 11. Bf4 Nh5?? { Black thinks that they win our valuable DSB because it's trapped, but white has a nice surprise! :D This blunder has been played a handful of times by masters too! } { [%csl Rf4][%cal Rh5f4] } 12. Nxd5!! { A brilliant move! } 12... cxd5 { A game-over move. } (12... Nxf4 { Black hopes to play a bit longer. But has to suffer longer too. } 13. Nxf4 $18 { White is up a clean pawn, a safe king, and every piece is beautifully placed! Mr. Fish give +2.3 for white. } { [%csl Be3,Bd4,Bf2,Gc2,Yf4,Yf3,Gd3,Gg1][%cal Bf2e3,Be3d4] }) 13. Bc7 { The queen is trapped in her own pieces! Black can resign now! This trap is called the Rubenstein Trap } { [%csl Gd8,Rc8,Re8,Re7,Rd7,Yc7][%cal Gc7d8,Yc2c7] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGD: Charousek Variation 3...Be7"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D31"]
+[Opening "Queen's Gambit Declined: Charousek Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGD: Charousek Variation 3...Be7"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/oKnFYwJU"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Be7 { This is the Charousek Variation or also known as the Alatortsev Variation. } 4. cxd5 { Exchanging the pawns. } 4... exd5 5. Bf4 { Developing, getting the DSB out before we build the pawn chain with e3. } { [%csl Gf4] } 5... c6 { Keeping everything solid. } { [%csl Gd5,Gc6,Gb7][%cal Gb7c6,Gc6d5] } 6. e3 { [%csl Ge3,Gd4][%cal Gf2e3,Ge3d4] } 6... Bf5 7. g4! { The best move! kicking away the bishop and also if black were to play Nf6 we would push the g pawn further. } { [%cal Bg4g5,Bg4f5] } 7... Bg6?! { We have an amazing response! } (7... Be6 8. Bd3 { Developing. } 8... Nf6?! (8... Nd7 9. h3 { Keeping everything intact. It's an equal game. } { [%csl Gg4,Gh3,Ge3,Gd4,Gf2][%cal Gh3g4,Gf2e3,Ge3d4] }) (8... h5 9. Qb3! { Hitting b7. } { [%csl Gb7][%cal Gb3b7] } 9... Qb6 10. g5 { saving the g pawn. } 10... Qxb3 11. axb3 { We now have an open file for the rook. } { [%csl Ga1] } 11... Nd7 12. Nf3 $16 { [%csl Gf3,Gc3,Gf4,Ga1,Bh4,Rb3,Rb2,Re7,Rd7,Rg8,Re6][%cal Bh2h4] }) 9. g5! { Pushing further, gaining space. } 9... Nfd7 10. h4 $16 { We have a great position. White has plenty of space on the kingside and a very solid structure, black's pieces are all cramped up together. } { [%csl Rd7,Re7,Re6,Re8,Rd8,Rb8,Gf4,Gd3,Ye3,Yd4,Yf2,Yg5,Yh4,Gc3][%cal Yf2e3,Ye3d4,Yh4g5] }) 8. h4!! { Threatening to trap the bishop, if black takes it then... } { [%cal Bh4h5] } 8... Bxh4? 9. Qb3! { The only winning move! } { [%csl Rb7,Rd8][%cal Gb3b7] } 9... b6 { Any move that defends b6 is bad. } (9... b5 { This line is pretty much the same. } 10. Rxh4 Qxh4 11. Nxb5 cxb5 12. Bxb5+ Nd7 13. Bxd7+ Kxd7 14. Qxd5+ { [%csl Gf4,Rd7,Ra8][%cal Gd5a8,Gd5d7] }) (9... Be7 10. Qxb7 Nd7 { White is completely dominating this game. } { [%csl Gf4,Gb7,Gh1,Rd7,Rd8,Re8,Re7,Ra8,Rg6,Rg8] }) 10. Rxh4!! { Luring the queen out! } 10... Qxh4 11. Nxd5!! { Sacrificing the next piece! } 11... cxd5 12. Bb5+! { A deadly punch! Black has no good way to block the check. } 12... Nd7 (12... Kf8 13. Qxd5 { Hitting the rook } { [%csl Ra8] } 13... Nc6 { The only way to "save" it. } 14. Bd6+! Nge7 15. Qxc6 { Exploiting the pin. } { [%csl Gf8][%cal Rd6f8] } 15... Rd8 16. Qc7 { [%csl Gd8][%cal Gc7d8] } 16... Ra8 17. Bc6 { The rook is trapped. Black's position will surely crumble very soon. } { [%csl Ga8,Ge8,Bb8,Bd8,Bc8,Rf8,Re7][%cal Gc6a8,Gc6e8,Bc7d8,Bc7b8,Bc7c8,Rd6f8] }) 13. Bxd7+ Kxd7 { The king is now out in the open. } 14. Qxd5+ $18 { The attack is way too strong and black's king is completely out in the open. } { [%csl Ga8,Rd7,Gf4][%cal Gd5a8,Gd5d7,Ba1c1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGD: Tarrasch Defense 3...c5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D34"]
+[Opening "Tarrasch Defense: Prague Variation, Main Line"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGD: Tarrasch Defense 3...c5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/TpapBcJ3"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... c5 { The Tarrasch Defense. Black is assertively striving to control the central area, although this comes at the cost of ending up with an isolated pawn on d5 following some pawn exchanges. } 4. cxd5 exd5 (4... cxd4 5. Qa4+! { Forcing black to put something in front of the queen. } { [%csl Rd7] } 5... Bd7 6. Qxd4 $16 { White's up a clean pawn! }) 5. Nf3 Nf6 (5... Nc6 6. g3 { Same thing. } { [%csl Bg2,Bf4,Bg5][%cal Bf1g2,Be1g1,Bc1f4,Bf4g5] }) (5... cxd4 6. Nxd4 Nf6 7. g3! Bc5 (7... Bb4? { We have a nice response } 8. Qa4+ { The only way for black not to lose the bishop is to play Nc6. } { [%csl Bb4,Be8][%cal Ba4b4,Ba4e8] } 8... Nc6 9. Nxc6 Bxc3+ { White is in check. } 10. bxc3 bxc6 11. Ba3 $16 { Qxc6 is also possible, but this is slightly more annoying for black ;) } { [%csl Rf8,Re7,Bc6][%cal Ra3f8,Ba4c6,Bf1g2,Be1g1] }) 8. Nb3 Bb6 9. Bg2 { [%csl Bg1,Gc3,Gb3,Gg2][%cal Be1g1] }) 6. g3! { First, we position our bishop on a diagonal by fianchettoing, which helps us control important areas on the board. After that, we simply castle to make sure our king is safe and our pieces are well-coordinated for the game ahead. } { [%csl Bg1][%cal Bf1g2,Be1g1] } 6... Nc6 { Black just develops. } 7. Bg2 { Just following the plan. } 7... Be7 (7... cxd4 8. Nxd4 { Just recapture! } 8... Bb4 9. O-O { Bringing the king to safety. }) 8. O-O $14 { White holds a slight advantage in the current position. The fianchettoed bishop contributes to controlling important diagonals, giving White a bit more spatial influence. Additionally, the securely placed king and straightforward piece development make it easier for White to navigate the early stages of the game. These factors collectively contribute to White's slightly better position. } { [%csl Bg5,Bf4][%cal Bd4c5,Bc1f4,Bf4g5,Bd1b3] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGD: Janowski Variation 3...a6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D31"]
+[Opening "Queen's Gambit Declined: Janowski Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGD: Janowski Variation 3...a6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/qXaYuLni"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... a6!? { This move aims to prevent White's pieces from occupying the b5 square. } 4. cxd5 exd5 { Black captures on d5 with the pawn, establishing a solid pawn structure and maintaining pawn symmetry. } 5. Nf3 Nf6 { Both sides continue developing their pieces. Knights are brought out, and both sides prioritize control over the center. } 6. Bg5 { Pinning the knight. } { [%csl Rf6][%cal Bg5d8] } 6... Be6 (6... Be7 7. Qc2 O-O 8. e3 c6 9. Bd3 h6 10. Bf4 Be6 11. h3 { The most accurate option. } (11. O-O-O!? { Not the most accurate, but definitely worth a try. White's king is safely tucked into the queenside. Meanwhile white can launch an attack on the kingside with h3-g4. There are also many lines where white directly plays g4 sacrificing a pawn, but it actually helps white get activity because the g file is half open. } { [%cal Bh2h3,Bg2g4,Bd1g1,Bf3e5] }) 11... Nbd7 12. O-O $14 { White's pieces are all very well coordinated. Black's aren't bad too, but it will take some time for the DSB to be more active, and the LSB currently acts as a tall pawn. White has a 61% winrate. } { [%csl Gf4,Gd3,Gc3,Gf3,Gc2,Gg1,Yd4,Ye3,Yf2,Re7,Gd7,Gf6,Re6][%cal Yf2e3,Ye3d4] }) 7. e3 { Building a pawn chain. } { [%csl Ge3,Gd4][%cal Gf2e3,Ge3d4] } 7... Nbd7 { Placing the knight in a defensive position. Also, black definitely doesn't want to block the c pawn from advancing. } 8. Bd3 { Preparing to castle. } 8... Bd6 9. O-O $14 { Stockfish grants a 0.5 advantage to white; however, capitalizing on this advantage proves challenging for human players. The solidity of black's position remains a significant factor. } { [%csl Gd3,Gc3,Gf3,Gg5,Ye3,Yd4,Yf2,Gg1][%cal Yf2e3,Ye3d4,Bd1c2,Bc2b3,Bg5f4,Bf1e1,Be3e4] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: QGD: 3...dxc4"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "QGD: 3...dxc4"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/jy9Gwxwh"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... dxc4?! { Black changes their mind and decides to take c4 anyway \(._.)/ } 4. e4 { Taking the center. } { [%csl Ge4,Gd4] } 4... Nf6 (4... e5 5. Nf3 { Two of black's pawn's are left hanging } { [%csl Re5,Rc4][%cal Gf3e5,Gf1c4] } 5... exd4 6. Nxd4 Bc5 7. Be3 Nf6 8. Bxc4 O-O 9. f3 $16 { All white's pieces are developed, black's queenside is still undeveloped. } { [%csl Yf3,Ye4,Yg2,Bg1,Ge3,Gd4,Gc4,Gc3,Ra8,Rb8,Rc8,Rd8][%cal Yg2f3,Yf3e4,Be1g1] }) (4... Bb4 5. Bxc4 $16 { White is doing very well. } { [%csl Gc4,Gd4,Ge4,Bg1][%cal Bg1f3,Be1g1] }) 5. Bxc4 Bb4 6. e5! { White pushes the e5 pawn, gaining space and hitting the knight on f6. } { [%cal Ge5f6] } 6... Nd5 { Black defends the knight with Nd5. } 7. Ne2 $16 { Supporting the c3 knight. Stockfish gives +1 for white. White can castle on the next move and start an attack on the kingside with f4, or start gaining some sapce on the queenside with h3-b4. } { [%csl Gc3,Gc4,Bg1,Bf4,Ye5,Yd4,Ra8,Rb8,Rc8,Rd8,Bg8][%cal Be1g1,Bf2f4,Bc1d2,Ba2a3,Yd4e5,Be8g8] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: ✦ Section 3: Slav/Semi-Slav Defense ✦"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D11"]
+[Opening "Slav Defense: Modern Line"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "✦ Section 3: Slav/Semi-Slav Defense ✦"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/YS4y1hPE"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+{ In this section we're gonna be looking at the Slav and the Semi-Slav Defense. } 2... c6!? { Instead of keeping the bishop stuck on c8, the idea is to help the center by moving the c-pawn instead. This way, Black usually gets to do more in this approach compared to the Queen's Gambit Declined. } 3. Nf3 { In this study we're gonna be playing this move, it's the most popular move in the masters database. } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Slav: Czech Variation 4...dxc4 with 5...Bf5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D17"]
+[Opening "Slav Defense: Czech Variation, Krause Attack"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Slav: Czech Variation 4...dxc4 with 5...Bf5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/Bu2EGZra"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Nf6 4. Nc3 dxc4 { This move marks that black wants to play a pure-Slav game. The most popular move is 4...e6, but that's the Semi-Slav, we'll get to that later ;) } 5. a4! { The Alapin Variation! Moving the a-pawn forward stops Black from controlling b5, and as a result, the c4 pawn becomes vulnerable to capture. } 5... Bf5 { There are quite a few variations for black after 5. a4, so the next few chapters will start from this position. This is the Czech Variation, it's the most popular one. } (5... Nbd7?! 6. e4 { Immediately dominating the center. Black c pawn will get captured later on. } { [%csl Ge4,Gd4] } 6... e6 (6... Nb6 7. a5 { [%csl Gb6,Rc4][%cal Ga5b6] } 7... Nbd7 8. Bxc4 $16 { White has an amazing position, almost every piece is developed, the position is flexible for white, white is ready to castle, and white controls the a file. Meanwhile black's pieces are all pretty cramped up. } { [%csl Ge4,Gd4,Ga5,Ga1,Bg1,Gf3,Gc3,Gc4,Rc8,Rd8,Re8,Rf8,Rf6,Rd7][%cal Be1g1] }) (6... Qa5 { e4 is now attacked. } { [%csl Re4] } 7. Bd2 { Breaking the pin. } 7... e5 8. Bxc4 exd4 9. Bxf7+!! { A beautiful sequence comes next! } 9... Kxf7 10. Ng5+! Ke8 11. Nd5!! { The two horses come closer into black's territory. } { [%csl Bc7,Rd2,Ra5][%cal Bd5c7] } 11... Qd8 12. Ne6! { The queen is trapped! Well, black will get 2 horses for it, but white will still be the one having the more comfortable position. } { [%csl Bd8,Bc7,Rb6,Ya5,Re7][%cal Be6d8,Be6c7,Rd5b6,Yd2a5,Rd5e7] }) 7. Bxc4 $16 { White is obviously better. } { [%csl Bg1,Ge4,Gd4,Gc4,Gc3,Gf3][%cal Be1g1] }) 6. Ne5! { Hitting the c pawn, there really isn't anything black can do to save it. } { [%csl Rc4] } 6... Nbd7 (6... e6 7. f3! { Usually, don't play f3, but in this position, it's a total must-play move. We almost always play e4 on the next move. Then Be2 and O-O. You get a good game. } { [%csl Be4][%cal Be2e4] }) (6... Na6 7. e3! { The absolute best move! A common mistake is Nxc4, but after Nb4, white's in a lot of trouble. } 7... Nb4 { Now it doesn't work, because of this really lucky sequence. } 8. Bxc4 { Threatening mate in 1 and now we are free to castle. } { [%csl Rf7,Bg1][%cal Rc4f7,Re5f7,Be1g1] } 8... Nc2+ (8... e6 9. O-O $16 { White is safe now! }) 9. Qxc2! { Mate is still hanging. } 9... Bxc2 { [%csl Gf7] } 10. Bxf7# { GG! } { [%csl Ge8,Yf7,Yd7,Rd8,Re7,Rf8][%cal Gf7e8,Ye5f7,Ye5d7] }) 7. Nxc4 Qc7 8. g3 $14 { Next up is Bg2-O-O-Bf4-e3, and you get a good game. Stockfish give white a +0.5 advantage. } { [%csl Bg1,Bf4,Gc4,Gc3][%cal Bf1g2,Be1g1,Be2e3,Bc1f4] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Slav: Steiner Variation 4...dxc4 with 5...Bg4"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D16"]
+[Opening "Slav Defense: Steiner Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Slav: Steiner Variation 4...dxc4 with 5...Bg4"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/gG4P6gmW"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+5... Bg4 { The Steiner Variation. } 6. Ne5 { Hitting the bishop, usually black wants to keep it. } { [%csl Rg4] } 6... Bh5 7. g3 { f3, also works, but it leads to very long and doubled-edged lines. This is the most safe and non-complicated move. We just try to castle as soon as possible. } { [%csl Bg2][%cal Bf1g2] } 7... e6 (7... Nbd7 8. Nxc4! $14 { We get a good game! } { [%csl Gc4,Gc3,Bg2][%cal Bf1g2] }) (7... Na6 8. Bg2 { Next is O-O. or take the c pawn at some point. } { [%csl Bg1][%cal Be1g1] }) 8. Bg2 { Preparing to castle. } { [%csl Bg1][%cal Be1g1] } 8... Bb4 (8... a5 9. Nxc4 Bb4 10. O-O $14 { [%csl Gc4,Gc3,Gg2] }) 9. Nxc4 { We get a good game. The position is about equal. } { [%csl Gc4,Gc3,Bg1][%cal Be1g1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Slav: Soultanbeieff Variation 4...dxc4 with 5...e6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D16"]
+[Opening "Slav Defense: Soultanbeieff Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Slav: Soultanbeieff Variation 4...dxc4 with 5...e6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/7gi3odok"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+5... e6 { Black wants to open up the DSB, the big downside of this move is that the LSB is now sad. } { [%csl Rc8,Gf8,Re6] } 6. e4! { Taking the center, freeing the LSB, attacking c4, and not locking up the DSB. } { [%csl Gd4,Ge4,Gf1,Gc1] } 6... Bb4 { The best move, all other moves give white a +1 advantage. Black pins the knight, meaning the e4 pawn is left undefended. } { [%csl Rc3,Re4][%cal Rb4e1] } 7. e5 { Kicking away the knight. } 7... Nd5 (7... Ne4 8. Qc2 Nxc3 9. bxc3 Be7 10. Bxc4 { Black just helped us build this nice pawnchain! We can castle on the next move, and we get a great game! } { [%csl Gc3,Gd4,Ge5,Bg1,Re7,Rd8,Rc8,Rb8,Ra8,Gf3,Gc4,Gc2][%cal Gc3d4,Gd4e5,Be1g1] }) 8. Bd2 $10 { White is doing great! The position is equal, but white's the one with a 54% winrate! Black's LSB and b8 knight are a bit stuck. } { [%csl Rc4,Bg1,Gf3,Rc8,Rb8][%cal Be1g1,Bf1c4] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Slav: Smyslov Variation 4...dxc4 with 5...Na6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D16"]
+[Opening "Slav Defense: Smyslov Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Slav: Smyslov Variation 4...dxc4 with 5...Na6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/dfTavVk0"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+5... Na6?! { The Smyslov Variation, it doesn't really do much. } 6. e4 { Taking the center and getting ready to grab c4. } { [%csl Ge4,Gd4,Rc4] } 6... Bg4 { Pinning the knight. } 7. Bxc4 e6 (7... Bxf3 8. gxf3 { Keeping the d pawn protected. Qxf3 is totally playable though. } 8... e6 9. O-O { White has a great position, the doubled f pawns really aren't that bad, black doesn't have a LSB to take advantage of it. White can use the open g file for good after black castles. This position has been reached 26 times in the masters database and white has a 62% winrate! } { [%csl Gc4,Gd4,Ge4,Gf3,Gc3,Ra6,Rd8,Re8,Rf8][%cal Gf3e4] }) 8. Bxa6! { It's not good to exchange bishops for knights on the rim, but it's great now because it gives white a bunch of advantages! } 8... bxa6 $16 { Black has doubled isolated a pawns and a single isolated c pawn. White has the center, and is ready to castle. } { [%csl Ra6,Ra7,Rc6,Ge4,Gd4,Gc3,Gf3,Bg1][%cal Be1g1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Slav: 3...Bf5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Slav: 3...Bf5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/2SCPZfQS"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Bf5?! { Black wants to get the bishop out before closing the door with e6. This is not so great because of white's next 2 moves. } 4. cxd5! cxd5 (4... Qxd5 5. Nc3 { Gaining tempo. } 5... Qa5 6. Bd2 e6 7. e4 $18 { [%csl Ge4,Gd4,Gf3,Gc3,Gd2,Rf5,Ra5,Re8,Rf8,Rg8,Rh8,Rb8,Ra8] }) 5. Qb3! { White already has a 66% winrate at this point. White aims at the weak b7 pawn. } { [%csl Rb7] } 5... b6?? (5... Qc8?! { Make sure not to hang the bishop! } { [%csl Rc1] } 6. Nc3 e6 7. Bf4 Nc6 (7... Na6?? 8. e4 dxe4 9. Bb5+ Kd8 10. Ne5 $18) 8. Nb5 $18 { Black can't stop Nc7. } { [%csl Bc7][%cal Bb5c7] }) (5... Bc8 6. e4 dxe4 7. Bb5+ Bd7 8. Ng5 e6 9. d5 Qa5+ 10. Nc3 Bxb5 11. dxe6! $16 { [%csl Rb5,Rf7] }) 6. e4!! { Sacrificing the pawn to make way for the LSB to join! } 6... Bxe4 7. Bb5+! Nd7 { More or less forced. } 8. Ne5 { At this point white just adds pressure to d7. It's +4.7 btw. } 8... Nf6 { The only way to protect d7. } 9. Nc3! { Attacking the bishop, it's hanging because if the pawn recaptures it's mate, and the knight can't leave d7. } { [%csl Re4,Rf7,Rd7,Rf6] } 9... Bxg2 (9... e6 10. Nxe4 Nxe4 (10... dxe4 11. Bg5 Be7 12. Bxf6 Bxf6 13. Nxd7) 11. Bxd7+) (9... Bf5 10. Nxd5 Nxd5 11. Qxd5 $18) 10. Rg1 { Saving the rook. } 10... Bh3 { [%csl Gd7,Gf6][%cal Gh3d7] } (10... Be4 11. Nxe4 Nxe4 (11... dxe4 12. Qxf7#) 12. Bxd7+ Qxd7 13. Nxd7) 11. Nxd5 { The rest is pretty straightforward. } 11... Be6 (11... Nxd5 12. Qxd5 Be6 13. Bxd7+ Bxd7 14. Qxf7#) 12. Nxf6+ exf6 13. d5 fxe5 14. dxe6 fxe6 15. Qxe6+ Qe7 (15... Be7 16. Rxg7 Rf8 17. Bg5 e4 18. Rxe7+ Qxe7 19. Qxe7#) 16. Bxd7+ Kd8 17. Bg5 { Mate will follow very soon, in fact with perfect play it's #7 } { [%csl Re7,Rd8] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Slav: 4...Bf5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Slav: 4...Bf5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/G7PyOQNN"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+4... Bf5?! { Black wants to get the LSB before black closes the fortress with e6. } 5. Qb3! { Hitting b7. } { [%csl Rb7,Rd5] } 5... Qb6 (5... b6?? { Next comes a nice sequence. } 6. cxd5 cxd5 (6... Nxd5 7. e4 { [%csl Gd5,Gf5][%cal Ge4d5,Ge4f5] } 7... Nxc3 8. exf5 Nd5 9. Bd3 $16 { White's doing great! White has a 72% winrate. } { [%csl Bg1,Gf3,Gd3][%cal Be1g1] }) 7. e4! { Freeing up the LSB. } { [%csl Gf1] } 7... dxe4 8. Ne5 { Taking away these crucial squares and threatening mate in 1. } { [%csl Rc6,Rd7,Rf7][%cal Be5c6,Be5d7,Be5f7,Rb3f7] } 8... e6 (8... Be6 9. d5! Nxd5 10. Bb5+ Nd7 11. Nxd5 $18 { White is completely winning, it's +7 } { [%csl Rd8,Rd7,Re6,Re8,Rf8,Gd5,Ge5,Gb5,Gb3] }) 9. Bb5+! Nbd7 (9... Nfd7 10. g4! Bg6 11. h4 $18 { White is completely winning. h5/h6 lose due to Nxg6 fxg6, Qxe6. } { [%csl Rg6][%cal Be5g6,Bh4h5] }) 10. g4 Bxg4 11. Nxe4 $18 { White wins a piece in all lines. The f6 knight cannot leave the d7 knight undefended. } { [%csl Rd7,Rf6,Rg4,Rd8,Re8,Gb5,Gb3] }) (5... Qc7? 6. cxd5 cxd5 7. Bf4! { e4 is probably more accurate, but this is more simple. } 7... Qxf4 (7... Qb6 8. e3 { "To take is a mistake!", well, it's not that horrible in this position, but this is much better. } 8... Qxb3 9. axb3 e6 10. Bxb8 Rxb8 11. Bb5+ Kd8 { Nd7 loses due to Ne5. } 12. Ne5 $16 { White is just crushing black. } { [%csl Gb5,Ge5,Rf7,Rd8,Ga1,Bg1][%cal Be1g1] }) (7... Qd7?? 8. Bxb8! { Getting rid of any piece that can go to c6. } 8... Rxb8 9. e4!! { Clearing a way for Bb5. } { [%csl Bb5][%cal Bf1b5] } 9... dxe4 10. Bb5 exf3 11. gxf3 $18) 8. Qxb7 $18 { White wins the exchange and gets a great position. } { [%csl Ga8][%cal Gb7a8] }) 6. c5 Qxb3 7. axb3 $16 { White enjoys the open file. There are many options for white to do next, the arrows show them. } { [%csl Ga1,Be5][%cal Bb3b4,Be2e3,Bh2h3,Bg2g4,Bf3e5] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Semi-Slav: Botvinnik Variation 5...dxc4 6. e4"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D44"]
+[Opening "Semi-Slav Defense: Botvinnik Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Semi-Slav: Botvinnik Variation 5...dxc4 6. e4"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/KOz2yr9l"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... Nf6 4. Nc3 e6 { Black opts for a solid setup by playing e6. This move supports the d5 pawn and prepares for potential pawn exchanges in the center. The pawn structure after this move is characteristic of the Semi-Slav Defense. } { [%csl Ge6,Gd5,Gc6,Gb7,Gf7][%cal Gf7e6,Ge6d5,Gb7c6,Gc6d5] } 5. Bg5! { We simply pin the knight and the bishop is now developed. Next we want to build our pawn chain with e3. } { [%cal Be2e3] } 5... dxc4 { This is the Semi-Slav Accepted. Because black is no longer controlling the e4 square, we can take it immediately. } 6. e4 { We have entered the Botvinnik Variation. } { [%csl Ge4,Gd4] } 6... b5 { Played 99% of the time in the masters database. It's the only good move because it protects c4. } { [%csl Yc4,Yb5,Yc6][%cal Yb5c4,Yc6b5] } 7. e5! { Now comes an important line you have to know! It gets played 99% of the time. } 7... h6! { Counterattacking our bishop. Here comes a sequence of must-play moves. } 8. Bh4! { The only good move! The knight is still hanging. } { [%csl Rf6] } 8... g5! { Once again counterattacking the bishop, the knight was unable to move because it was pinned. } { [%csl Rh4][%cal Rg5h4] } 9. Nxg5! { The f6-knight is still hanging so we're not really sacrificing the knight. } 9... hxg5 10. Bxg5 { The knight cannot leave because it's still pinned. } { [%csl Rf6] } 10... Nbd7 (10... Be7 { Another option for black. } 11. exf6 Bxf6 12. Be3! { White gets a good game. } { [%csl Ge3,Gf2,Gd4,Bc1][%cal Gf2e3,Ge3d4,Ba2a4,Bd1f3,Be1c1,Bc3e4] }) 11. exf6 Bb7 12. g3 $13 { White is only temporarily up a pawn. Next up is Bg2 -> O-O. c5 is met with d5. } { [%csl Bg1,Rf6][%cal Bf1g2,Be1g1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Semi-Slav: 5...Be7"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Semi-Slav: 5...Be7"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/VTnLk0y3"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/pp3ppp/2p1pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 5"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+5... Be7 { The most popular move online. Black simple blocks the pin. } 6. e3 { Making a solid pawn chain. } { [%csl Ge3,Gd4,Gf2][%cal Gf2e3,Ge3d4] } 6... O-O 7. Qc2 h6 { Kicking the bishop, we'll just leave it there. } 8. h4! { The classic fishing pole. } 8... hxg5?? { This allows white to get the open h file. } (8... Nbd7! { Developing! } 9. a3! $10 { Avoiding any annoying Bb4 or future pawn storm. The position is equal. } { [%csl Bc1,Bd3][%cal Be1c1,Bf1d3,Bc4d5,Bc4c5] }) 9. hxg5 { [%csl Rf6,Bh8][%cal Rg5f6,Bh1h8] } 9... Ne4 (9... g6 { Top-engine move. } 10. gxf6 Bxf6 11. Bd3! { Setting up a sneaky trap! Any random move like Na6/Nd7/Bd7/Be7/b7 is a blunder. } 11... Na6?? (11... Kg7 12. g4! $18 { White is much better. We can simply castle queenside and continue attacking on the kingside. } { [%csl Bc1][%cal Be1c1] }) 12. Bxg6! { Tearing down black's fortress! } 12... fxg6 13. Qxg6+ Bg7 $18 { It's mate in 11. }) 10. Nxe4 dxe4 11. Qxe4 f5 (11... g6 12. Qh4 { The mate is unstoppable. } { [%csl Bh8][%cal Bh1h8] }) 12. Qh4 $18 { There's no way black's gonna survive this without sacrificing. The only way would be to sacrifice a bunch of material and then white can easily win. } { [%csl Re5,Rh7,Rh8][%cal Yh1h8,Bg5g6,Rf3e5,Yh1h7] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Semi-Slav: 5...Nbd7"]
+[Date "2024.01.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Semi-Slav: 5...Nbd7"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/o3vLfn2N"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkb1r/pp3ppp/2p1pn2/3p2B1/2PP4/2N2N2/PP2PPPP/R2QKB1R b KQkq - 1 5"]
+[SetUp "1"]
+[UTCDate "2024.01.22"]
+[UTCTime "02:36:32"]
+[Orientation "white"]
+
+5... Nbd7 { Another popular option for black. Black keeps everything solid. Often times the d7 knight will at some point reroute to g6, by going to f8 first. } { [%csl Gf6][%cal Bd7f8,Bf8g6] } 6. cxd5 exd5 (6... cxd5 7. e3 { Solidifying everything. } { [%csl Bd4,Bf2][%cal Bf2e3,Be3d4] } 7... Be7 8. Bd3 { The bishop is well placed here. } { [%csl Gd3] } 8... O-O 9. O-O $16 { White has a very flexible position. There are many ideas for white: 1, reroute the c knight to g6 to start getting some action on the kingside. 2, gain space on the queenside by a4. 3, try to get a e4 pawn push at some point. } { [%csl Rc8,Yf2,Ye3,Yd4,Bb3,Bc2,Gd3,Gg5,Gf3][%cal Yf2e3,Ye3d4,Bd1c2,Bc2b3,Ba1c1,Bf1e1,Be3e4,Bc3e2,Be2g3,Ba2a4] }) 7. Qc2! { The queen is most active here. } 7... Be7 { Preparing to castle and breaking the pin. } 8. e3 { Solidifying and freeing the LSB. } { [%csl Bd4,Be3,Bf2,Gf1][%cal Bf2e3,Be3d4] } 8... O-O 9. Bd3 { Setting a battery controlling the b1-h7 diagonal. And getting ready to castle. } { [%csl Bg1,Gc2,Gd3][%cal Be1g1] } 9... Re8 { Clearing the f8 square for the knight. } { [%csl Gf8][%cal Bd7f8] } 10. O-O { Bringing the king to safety. } 10... Nf8 11. h3 { A prophylactic move. White restricts black from placing anything on g4. } { [%csl Rg4][%cal Rh3g4] } 11... Ne4 { [%csl Rg5] } 12. Bf4 { Keeping the bishop on the board. } 12... f5 13. a4! $14 { White immediately turns the tables by gaining space in the queenside. You get an interesting game. White might want to use the outpost on e5 for the knight. White is slightly better. } { [%csl Rc8][%cal Bf3e5] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Semi-Slav: Anti-Moscow Gambit 5...h6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D43"]
+[Opening "Semi-Slav Defense: Anti-Moscow Gambit"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Semi-Slav: Anti-Moscow Gambit 5...h6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/KUiMVFnh"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/pp3ppp/2p1p3/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+4... Nf6 5. Bg5 { Pinning the knight. } 5... h6 { By far the most popular move in the masters database. Next up comes a very critical line you should definitely know. } 6. Bh4 (6. Bxf6 { Also possible. It's a bit more simple. } 6... Qxf6 7. e3 { Constructing the pawn chain. } { [%csl Bf2,Be3,Bd4][%cal Bf2d4] } 7... Nd7 8. Be2 g6 (8... dxc4 9. O-O! { It's not necessary to take c4 right away. We can take it anytime later. } 9... b5?! 10. a4 $16 { White wins back the sacrificed pawn in all lines. } { [%csl Rc4,Rb5][%cal Bc3e4] }) 9. O-O { White is fully developed. White usually pushes e4 very soon. } { [%csl Gg1,Gc3,Gf3][%cal Be3e4,Bd1c2,Bc2b3] }) 6... dxc4 { Played 94% of the time in the masters database. } (6... Be7 { A more popular move online. } 7. e3 { [%csl Ge3,Gd4][%cal Gf2e3,Ge3d4] } 7... O-O 8. Bd3 Nbd7 9. O-O $14 { Both sides have a solid pawn setup. Black has a very defensive piece setup, so it will take a while for them to be more active. White's pieces are all decently placed. If you want a closed game, you can play c5 on the next move. } { [%csl Gg1,Bf2,Be3,Bd4,Yb7,Yc6,Ye6,Yf7,Yd5,Yg7,Yh6,Gf3,Gh4,Gd3,Rc8][%cal Yf7e6,Ye6d5,Yb7c6,Yc6d5,Yg7h6,Bf2e3,Be3d4,Bh4g3] }) 7. e4 { Grabbing the center and attacking c4. } { [%csl Ge4,Gd4][%cal Re4e5] } 7... g5 { First black breaks the pin on the knight before reinforcing c4. } 8. Bg3 b5 { [%csl Gc4][%cal Gb5c4,Gc6b5] } 9. Be2 { The iconic a4 doesn't really work right now because of b4, and black's doing well. } { [%csl Bg1][%cal Be1g1] } 9... Bb7 10. O-O { Bringing the king out of the center. } 10... Nbd7 { The best square for the knight. } 11. Ne5 { Placing it in the center. } 11... h5 (11... Nxe5?! 12. Bxe5 { White has a nice bishop in the center that's hard to get rid of. } { [%csl Ge5] }) (11... Bg7 { Black prepares to castle kingside. } 12. Nxd7 { Nxf7 also works here. } 12... Qxd7 13. e5 Nd5 14. Ne4 $14 { White has more than enough compensation for the sacrificed pawn. } { [%csl Ye5,Yd4,Rd6,Ge4,Gg3,Rc5][%cal Yd4e5,Re4d6,Re4c5,Bf2f4,Be2h5,Ba2a4,Bb2b3] }) 12. Nxd7 Qxd7 13. Be5 Rh6 (13... Bg7? { This self pins the knight, it can no longer move. } { [%csl Rf6] } 14. Qc1! { The most simple way to take advantage. There is no way for black to save the pawn. We can grab it on the next move. } { [%csl Rg5][%cal Bc1g5] } 14... g4?? { This saves the pawn, but loses a piece :) } 15. Qg5 $18 { White wins a free piece. } { [%csl Rg7,Rf6][%cal Gg5g7,Gg5f6,Be5f6] }) (13... Be7?! 14. f4 $14 { White gets plenty of activity. It is very easy for black to go wrong soon. } { [%csl Gg1,Ge5,Gc3,Ge4,Gd4,Gf4,Rb7,Rg5,Rf6,Re7][%cal Bf4f5] }) (13... Qe7?! 14. f4! $16 { The same thing. } { [%csl Gf4,Gd4,Ge4] }) 14. Qc1 $13 { A very sharp position. This has been played over 200 times in the masters database, and 67% ended in a draw. Both sides have held everything together. Black will most likely castle queenside, at some point. White can then get some action with a4. } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Semi-Slav: 4...f5 Stonewall-ish"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Semi-Slav: 4...f5 Stonewall-ish"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/J26a0Yfm"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/pp3ppp/2p1p3/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+4... f5!? { Black opts for a Stonewall-ish Defense, creating a pawn structure with pawns on d5, e6, and f5. This can lead to a solid but somewhat rigid position. } { [%csl Gc6,Gb7,Gd5,Gf5,Re6][%cal Ge6f5,Ge6d5,Gc6d5,Gb7c6] } 5. Bf4 { White develops the bishop to an active square. } { [%csl Gf4] } 5... Nf6 { A standard developing move. } 6. e3 { Solidifying everything. } 6... Be7 { Preparing to castle, there really aren't many good squares for the bishop. } 7. h3! { White makes a prophylactic move, preventing potential black pieces from coming there. And also it's a breathing hole after our king is castled. } 7... O-O 8. Bd3 { White completes development with the bishop on d3. } 8... Nbd7 { Pretty much the only good square for black. It can potentially reroute to g6 or b6. } { [%cal Bd7f8,Bf8g6,Bd7b6] } (8... dxc4 9. Bxc4! { [%csl Re6,Rc8,Rb8,Ra8,Rd8,Re7,Gf4,Gc4,Gc3,Gf3] }) 9. cxd5 cxd5 10. O-O $16 { Stockfish gives white a +1.1 advantage. } { [%csl Re6,Rc8,Rd7,Ye3,Yd4][%cal Bf3e5,Ye3d4,Yf2e3] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Semi-Slav: Anti-Noteboom Gambit 4...dxc4 5. g3"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D31"]
+[Opening "Semi-Slav Defense: Noteboom Variation, Anti-Noteboom Gambit"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Semi-Slav: Anti-Noteboom Gambit 4...dxc4 5. g3"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/KSkGuKPn"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+3... e6 { The Semi-Slav can be reached many different ways, some first play Nf6, some play e3 immediately. } 4. Nc3 { Bringing out the second knight. } { [%csl Gf3,Gc3] } 4... dxc4 { The Noteboom Variation. Since the Noteboom variation is quite complicated and has a lot of theory, we'll play g3! } 5. g3! { This is the Anti-Noteboom Gambit. White keeps things simple. } { [%cal Bf1g2,Be1g1] } 5... b5 (5... Nf6 6. Bg2 b5 7. O-O { Transposing. }) 6. Bg2 { Just continuing the plan. } 6... Nf6 { Black develops, we just castle. } 7. O-O Bb7 8. Ne5 { Placing the knight on a nice outpost in the center. } { [%csl Ge5,Gg2] } 8... a6 9. b3 $10 { It's an equal game. White's king is safely castled, and we have a fianchettoed LSB. b4 is always met with Na4. White has a 52% winrate. } { [%csl Gg1,Gg2,Ge5][%cal Bc1b2] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Albin Countergambit 2...e5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D09"]
+[Opening "Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Albin Countergambit 2...e5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/Ta9bgfSy"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... e5!? { The Albin Countergambit! It rarely gets played at master level OTB, but it's actually quite an interesting weapon. The first advantage black gets immediately is that many QG players haven't prepared against this. If you are a QG player, you should definitely take some time to study this. } 3. dxe5 d4 { Black takes the c3 square from white. } { [%csl Rc3][%cal Rd4c3] } 4. Nf3! { White stays out of any trouble. } (4. e3? { Black's already better. I'll show a trap that many many players have fallen for. } 4... Bb4+! 5. Bd2 dxe3!! 6. Bxb4 { Wow, a free bishop! Sadly, no, white can resign now. } 6... exf2+! { If white takes the pawn, black wins the queen. } 7. Ke2 fxg1=N+!! { A brilliant move! This is actually the only move that wins on the spot. } 8. Rxg1 Bg4+ { White loses the lady. This is the Lasker Trap. }) 4... Nc6 5. g3! { The Fianchetto Variation. White avoids any tricks from black and keeps things simple. } { [%cal Bf1g2,Be1g1] } 5... Nge7 { Rerouting to g6. } { [%cal Be7g6] } (5... Be6?! { Black wants to castle queenside. } 6. Nbd2 { Keeping c4 protected. } { [%csl Gc4][%cal Gd2c4] } 6... Qd7 7. Bg2 { [%csl Gg2] } 7... O-O-O 8. O-O $16 { White has a 61% winrate. White has a solid kingside, and we can now start launching some pawns at the queenside. } { [%csl Gg1,Gg2,Gf3,Gd2,Ye5,Yc4,Yh2,Yg3,Yf2][%cal Yf2g3,Yh2g3,Bb2b4,Ba2a4,Bb4b5,Ba4a5] }) 6. Bg2 { We just continue developing. } 6... Ng6 7. O-O! { White's king is safe and we have a fianchetto'd LSB. Meanwhile, black for the last moves has just wasted time trying to win the e5 pawn back. } { [%csl Gg1,Gg2,Gf3,Rc8,Rd8,Re8,Rf8,Rg6] } 7... Ngxe5 8. Nxe5 Nxe5 9. Bf4 { Setting up a quick trap. } { [%csl Yc4] } 9... Nc6 (9... Nxc4?? { A nice trap you'll probably get if your opponent's not really paying attention. } 10. Qa4+ { [%csl Gc4,Ge8][%cal Ga4c4,Ga4e8] } 10... Bd7 11. Qxc4 { White's simply up a piece. } { [%csl Rb7,Rd4,Rc7,Gf4,Gg2,Gc4] }) (9... Ng6 10. Bc1 { It may seem awkward to do this, but the bishop is best placed here. } 10... Be7 11. b3 { [%csl Bb2,Gg2][%cal Bc1b2,Bb1d2,Be2e3,Bf2f4] }) 10. e3! dxe3 (10... Bc5 11. Bxc6+ bxc6 12. Qf3 { [%csl Rc7,Rc6,Gf3] } 12... Bd7 13. exd4 Bxd4 14. Re1+ Kf8 15. Nc3 $16 { White has a +2.6 advantage. }) 11. Qh5! { Sacrificing a pawn, for a ton of compensation! } 11... exf2+ 12. Rxf2 { White's pieces are all well placed, ready to attack the black king. White may be down a pawn, but has the open d,e, and f files for attack. } { [%csl Gf2,Gh5,Rf7,Re8,Rd8,Rc8,Rf8,Gg2,Gf4,Bf1,Be1,Gg1][%cal Bb1c3,Ba1f1,Ba1e1] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Chigorin Defense 2...Nc6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D07"]
+[Opening "Queen's Gambit Declined: Chigorin Defense"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Chigorin Defense 2...Nc6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/SjuvsxOK"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... Nc6?! { The Chigorin Defense. By playing 2...Nc6, Black doesn't back up the central d5 pawn but brings out a piece for a more uneven game. } 3. Nc3 dxc4 { The most popular move, white can now start kicking the knight around, gaining tempi. } (3... Nf6 4. Nf3 { We just continue developing. } 4... dxc4 { The Modern Gambit, this leads to a very sharp line. } 5. d5 { [%csl Rc6][%cal Gd5c6] } 5... Na5 6. Qa4+ { Forking, but we don't win the knight. } { [%csl Ge8,Ga5][%cal Ga4e8,Ga4a5] } 6... c6 { [%csl Ga5][%cal Gd8a5] } 7. b4! b5! { The only good move. } 8. Qxa5 Qxa5 9. bxa5 b4 10. dxc6 (10. Nd1?! cxd5 $10 { Black actually has full compensation for the knight. } { [%csl Gc4,Gb4,Gd5,Ra5,Ra2] }) 10... bxc3 $13 { A very sharp position. You can analyze further if you want, but I'll stop here. } { [%csl Rc3,Rc4,Rc6,Ra5,Ra2] }) (3... e6 { The more solid approach. } 4. Nf3 Nf6 5. Bg5 Be7 6. e3 O-O 7. h4 $14 { You get a good game. }) (3... e5 { The Tartakower Gambit. We'll get 9 consecutive captures in a row! } 4. cxd5 exd4 (4... Nxd4 5. e3 Nf5 6. e4 Nd4 (6... Nfe7 7. Bb5+ Bd7 8. Qb3 $16 { [%csl Gc3,Gb3,Gb5,Ye4,Yd5,Rd7,Re7,Re8,Rd8,Rf8,Rg8,Rh8,Re5][%cal Ye4d5] }) 7. f4 $16 { White gets a great game. Stockfish gives +1.2 } { [%csl Gf4,Ge4,Gd5,Rd4,Re5,Gc3] }) 5. dxc6 dxc3 6. Qxd8+ Kxd8 7. cxb7 Bxb7 8. bxc3 $16 { White's up a pawn. Black doesn't have any compensation for it. } { [%csl Rc7,Ra7,Ra2,Rc3,Ge2] }) 4. d5! { [%csl Rc6][%cal Gd5c6] } 4... Ne5 (4... Nb4?? { A blunder played over 215,000 times. } 5. Qa4+! { GG } { [%csl Ge8,Gb4][%cal Ga4e8,Ga4b4] }) (4... Nb8 5. e4 $16 { [%csl Rc4,Yd5,Ye4][%cal Ye4d5,Bg1f3,Bf2f4] }) 5. f4! { [%csl Re5][%cal Gf4e5] } 5... Ng6 6. e4! $16 { White completely dominates the center and has very easy development. White has a 60% winrate. } { [%csl Gf1,Yf4,Ye4,Yd5,Rc4,Rg6,Rg8,Rf8,Re8,Rd8,Rc8,Rh8,Ra8][%cal Ye4d5,Bg1f3] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Austrian Defense 2...c5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D06"]
+[Opening "Queen's Gambit Declined: Austrian Defense"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Austrian Defense 2...c5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/xuSYZ4CO"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... c5!? { The Austrian Defense. Black creates tension and tries to disturb White's center, stopping White from taking control by copying their moves. } 3. cxd5 Qxd5 (3... cxd4?! 4. Qxd4 $16 { White is simply up a pawn! :D } { [%csl Gd4,Gd5] }) (3... Nf6! { The Gusev Countergambit. It only gets played 6% of the time, but it's the best move! } 4. e4! { An interesting move. White can't stop black from winning back the pawn, but we can give black this pawn instead of the d pawn, which leads to black's knight being worst placed. } { [%csl Gd5][%cal Ge4d5] } 4... Nxe4 5. dxc5 Nxc5 (5... Qa5+ 6. Bd2 Nxd2 7. Qxd2 Qxd2+ (7... Qxc5 8. Nc3 $16 { White has easy development, black has a queen that can potentially become a target. } { [%csl Gc3,Gd2,Bb5][%cal Bf1b5,Bg1f3] }) 8. Nxd2 $16 { White is still up a pawn. }) 6. Nc3 { White is up a pawn and has easy development. } { [%csl Gd5,Bb5,Bc4,Be3][%cal Gc3d5,Bg1f3,Bf1c4,Bc4b5,Bc1e3] }) 4. Nf3 cxd4 5. Nc3! { A cool looking move that hits the queen. } { [%csl Bd5][%cal Rd4c3,Yd1d4,Bd1d5,Gc3d5] } 5... Qd8 (5... Qa5 6. Nxd4 $16 { White gets a good game. } { [%csl Gd4,Gc3,Gd1][%cal Be2e4] }) 6. Qxd4 Qxd4 7. Nxd4 $16 { White has the two knights developed, black has none. White has a 61% winrate. } { [%csl Gd4,Gc3,Ra8,Rb8,Rc8,Re8,Rf8,Rg8,Rh8] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Marshall Defense 2...Nf6"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D06"]
+[Opening "Queen's Gambit Declined: Marshall Defense"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Marshall Defense 2...Nf6"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/liNPcc5a"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... Nf6 { The Marshall Defense. It's actually not that bad, but most Black players mess up real quick. } 3. cxd5! { The absolute best move! } 3... Nxd5 (3... c6! { The Tan Gambit. It gets played 2% of the time... This is actually one of the better options for black. } 4. Bf4!? (4. dxc6 Nxc6 { Black has a lead in development. The Tan Gambit is extremely sharp and double-edged, even though often the queen's are traded off. I recommend just developing with Bf4, it avoids all the complications. }) 4... cxd5 5. Nc3 Nc6 6. e3 { We just develop. } 6... a6 { Back avoids any Bb5/Nb5. } { [%csl Rb5][%cal Ra6b5] } 7. Be2 Bf5 8. Nf3 e6 9. Qb3! $14 { White's pieces are all placed nicely. You get a good game. White has a 65% winrate. } { [%csl Bg1,Rb7][%cal Be1g1,Bh2h3,Bg2g4,Bf3e5,Ba1c1] }) (3... c5! { Another good option for black, it's pretty much the same thing as the Tan. } 4. Nf3 Nxd5? (4... cxd4 5. Nxd4 Nxd5 6. e4 Nf6 7. Bb5+ Bd7 8. Nc3 $14) (4... Qxd5?! { This allows white to kick the queen around. } 5. Nc3 Qd8 6. d5 e6 7. e4 $16 { White controls the center and has easy development. } { [%csl Gc3,Gf3,Bd5,Be4,Ba4,Bb3,Bc4,Bb5,Bg5][%cal Be4d5,Bd1a4,Bd1b3,Bf1c4,Bc4b5,Bc1g5] }) 5. e4 Nf6 6. d5 Nxe4?? (6... e6 7. Nc3 $16 { White has avoided complications, got black out of prep, and has a good position. White has a 59% winrate. } { [%csl Ge4,Gd5,Gc3,Gf3] }) 7. Qa4+ $18 { White wins a free piece. } { [%csl Ge8,Ge4][%cal Ga4e8,Ga4e4] }) 4. Nf3! { At this point white already has a whopping 60% winrate! } 4... e6 5. e4 { Gaining tempi and taking the center. } 5... Nf6 6. Nc3 { Keeping everything protected. } { [%csl Ge4,Gf3][%cal Gc3e4] } 6... Bb4 7. Bd3 O-O?? { Played over 75,000 times. There's even 1 game in the master's database like this: https://lichess.org/9yMV5bQg#29 This leads to a classic tactic... } (7... c5 8. a3 cxd4 { A symphony of exchanges. } 9. axb4 dxc3 10. bxc3 $16 { O-O leads to a Greek Gift again. :D
+It's really hard for black to find a way to continue. } { [%csl Re8,Rd8,Rc8,Rb8,Ra8,Rh8,Be3,Bg5][%cal Re8g8,Bb4b5,Be4e5,Be1g1,Bc1a3,Bc1e3,Be3g5] }) (7... Nc6 8. O-O O-O?? (8... Nxd4?? { We win on the spot. } 9. Nxd4 Qxd4 10. Bb5+ { [%csl Gb5,Rd4,Re8][%cal Bd1d4] }) 9. e5 { A Greek Gift again... }) (7... Bxc3+ 8. bxc3 O-O 9. e5 { Greek Gift...again }) 8. e5! { First white clears the diagonal for the LSB. } { [%csl Gd3] } 8... Nd5 9. Bxh7+!! { the iconic Greek Gift! } 9... Kxh7 10. Ng5+! { Giving a check and freeing the queen. } { [%csl Bh5][%cal Bd1h5] } 10... Kg8 (10... Kg6 { Another attempt to survive. But it's over. } 11. h4 { [%csl Gg5][%cal Bh4h5,Gh4g5] } 11... Nxc3 (11... f5 12. h5+! { DON'T PLAY En' Passent!! } 12... Kh6 $7 { Forced. } 13. Nxe6+ { [%csl Gd8][%cal Ge6d8] } 13... Kh7 14. Nxd8 Rxd8 $18 { White has a great position and is up a queen. }) 12. Qg4 Ne4+ 13. Kf1 Nxg5 14. hxg5 { Checkmate is impossible to stop. }) 11. Qh5 $18 { Checkmate is impossible to stop without sacrificing the queen by taking g5. } { [%csl Gh7][%cal Gh5h7] } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Baltic Defense 2...Bf5"]
+[Date "2024.01.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D06"]
+[Opening "Queen's Gambit Declined: Baltic Defense"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Baltic Defense 2...Bf5"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/0pfDGAf9"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.17"]
+[UTCTime "11:00:33"]
+[Orientation "white"]
+
+2... Bf5?! { The Baltic Defense, a much more rarer move. It's not that great, because that bishop will definitely become a target, rather than a strength. Already, white's winrates are looking pretty good. } 3. cxd5! { We exchange these pawns. } 3... Qxd5?? { The most popular move. We have a nice sequence. } (3... Nf6 4. Nf3 Nxd5 5. Nbd2 { Threatening e4. } { [%csl Re4][%cal Re2e4] } 5... Bg6 (5... Nf6 6. g3 { White gets a great game. } { [%csl Bg2][%cal Bf1g2,Be1g1,Bd1b3] }) (5... Nb6 6. e4! { [%csl Ge4,Gd4] } 6... Bg6 7. h4 $16 { White is obviously better. } { [%csl Gh4,Ge4,Gd4,Gf3,Gd2,Rb6,Rg6] }) 6. h4 $16 { White's position is great. } { [%cal Bh4h5,Be2e4,Bd1b3] }) (3... Bxb1 { Trading a bishop for an undeveloped knight is not that great for black. } 4. Qa4+! { We throw in a quick check. } 4... c6 5. dxc6 Nxc6 { The Argentinian Gambit. } (5... Be4?? { Loses due to the discovered check. } 6. c7+ $18) 6. Rxb1 Qxd4 7. Qxd4 Nxd4 8. e3 $16 { We get an interesting game where either side hasn't developed. Stockfish gives 0.8 for white though. White has a 59% winrate. } { [%cal Bf1b5] }) 4. Nc3! { Not only kicking the queen, but also getting ready to strike with e4! } { [%csl Gd5][%cal Gc3d5] } 4... Qd8 { The most popular move. } 5. e4! { Grabbing the center. } 5... Bg6 6. h4! { We immediately go after that LSB. Threatening h5, trapping it. } { [%csl Bh5][%cal Bh4h5] } 6... h5 (6... h6 7. h5 Bh7 { The only safe square. Notice that until now, black hasn't left the 7th rank, except the h6 pawn. } { [%csl Rh7,Rh8,Rg8,Rf8,Re8,Rd8,Ra8,Rb8,Gh5,Gh1,Gd4,Ge4,Gc3] } 8. Qb3! { Hitting the b6 pawn. } { [%csl Gb7][%cal Gb3b7] } 8... b6 9. d5 { Controlling c6. } { [%csl Rc6] } 9... Nf6 (9... Nd7 10. Bb5 $18 { Black is completely stuck. Black's in a bit of a zugzwang, every move makes black's position worst. } { [%csl Rd8,Re8,Rf8,Rg8,Rh8,Rh7,Rd7] }) 10. Nf3 Nxe4 11. Bb5+ Nd7 { The only move that doesn't lose material instantly. } 12. Nxe4 Bxe4 13. Ne5! { Maximizing pressure on the d7 knight. The only way to protect it for a while is Bf5. } { [%csl Rd7] } 13... Bf5 14. Qf3! $18 { Black's position crumbles instantly. There's nothing black can do to survive. } { [%csl Rd7,Rf5,Rf7] }) 7. Qb3! { Hitting b7. } { [%csl Bb7][%cal Bb3b7] } 7... b6? 8. Nf3 { Protecting d4 and getting ready to jump to e5 in the future. } { [%csl Gd4][%cal Bf3e5] } 8... e6 (8... Nf6 9. Ne5 $18 { [%csl Rg6,Rf7][%cal Ge5g6] }) 9. Ne5 { Black can't allow us to take the bishop, e6 would be hanging and everything would crumble. So, actually there's nothing black can do to survive. } { [%csl Rg6,Re6,Rf7] } 9... Bh7 (9... Ne7 10. Bg5! { Pinning the knight, the same threat remains. } { [%csl Re7,Rg6] }) 10. Bb5+! $18 { A deadly check! Black's forced to bongcloud, and then it's over soon. White is completely winning. It's +6.4. } *
+
+
+[Event "Queen's Gambit | Full Repertoire: Zibermints Gambit 2...b5?"]
+[Date "2024.01.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D06"]
+[Opening "Queen's Gambit Declined: Zilbermints Gambit"]
+[StudyName "The Queen's Gambit"]
+[ChapterName "Zibermints Gambit 2...b5?"]
+[ChapterURL "https://lichess.org/study/0uRBskUV/elhuSCvZ"]
+[Annotator "https://lichess.org/@/Bosburp"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"]
+[SetUp "1"]
+[UTCDate "2024.01.22"]
+[UTCTime "07:45:54"]
+[Orientation "white"]
+
+2... b5? { The Zilbermints Gambit. This is an extremely rare gambit, but if you don't know how to play against it, white can mess up early. } 3. cxb5! { The simplest way to continue, chomping up the free pawn. } 3... a6 { The most common option for black. If we take the a pawn, black will get an active bishop after recapturing. The best way to continue is to defend it. } 4. e3! { Simply protecting it. } { [%csl Gb5,Gf1] } 4... axb5 (4... Nf6 $32 { Black continues developing. } 5. Nc3 { Reinforcing b5 and controlling e4. } { [%csl Gb5,Re4][%cal Gc3b5] } 5... e6 6. Nf3 $16 { Next up, white just has to continue developing and enjoys being up a clean pawn. }) 5. Bxb5+ { Recapturing. } 5... c6 { Solidifying and gaining tempo. This is no problem. } { [%csl Gd5,Gc6][%cal Gc6d5] } 6. Bd3 { Simply retreating to the most active square. } { [%csl Gd3] } 6... Nf6 $32 { Developing... } (6... Ba6 7. Nf3! { Simply ignoring it, and getting ready to castle. White's doing great. } { [%csl Bg1][%cal Be1g1,Bb1c3,Bf3e5] }) 7. Nf3 $32 { Getting ready to O-O. } { [%csl Bg1][%cal Be1g1] } 7... Bg4 { Black pins our knight. The best way for white to avoid anything annoying is Nbd2, simply allowing our queen to move away without allowing black to give us double f pawns. } { [%csl Rf3,Rd1] } (7... e6 8. O-O Bd6 9. b3! { Simply trying to get the DSB as active as possible. White's doing great. } { [%csl Bb2,Gf3,Gd3][%cal Bc1b2,Bb1c3] }) 8. Nbd2 $16 { White has a very comfortable position and is up a pawn. Next, we can castle the king to safety, and get the DSB more active with b3 followed by Bb2. Besides the rook having much space, black doesn't have much compensation. } { [%csl Bg1,Bb2,Rf8,Re8,Rd8,Ga8,Yf2,Ye3,Yd4,Gd3][%cal Bb2b3,Bd1c2,Bh2h3,Be1g1,Bc1b2,Yf2e3,Ye3d4] } *

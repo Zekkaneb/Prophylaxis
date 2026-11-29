@@ -6,7 +6,7 @@
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "Introduction"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/y5lG4ilG"]
 
@@ -21,7 +21,7 @@
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...c5 without 4...a6"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/J5nzVRsK"]
 
@@ -36,7 +36,7 @@
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...c5 with 4...a6"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/gMcsF7HD"]
 
@@ -53,7 +53,7 @@ This is going to be a longer and slower chess game } *
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...e6 and 4...Bd6"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/QMS5kq3X"]
 
@@ -69,7 +69,7 @@ Also note this position is completely equal } *
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...e6 and 4...Be7"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/SBl36Gox"]
 
@@ -84,7 +84,7 @@ Also note this position is completely equal } *
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...e6 and 4...Bb4"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/vuhR59oO"]
 
@@ -99,7 +99,7 @@ Also note this position is completely equal } *
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...Bf5"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/ppk4wxng"]
 
@@ -114,7 +114,7 @@ Also note this position is completely equal } *
 [Variant "Standard"]
 [ECO "A40"]
 [Opening "Horwitz Defense"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "1...e6"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/4mioPGk6"]
 
@@ -129,7 +129,7 @@ Also note this position is completely equal } *
 [Variant "Standard"]
 [ECO "D01"]
 [Opening "Rapport-Jobava System"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "3...g6"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/ilv3D8bl"]
 
@@ -144,7 +144,7 @@ Also note this position is completely equal } *
 [Variant "Standard"]
 [ECO "A45"]
 [Opening "Indian Defense"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "4...0-0"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/voaqPpb8"]
 
@@ -161,7 +161,7 @@ you have created the worlds worst bishop and knight in the history of chess. } {
 [Variant "Standard"]
 [ECO "A45"]
 [Opening "Indian Defense"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "Kings Indian Defense"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/gaJFSSd3"]
 
@@ -176,7 +176,7 @@ you have created the worlds worst bishop and knight in the history of chess. } {
 [Variant "Standard"]
 [ECO "D00"]
 [Opening "Blackmar-Diemer Gambit: Reversed Albin Countergambit"]
-[StudyName "Jobava London System"]
+[StudyName "Jobava-London System"]
 [ChapterName "Reversed Albin Counter Gambit"]
 [ChapterURL "https://lichess.org/study/0fZbaEJp/iknLHN0b"]
 

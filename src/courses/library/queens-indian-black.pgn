@@ -1,0 +1,224 @@
+[Event "Queen's Indian: The Complete Guide: Introduction & Main Ideas"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Introduction & Main Ideas"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/t1by4vB9"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "14:16:30"]
+[Orientation "black"]
+
+1. d4 {The Queen's Indian Defense/System is a very interesting opening which is not a popular choice at the grandmaster level, but it is nevertheless a strong and more than valid opening choice at any level.
+The main principle of Queen's Indian System is controlling the key e4 square and not allowing White to push his pawn to e4.
+Black has two choices in playing Queen's Indian Defense; d5 or d6. Although d6 seems more passive, it can be even more aggressive than d5 because Black can then attack on the kingside with f4 because of the closed center.
+f4 and c4 are different ways black can strike in the center.} Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 *
+
+
+[Event "Queen's Indian: The Complete Guide: Traditional Line/Old Main Line"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E17"]
+[Opening "Queen's Indian Defense: Anti-Queen's Indian System"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Traditional Line/Old Main Line"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/UfIlYofX"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "13:44:22"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 (2... b6 { Playing b6 at the second move is known as the Queen's Indian Accelerated, and is NOT good because White can respond with f3 followed by e4 and Black would be having a hard time. } { [%cal Gb7b6] } 3. f3 Bb7 4. e4 d6 5. Nc3) 3. Nf3 (3. Nc3 { If White plays Nc3, Black should play Nimzo-Indian, potentially transposed into Queen's Indian. If Black replies Nc3 with b6, White can push f3 followed by e4. Remember that Black can only push b6 after White plays Nf3. } 3... Bb4 { This opening is called Nimzo-Indian. The Nimzo-Indian and Queen's Indian are sister openings, and they can easily transpose into each other. For this reason, it will be useful to know Nimzo-Indian as a Queen's Indian player. However, this study is focused on Queen's Indian and therefore will not necessarily look into Bg4 moves by Black. } { [%cal Gf8b4] }) 3... b6 { Black replies Nf3 with b6, because White can't push f3 and e4 anymore. } { [%csl Gf3][%cal Gb7b6] } 4. g3 Bb7 { Bb7 at the fourth move is the Traditional Line of Queen's Indian Defense, also known as the Old Main Line. } { [%cal Gc8b7] } 5. Bg2 Be7 6. Nc3 { Whenever Nc3 happens, Black should immediately play Ne4. } { [%cal Gb1c3] } 6... Ne4 { The move Ne4 allows for f5 and Bf6 to come in the future. } { [%cal Gf6e4,Gf7f5,Ge7f6] } 7. Qc2 { With Qc2, White is threatening to play Ne5! Black can't play f5 right now because Ne5 would be very annoying (check the side line). Therefore, Black should exchange the Knight as soon as he sees the Qc2. } { [%csl Ge4][%cal Gf3e5,Gc2e4,Gg2e4,Gd1c2] } 7... Nxc3 (7... f5? 8. Ne5 Bb4 9. Bd2 Bxc3 10. Bxc3 a5 $16 { [%csl Gb4][%cal Gc3b4] }) 8. Qxc3 f5 9. Bf4 Bf6 { Oftentimes, this Bishop ends up at f6 which is a very good square for it. } { [%cal Ge7f6,Ge8g8,Gd7d6,Gb8d7,Gc7c5,Gd8e7] } *
+
+
+[Event "Queen's Indian: The Complete Guide: Kasparov Variation"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E12"]
+[Opening "Queen's Indian Defense: Kasparov Variation"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Kasparov Variation"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/rmhQL6Gw"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "16:00:49"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. Nc3 { 4. Nc3 is the Kasparov Variation for Queen's Indian. } { [%cal Gb1c3] } 4... Bb7 5. Qc2 { When White plays Qc2, Black should try to play d5 because White is trying to push e4. } { [%csl Ge4][%cal Gd1c2,Gc2e4] } (5. Bg5 h6 6. Bh4 g5 (6... Be7 7. Qc2 c5 8. dxc5 bxc5) 7. Bg3 Nh5 { This is Botvinnik Attack in Kasparov Variation. } { [%cal Gf6h5] } 8. e3 Nxg3 9. hxg3 Bg7) 5... d5 6. cxd5 exd5 7. Bg5 Be7 8. e3 O-O 9. Bd3 h6 10. Bh4 c5 11. dxc5 bxc5 { Here Black ends up with hanging pawns. The computer evaluates the position as equal, but Black should be careful when playing with hanging pawn structure because these pawns are targets for White to attack. Black should not push any of these two pawns unless he has a good reason to do so, because it would weaken Black's position significantly. } { [%csl Gd5,Gc5] } *
+
+
+[Event "Queen's Indian: The Complete Guide: Petrosian Variation"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E12"]
+[Opening "Queen's Indian Defense: Kasparov-Petrosian Variation, Main Line"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Petrosian Variation"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/UBJWZdWg"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "16:02:35"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. a3 { 4. a3 is the Petrosian Variation. With this move, White guarantees a comfortable c3 Knight which makes the battle for the key square "e4" difficult for Black. In this Queen's Indian variation, Black will usually have to play d5 to be able to control e4. } { [%cal Ga2a3] } 4... Bb7 5. Nc3 d5 (5... Be7? { This would be a mistake, because now White will push d5. } { [%cal Gf8e7] } 6. d5 O-O 7. e4 $16 { White now owns the center. }) 6. Bg5 (6. cxd5 Nxd5 { If black does cxd5 early, take with the Knight to avoid weak pawn structure (hanging pawns). (explanation: if you do dxd5, and in future bxc5 happens, these two pawns will be hanging pawns which will be hard to play with) }) 6... Be7 7. e3 O-O 8. Rc1 Nbd7 9. cxd5 exd5 10. Bd3 c5 11. dxc5 bxc5 { Black again ends up with hanging pawns. Note that Black sometimes simply can't avoid having hanging pawns when playing Queen's Indian. Black can also choose to take the c pawn with Bishop and play with an isolated d pawn. } { [%csl Gd5,Gc5] } *
+
+
+[Event "Queen's Indian: The Complete Guide: Spassky System"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E14"]
+[Opening "Queen's Indian Defense: Spassky System"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Spassky System"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/AbHuIWOx"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "17:30:23"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. e3 { 4. e3 is the Spassky System for Queen's Indian Defense. This is the calmest response to Queen's Indian and leads to a very standard gameplay. } { [%cal Ge2e3] } 4... Bb7 5. Bd3 d5 6. O-O dxc4 7. Bxc4 Nbd7 8. Nc3 *
+
+
+[Event "Queen's Indian: The Complete Guide: Nimzowitsch Variation/Modern Main Line"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Nimzowitsch Variation/Modern Main Line"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/W4KIU7bg"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "12:07:22"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 { White has chosen the Catalan Opening. } 4... Ba6 { Black enters the Nimzowitsch Variation of Queen's Indian Defense and puts White under pressure. Note that White has no time to push e4, as not allowing White to push e4 is one of the main principles of Queen's Indian Defense. In this position, White has five good responses; b3, Qa4, Qc2, Nbd2 and Qb3. Each response will be analyzed in a separate chapter. } { [%cal Gc8a6] } 5. Bg2? { Not protecting the c4 pawn would be a bad idea. } { [%cal Rf1g2] } 5... Bxc4 6. Nbd2 (6. Ne5 Bd5) 6... Bd5 $17 *
+
+
+[Event "Queen's Indian: The Complete Guide: Nimzowitsch Variation Response: b3"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Quiet Line"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Nimzowitsch Variation Response: b3"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/3mZOoviS"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "12:30:12"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 { [%csl Gc4][%cal Ga6c4] } 5. b3 Be7 6. Bg2 d5 7. cxd5 Nxd5 { If Black wants to avoid weak pawn structure (exd5 and bxc5 in the future will result in hanging pawns) Black can take the pawn with the Knight here. } { [%cal Gf6d5] } 8. Bb2 O-O 9. Nbd2 c5 10. dxc5 Bxc5 { [%cal Ga6b7,Gb8d7,Gd7f6,Ga8c8] } *
+
+
+[Event "Queen's Indian: The Complete Guide: Nimzowitsch Variation Response: Nbd2"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Nimzowitsch Variation Response: Nbd2"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/QxnELSGF"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "12:50:51"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. Nbd2 Bb7 { Black is happy having provoked Nbd2, and simply falls back. Black lost one tempo, but the Knight at d2 is not good for White because it blocks the Bishop's development, and this Knight has no control over d5 since it didn't develop at c3. } 6. Bg2 Be7 (6... d5 { you can play d5 here to avoid the scary e4. } 7. Ne5 Bd6) 7. e4! { Black should be very careful against this pawn sacrifice. Best response is taking on e4 with the Knight and following up with Bb4. } { [%cal Ge2e4] } (7. O-O O-O 8. Qc2 d5) 7... Nxe4 8. Ne5 Bb4 (8... Nd6?? 9. Bxb7 Nxb7 10. Qf3 { [%csl Gf7,Gb7][%cal Gf3f7,Gf3b7] }) (8... d6? 9. Nxf7 Kxf7 10. Nxe4) 9. O-O Bxd2 10. Bxd2 O-O 11. Re1 f5 { Black safely survived the deadly e4 push, and is up a pawn. Black should be ready for the Ne5 concept from White because it can happen without an e4 push too (see the end of 2nd Chapter). } *
+
+
+[Event "Queen's Indian: The Complete Guide: Nimzowitsch Variation Response: Qb3"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Timman's Line"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Nimzowitsch Variation Response: Qb3"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/8ecialrL"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "13:10:43"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. Qb3 Nc6 { Black replies Qb3 with Nc3, threatening Na5. Therefore, White has to play Nbd2. } { [%csl Ga5][%cal Gc6a5,Ga5b3,Ga5c4] } 6. Nbd2 Na5 7. Qc3 { [%cal Gd7d5,Gc7c5] } 7... c5 8. dxc5 bxc5 9. e4 Bb7 10. e5 Ne4 11. Nxe4 Bxe4 12. Bg2 Nc6 { The Bishop doesn't have to go back to b7, so repositioning the Knight is a good idea here. Black can always trade the Bishop with the f3 Knight or with the g2 Bishop. } { [%csl Ge4][%cal Ga5c6] } 13. O-O Rb8 { [%cal Gb8b2] } 14. Re1 Bxf3 (14... Bg6 15. Nh4 { this is unpleasant for Black. }) 15. Bxf3 Nd4 { Black has a comfortable game. } { [%csl Gd4][%cal Gd8b6,Gd7d6,Gf8d6,Ge8g8] } *
+
+
+[Event "Queen's Indian: The Complete Guide: Nimzowitsch Variation Response: Qc2"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Nimzowitsch Variation Response: Qc2"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/fux3XdAi"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "13:23:21"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. Qc2 { Qc2 prepares for the e4 push. This move shows White is going to play aggressively, so Black should be careful. } { [%cal Gd1c2] } 5... c5 { Black usually responds Qc2 with c5. } { [%cal Gc7c5] } 6. d5 (6. dxc5 Bxc5 7. Bg2 O-O 8. O-O) 6... exd5 7. cxd5 Bb7 { White can't protect this pawn, so he lost a pawn. } { [%csl Gd5][%cal Ga6b7,Gb7d5] } 8. Bg2 (8. e4 Qe7 { [%cal Ge7e1] }) 8... Nxd5 9. O-O Be7 10. Rd1 Nc6 11. Qa4 (11. Rxd5 Nb4) 11... Nf6 12. Nh4 O-O { If Black can push the d pawn, he will have a comfortable position with the extra pawn. } 13. Nf5 *
+
+
+[Event "Queen's Indian: The Complete Guide: Nimzowitsch Variation Response: Qa4"]
+[Date "2021.09.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Nimzowitsch Attack"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Nimzowitsch Variation Response: Qa4"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/P1UMulUS"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.09.21"]
+[UTCTime "13:33:23"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. Qa4 c5 6. Bg2 Bb7 7. dxc5 bxc5 { Taking with the b pawn instead of the Bishop leads to a more comfortable and simpler position for Black. ideas are Be7, Qb6, Nbd7, Rb8 and 0-0. } { [%cal Gf8e7,Gd7d6,Gd8b6,Gb8d7,Ge8g8,Ga8b8] } 8. Nc3 Be7 9. O-O Qb6 { Black is perfectly fine in this setup. } { [%cal Gd7d6,Gb8d7,Ga8b8,Ge8g8] } *
+
+
+[Event "Queen's Indian: The Complete Guide: Black's Trap: White Tries To Trap The Queen (Doesn't Work...)"]
+[Date "2021.10.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Quiet Line"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Black's Trap: White Tries To Trap The Queen (Doesn't Work...)"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/VgVTMa4b"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.10.13"]
+[UTCTime "19:18:07"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 c5 6. d5 Nxd5 7. cxd5 Qf6 8. Qc2 Qxa1 9. Nc3 { White is preparing to do Bb2 to trap the Queen. } 9... c4 10. Kd2 (10. Bg2 { White is trying to castle to unpin his Bishop so that he can play Bb2 to trap Black's Queen. } 10... Bb4 { But he loses material because he is too slow. }) 10... Bb4 11. Bb2 Qxa2 12. Bg2 cxb3 13. Ra1 (13. Qc1 O-O { [%cal Gf8c8] }) 13... Qxa1 14. Bxa1 bxc2 *
+
+
+[Event "Queen's Indian: The Complete Guide: Black's Trap: White Just Develops Pieces (Also Doesn't Work For Him)"]
+[Date "2021.10.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "E15"]
+[Opening "Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Quiet Line"]
+[StudyName "The Queen's Indian Defense"]
+[ChapterName "Black's Trap: White Just Develops Pieces (Also Doesn't Work For Him)"]
+[ChapterURL "https://lichess.org/study/giAYf3hh/pLkEsi5W"]
+[Annotator "https://lichess.org/@/XOBY"]
+[UTCDate "2021.10.13"]
+[UTCTime "19:14:54"]
+[Orientation "black"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Ba6 5. b3 c5 6. d5 Nxd5 7. cxd5 Qf6 8. Qc2 Qxa1 9. Bb2 Qxa2 10. Nc3 Qa5 11. Bg2 Bb7 12. Nd2 { [%cal Gd2c4] } 12... b5 { [%csl Gc4][%cal Gb5c4,Ga7a6,Ga5c7] } 13. O-O { White is threatening dxe6 now that his Bishop is protected by his King after castling. } 13... Qb6 $17 { Black got a Rook and two Pawns for one Knight, and secured a manageable position. Black is clearly winning (Evaluation is -4) } { [%csl Gb5,Gb7][%cal Gb6b7,Gb6b5] } *
+
+

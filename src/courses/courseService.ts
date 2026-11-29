@@ -117,7 +117,7 @@ function buildVariation(node: PgnNode, before: string): CourseVariation {
    itself — `{ [%csl Gc7][%cal Gf4c7] }` — and nothing here renders them, so a
    study would show the raw directive as part of the coaching note. Drop the
    directives, keep every line that still says something. */
-const STUDY_DIRECTIVE = /\[%(?:cal|csl|ev|eval|emt|clk|clk2|arrow|square)\b[^\]]*\]/gi;
+const STUDY_DIRECTIVE = /\[%(?:cal|csl|ev|eval|emt|clk|clk2|arrow|square|anno)\b[^\]]*\]/gi;
 
 function tidyComment(text: string | null | undefined): string {
   return (text ?? '')

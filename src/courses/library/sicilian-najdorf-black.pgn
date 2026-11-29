@@ -1,0 +1,247 @@
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Starting Position"]
+[Date "2021.07.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B90"]
+[Opening "Sicilian Defense: Najdorf Variation"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Starting Position"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/3F4oY7Ln"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[UTCDate "2021.07.29"]
+[UTCTime "14:08:20"]
+[Orientation "black"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, English Attack (Bf3)"]
+[Date "2021.07.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B90"]
+[Opening "Sicilian Defense: Najdorf Variation, English Attack"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, English Attack (Bf3)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/P3X6uYC8"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2021.07.29"]
+[UTCTime "16:12:44"]
+[Orientation "black"]
+
+1. Be3 e5 (1... e6 { This is blacks second, less aggressive, but still valid option. It usually transposes into the English Attack from the Scheveningen Sicilian } 2. f3 b5 3. Qd2 Bb7 4. g4 h6 5. h4 Nbd7 6. Rg1 e5 7. Nf5 d5 8. Nxd5 Nxd5 9. exd5 g6 10. Ng3 Nf6) 2. Nb3 (2. Nf5? d5 3. Bg5 d4 4. Bxf6 gxf6 5. Nb1 Bxf5 6. exf5 { [%csl Gd5] }) (2. Nf3 { Nf3 blocks the f-pawn and isn't quit as good as Nb3 } 2... Be7 3. Bc4 O-O (3... b5?? { Don't play b5, when the bishop is on c4 and d5 isn't controlled sufficiently }) 4. O-O Be6) (2. Nde2 { Nde2 just unecessarily blocks in the light-squared bishop } 2... Be6 3. f4 Nbd7) 2... Be6 3. f3 Be7 4. Qd2 O-O 5. O-O-O Nbd7 { This marks the starting position of most English-Attack Najdorf Games } (5... Nc6? { Nc6 seems natural but is a mistake, because black is forced to take with the bishop if anything comes to d5 and blocks the c-file } { [%csl Gc6][%cal Gc8c1] } 6. Nd5 Bxd5 (6... Nxd5?? 7. exd5 { [%cal Gd5c6,Gd5e6] }) 7. exd5 Nb8) 6. g4 b5 7. g5 b4 8. Ne2 (8. gxf6?! bxc3 9. Qxc3 Nxf6 10. Na5 Rc8 11. Nc6 Qd7 12. Nxe7+ Qxe7) 8... Ne8 { [%cal Ge8c7,Gc7b5] } 9. f4 a5 10. f5 a4 11. Nbd4 { this forces Black to weaken his structure } (11. fxe6?! axb3 12. exf7+ (12. exd7?? bxa2 13. Qxb4 a1=Q+) (12. cxb3 fxe6) 12... Rxf7 { fxe5 is inacurrate due to giving black the dominant control of the f-file which white would otherwise like to use for it's attack } { [%cal Gf8f1] }) 11... exd4 12. Nxd4 { Bishop doesn't have any squares so white doesn't need to recapture immediately } { [%csl Ge6,Gd5,Gc4,Gb3,Ga2] } 12... b3 13. Kb1 bxc2+ 14. Nxc2 Bb3 { Black gives up the bishop in the most benefitial way } 15. axb3 axb3 16. Na3 { Counterintuetively, Whites King is mostly safe } 16... Ne5 17. h4 Qb8 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Fischer Attack (Bc4)"]
+[Date "2021.07.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B87"]
+[Opening "Sicilian Defense: Sozin Attack, Flank Variation"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Fischer Attack (Bc4)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/ZCBw2UZg"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2021.07.29"]
+[UTCTime "14:11:44"]
+[Orientation "black"]
+
+1. Bc4 { [%csl Gd5,Bc4][%cal Re7e6,Rb7b5,Gc3d5,Gc4d5,Ge4d5,Bc4f7] } 1... e6 { Main Ideas for Black (red):
+- use e6 to block the Bishops Vision
+- use b5 to expand and win time } (1... e5?! { e5 is quite a risky move in this line, due to:
+- weakening d5
+- making d6 a backwards pawn with very little prospect of being able to play d5 (due to the Bishop on c4) } { [%csl Gd5] }) 2. Bb3 { Bb3 is going to be played eventually, so white can already do it on move 7 } (2. O-O { For example this transposition shows, that Bb3 is almost necessary at some point } 2... b5 3. Bb3) 2... b5 { Black can aim to win the e-pawn in the future by removing it's only defender, the knight on c3 } { [%cal Rb5b4] } (2... Nbd7?! 3. f4 Nc5 4. Qf3 Be7 { [%cal Ge8g8,Gh8f8] } 5. Be3 O-O 6. O-O Qc7 7. g4 b5 8. g5 Nfxe4! { Black can Sacrifice the Knight } 9. Nxe4 Bb7 { [%csl Ge4][%cal Gb7f3,Gc5e4] } 10. Nxe6 (10. Nxd6 Bxf3) (10. Nxc5 Bxf3 11. Ncxe6 fxe6 { [%csl Gg8][%cal Gb3g8,Gd4e6] } 12. Nxe6 Qb8 13. Rxf3) 10... fxe6 { because white has to sacrifice a piece back or give up the queen } 11. Nxc5 Bxf3 12. Nxe6 Qc8 13. Rxf3 Rf5 14. Nd4+ d5 15. Rd1) 3. O-O Be7 (3... b4?! 4. Na4 Nxe4? { Going for the e-pawn immediately allows white to get to much development } 5. Re1 d5) 4. Qf3 Qc7 5. Qg3 (5. e5? { e5 seems aggressive, but doesn't work because ob Bb7 } 5... Bb7 6. exd6 Bxd6 { now Black has dominant center control and a significant edge }) 5... O-O 6. Bh6 Ne8 { black creates a well defended Kingside } { [%cal Ge8h8,Gh8h7,Gh7e7,Ge7e8] } 7. Rad1 Bd7 8. f4 Nc6 9. Nxc6 Bxc6 10. f5 Kh8 { --> the end of Mainline Theory } *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Adams Attack (a3)"]
+[Date "2021.08.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B90"]
+[Opening "Sicilian Defense: Najdorf Variation, Adams Attack"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Adams Attack (a3)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/AZ5PjS47"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2021.08.02"]
+[UTCTime "16:52:50"]
+[Orientation "black"]
+
+1. h3 { [%eval 0.1] } 1... e6 { [%eval 0.44] } (1... e5 { e5 is the most played move, but quite double edged as it can lead to equal but unconfortable positions } 2. Nde2 h5 3. Bg5 Be6 4. Bxf6 Qxf6 5. Nd5 Qd8) 2. g4 { [%eval 0.12] } { White executes his plan and goes for the attack immediately } 2... d5 { [%eval 0.28] } { Black should use this opportunity to play d5 } 3. exd5 { [%eval 0.35] } (3. e5?! Nfd7 4. f4 Qh4+ 5. Ke2 Nc6) (3. Nde2 Bb4 4. a3 Ba5 5. b4 Bb6 6. exd5 Nxd5) 3... Nxd5 { [%eval 0.36] } 4. Nde2 { [%eval 0.23] } 4... Bb4 { [%eval 0.32] } 5. Bg2 { [%eval 0.27] } 5... O-O { [%eval 0.49] } *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Main Line (Bg5)"]
+[Date "2021.07.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B99"]
+[Opening "Sicilian Defense: Najdorf Variation, Main Line"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Main Line (Bg5)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/D1tAdYeY"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2021.07.29"]
+[UTCTime "16:12:56"]
+[Orientation "black"]
+
+1. Bg5 e6 2. f4 Be7 (2... Qb6 { leads to the poisoned pawn variation } 3. Qd2 (3. Bxf6 { Bxf6 is quite challenging to face in Blitz and Bullet, but just needlessly gives up the bishop pair. in longer time-formats this will usually be a big advantage for black } 3... gxf6) 3... Qxb2 4. Rb1 Qa3 5. e5 (5. f5 Nc6 6. fxe6 fxe6 7. Nxc6 bxc6 8. Be2 Be7) 5... dxe5 6. fxe5 Nfd7 7. Be2 Bb4 8. Rb3 { [%cal Ga3a4] } 8... Qa5 9. a3 Bc5 10. Nf3) 3. Qf3 Qc7 4. O-O-O { This already marks the starting position } 4... Nbd7 5. g4 b5 6. a3 Rb8 7. Bxf6 Bxf6 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Classical Variation (Be2)"]
+[Date "2021.07.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B92"]
+[Opening "Sicilian Defense: Najdorf Variation, Opocensky Variation"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Classical Variation (Be2)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/4DMcL3pw"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2021.07.30"]
+[UTCTime "00:51:20"]
+[Orientation "black"]
+
+1. Be2 e5 2. Nb3 Be7 3. Be3 Be6 4. O-O O-O 5. Qd2 Nbd7 6. a4 Rc8 7. a5 Qc7 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Amsterdam Variation (f4)"]
+[Date "2021.08.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B93"]
+[Opening "Sicilian Defense: Najdorf Variation, Amsterdam Variation"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Amsterdam Variation (f4)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/xOTQGOU0"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"]
+[SetUp "1"]
+[UTCDate "2021.08.15"]
+[UTCTime "00:33:35"]
+[Orientation "black"]
+
+6. f4 e5 (6... Qc7 { Qc7 can lead to a Dragondorf Hybrid } 7. Bd3 g6 8. O-O Bg7 9. Nf3 Nbd7 10. Qe1 b5 11. e5 dxe5 12. fxe5 Ng4 13. e6 fxe6 14. Qe4 Qa7+ 15. Kh1 Ndf6) 7. Nf3 (7. fxe5?! { fxe5 solves blacks problems with the weaknesses and gives up castling rights } 7... dxe5 8. Nf5) 7... Nbd7 8. Bd3 Be7 9. O-O O-O 10. Kh1 b5 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Zagreb Variation (g3)"]
+[Date "2021.08.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B91"]
+[Opening "Sicilian Defense: Najdorf Variation, Zagreb Variation"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Zagreb Variation (g3)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/lcmrFPCf"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"]
+[SetUp "1"]
+[UTCDate "2021.08.15"]
+[UTCTime "00:12:18"]
+[Orientation "black"]
+
+6. g3 e5 7. Nde2 Be7 8. Bg2 O-O 9. O-O b5 10. Nd5 Nbd7 11. Nec3 Bb7 12. a4 Nxd5 13. Nxd5 Nf6 14. Be3 Nxd5 15. exd5 f5 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, Freak Attack (Rg1)"]
+[Date "2021.08.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B90"]
+[Opening "Sicilian Defense: Najdorf Variation, Freak Attack"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, Freak Attack (Rg1)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/7T8TUFsW"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"]
+[SetUp "1"]
+[UTCDate "2021.08.15"]
+[UTCTime "00:22:47"]
+[Orientation "black"]
+
+6. Rg1 b5 7. g4 Bb7 8. Bg2 e6 9. g5 Nfd7 10. Be3 Nb6 11. b3 Qc7 *
+
+
+[Event "Sicilian Najdorf Repertoire: Prins Variation (5. f3)"]
+[Date "2021.08.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B54"]
+[Opening "Sicilian Defense: Prins Variation"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Prins Variation (5. f3)"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/P7K8KCM1"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 1"]
+[SetUp "1"]
+[UTCDate "2021.08.08"]
+[UTCTime "11:57:11"]
+[Orientation "black"]
+
+1. f3 e5 2. Nb3 d5 3. Bg5 (3. exd5?! Nxd5 4. Bb5+ Nc6) 3... d4 4. c3 Nc6 5. cxd4 Bb4+ 6. Nc3 exd4 7. a3 Be7 8. Nb5 O-O 9. N5xd4 Nxe4 10. Nxc6 Qxd1+ 11. Rxd1 Bxg5 12. fxe4 bxc6 *
+
+
+[Event "Sicilian Najdorf Repertoire: ----- Side-Lines -----"]
+[Date "2021.09.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "----- Side-Lines -----"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/2YW0YPQ9"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[UTCDate "2021.09.02"]
+[UTCTime "01:28:29"]
+[Orientation "black"]
+
+ *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, 6. Bd3"]
+[Date "2021.09.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, 6. Bd3"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/A8J5omXa"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"]
+[SetUp "1"]
+[UTCDate "2021.09.02"]
+[UTCTime "01:29:36"]
+[Orientation "black"]
+
+6. Bd3 e5 7. Nde2 (7. Nb3 Be7) 7... Be7 8. O-O O-O 9. Ng3 Be6 *
+
+
+[Event "Sicilian Najdorf Repertoire: Najdorf Variation, 6. Qd3"]
+[Date "2021.09.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Sicilian Defense: Najdorf"]
+[ChapterName "Najdorf Variation, 6. Qd3"]
+[ChapterURL "https://lichess.org/study/Zjb7bTuA/LguRlsFp"]
+[Annotator "https://lichess.org/@/WhiteCoted"]
+[FEN "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"]
+[SetUp "1"]
+[UTCDate "2021.09.02"]
+[UTCTime "01:29:55"]
+[Orientation "black"]
+
+6. Qd3 (6. a4) (6. Nb3) 6... e6 *
+
+
