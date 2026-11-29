@@ -99,7 +99,7 @@ function buildVariation(node: PgnNode, before: string): CourseVariation {
         uci: `${move.from}${move.to}${move.promotion ?? ''}`,
         fen_before: fenBefore,
         fen_after: board.fen(),
-        comment: (cursor.comment ?? '').trim(),
+        comment: tidyComment(cursor.comment),
         nags: cursor.nags ?? [],
         move_number: Number(fenBefore.split(' ')[5]) || 1,
         color: turn,
@@ -110,7 +110,21 @@ function buildVariation(node: PgnNode, before: string): CourseVariation {
     cursor = cursor.children[0] ?? null;
   }
 
-  return { san: node.san, comment: (node.comment ?? '').trim(), plies };
+  return { san: node.san, comment: tidyComment(node.comment), plies };
+}
+
+/* Lichess studies carry board drawings and clock stamps inside the comment
+   itself — `{ [%csl Gc7][%cal Gf4c7] }` — and nothing here renders them, so a
+   study would show the raw directive as part of the coaching note. Drop the
+   directives, keep every line that still says something. */
+const STUDY_DIRECTIVE = /\[%(?:cal|csl|ev|eval|emt|clk|clk2|arrow|square)\b[^\]]*\]/gi;
+
+function tidyComment(text: string | null | undefined): string {
+  return (text ?? '')
+    .split('\n')
+    .map((line) => line.replace(STUDY_DIRECTIVE, '').trim())
+    .filter((line) => line.length > 0)
+    .join('\n');
 }
 
 /**
@@ -157,7 +171,7 @@ function buildChapter(
         uci: `${move.from}${move.to}${move.promotion ?? ''}`,
         fen_before: before,
         fen_after: board.fen(),
-        comment: node.comment.trim(),
+        comment: tidyComment(node.comment),
         nags: node.nags,
         move_number: Number(before.split(' ')[5]) || 1,
         color: turn,
@@ -278,7 +292,6 @@ export function starterCourses(): PgnCourseRecord[] {
       parsed.push({
         ...parseCoursePgn(entry.pgn, entry.source_name, entry.repertoire_color, {
           course_id: entry.course_id,
-          title: entry.title,
         }),
         imported_at: STARTER_IMPORTED_AT,
         builtin: true,
