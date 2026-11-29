@@ -179,69 +179,19 @@ grant select, insert, update, delete on public.sync_rows to authenticated;
 grant usage, select on sequence public.sync_rows_seq to authenticated;
 grant execute on function public.push_sync_rows(jsonb) to authenticated;
 
-alter table public.sync_rows
-  drop constraint if exists sync_rows_known_table;
+/* The allow-list, applied once at its newest length.
 
-alter table public.sync_rows
-  add constraint sync_rows_known_table check (
-    table_name in (
-      'pgn_courses',
-      'custom_lessons',
-      'line_progress',
-      'lesson_progress',
-      'saved_reviews',
-      'played_games',
-      'active_game',
-      'puzzle_sets',
-      'puzzle_cycles',
-      'puzzle_attempts',
-      'woodpecker_sets'
-    )
-  );
+   This file used to re-create the constraint at every historical width — 11
+   tables, then 12, then 13, then 14 — because it was the concatenation of
+   migrations 0003 to 0006. Re-running that against a database the app has
+   already written to fails immediately with
 
-alter table public.sync_rows
-  drop constraint if exists sync_rows_known_table;
+     23514: check constraint "sync_rows_known_table" is violated by some row
 
-alter table public.sync_rows
-  add constraint sync_rows_known_table check (
-    table_name in (
-      'pgn_courses',
-      'custom_lessons',
-      'line_progress',
-      'lesson_progress',
-      'saved_reviews',
-      'played_games',
-      'active_game',
-      'puzzle_sets',
-      'puzzle_cycles',
-      'puzzle_attempts',
-      'woodpecker_sets',
-      'prefs'
-    )
-  );
-
-alter table public.sync_rows
-  drop constraint if exists sync_rows_known_table;
-
-alter table public.sync_rows
-  add constraint sync_rows_known_table check (
-    table_name in (
-      'pgn_courses',
-      'custom_lessons',
-      'line_progress',
-      'lesson_progress',
-      'saved_reviews',
-      'played_games',
-      'active_game',
-      'puzzle_sets',
-      'puzzle_cycles',
-      'puzzle_attempts',
-      'woodpecker_sets',
-      'prefs',
-      'user_ratings'
-    )
-  );
-
+   since the 11-table version cannot validate an existing `prefs`,
+   `user_ratings` or `user_titles` row. Only the final list can describe a live
+   table, so only it is applied; nothing is lost, because the constraint only
+   ever grows. `src/sync/outbox.ts` (`SYNCED_TABLES`) is the list. */
 alter table public.sync_rows
   drop constraint if exists sync_rows_known_table;
 
