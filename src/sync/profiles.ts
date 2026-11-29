@@ -1,4 +1,5 @@
 import { playerDisplayName, type PlayerProfile } from '../profile/playerProfile.ts';
+import { updatePlayerProfile } from '../profile/usePlayerProfile.ts';
 import { uploadAvatar } from '../profile/avatar.ts';
 import { supabase, syncConfigured } from './client.ts';
 import { RATING_CATEGORIES, type RatingCategory } from '../play/customRating.ts';
@@ -64,7 +65,10 @@ export async function currentUserId(): Promise<string | null> {
  *
  * The picture is uploaded first. It is a 256px JPEG data URL in the local
  * profile; the `upload-avatar` function stores it in the `avatars` bucket and
- * answers with the CDN URL this row holds instead.
+ * answers with the CDN URL this row holds instead. That URL is then kept in the
+ * local profile too: a `data:` picture never leaves the device (the match queue
+ * caps an identity at 4 KB and must not carry image bytes), so the device has
+ * to remember the URL or the player's face would never reach an opponent.
  *
  * Best effort: a player who never opens a friends or online screen should not
  * be shown an error about a table they have not used yet.
@@ -81,7 +85,14 @@ export async function publishPublicProfile(profile: PlayerProfile): Promise<stri
       p_country: profile.country ?? null,
       p_avatar: avatar,
     });
-    return error ? readableBackendError(error.message) : null;
+    if (error) return readableBackendError(error.message);
+
+    /* Adopt the URL only after the row accepted it, so a failed publish cannot
+       leave the device pointing at a picture the server does not have. */
+    if (avatar && avatar !== profile.avatar) {
+      updatePlayerProfile({ ...profile, avatar });
+    }
+    return null;
   } catch {
     return ONLINE_SETUP_MISSING;
   }

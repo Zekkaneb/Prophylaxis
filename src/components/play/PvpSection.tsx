@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { PvpTimeControl } from '../../play/pvp.ts';
+import { shareableAvatar } from '../../play/matchmaking.ts';
 import type { ColorChoice } from '../../play/types.ts';
 import { useOnlineRoom } from '../../play/pvpOnline.ts';
 import {
@@ -61,7 +62,7 @@ export function PvpSection({
     room.rejoin(session.code, session.role, session.control, {
       name: playerDisplayName(profile) || 'Player',
       elo: profile.elo,
-      avatar: profile.avatar,
+      avatar: shareableAvatar(profile.avatar),
       country: profile.country ?? null,
     });
     setOnlineMatch({ control: session.control });

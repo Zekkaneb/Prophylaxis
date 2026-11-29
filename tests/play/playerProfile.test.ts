@@ -16,6 +16,7 @@ import {
   PLAYER_PROFILE_KEY,
   clampPlayerElo,
   loadPlayerProfile,
+  normaliseAvatar,
   normalisePlayerName,
   normalisePlayerProfile,
   parsePlayerProfile,
@@ -111,6 +112,26 @@ test('broken storage never breaks the board', () => {
   };
   assert.deepEqual(loadPlayerProfile(throwing), DEFAULT_PLAYER_PROFILE);
   assert.doesNotThrow(() => savePlayerProfile({ firstName: 'A', lastName: 'B', elo: 1200 }, throwing));
+});
+
+test('the picture is this device’s crop or the URL it was published to', () => {
+  const crop = 'data:image/jpeg;base64,AAAA';
+  assert.equal(normaliseAvatar(crop), crop, 'the local crop is kept');
+
+  const url =
+    'https://project.supabase.co/storage/v1/object/public/avatars/' +
+    '00000000-0000-0000-0000-000000000000/00000000-0000-0000-0000-000000000000.jpg';
+  assert.equal(normaliseAvatar(url), url, 'the published URL is adopted');
+  assert.equal(
+    normalisePlayerProfile({ firstName: 'Zekka', avatar: url }).avatar,
+    url,
+    'so it reaches the wire identity',
+  );
+
+  assert.equal(normaliseAvatar('http://example.com/a.jpg'), undefined, 'no plain http');
+  assert.equal(normaliseAvatar('javascript:alert(1)'), undefined);
+  assert.equal(normaliseAvatar(`https://example.com/${'a'.repeat(600)}`), undefined, 'capped');
+  assert.equal(normaliseAvatar(`data:image/jpeg;base64,${'a'.repeat(200000)}`), undefined);
 });
 
 test('a stored profile from an older shape is repaired', () => {

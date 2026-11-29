@@ -4,6 +4,7 @@ import {
   findMatch,
   matchmakingKey,
   publishRoom,
+  shareableAvatar,
   withdrawRoom,
 } from '../../play/matchmaking.ts';
 import { clearSentChallenges } from '../../sync/challenges.ts';
@@ -71,7 +72,9 @@ export function PvpOnlineLobby({
     elo:
       (control ? ratingForSeconds(ratings, control.initialSeconds, control.untimed) : 0) ||
       profile.elo,
-    avatar: profile.avatar,
+    /* The base64 picture stays on this device: only its bucket URL may be
+       queued or shown to the other seat. */
+    avatar: shareableAvatar(profile.avatar),
     country: profile.country ?? null,
     title: titles.worn,
   };

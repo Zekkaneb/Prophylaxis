@@ -20,6 +20,20 @@ export interface MatchIdentity {
   title?: string | null;
 }
 
+/**
+ * The only picture allowed to leave this device.
+ *
+ * On the device `profile.avatar` is a `data:` URL. It must stay there:
+ * `match_queue.identity` is capped at 4 KB (migration 0013) exactly so the
+ * queue cannot be used to park image bytes, and the other player cannot fetch
+ * a `data:` URL from anywhere but the payload carrying it. What may travel is
+ * the bucket URL `publish_profile` stores; anything else is dropped and the
+ * other seat shows initials until the picture has been published.
+ */
+export function shareableAvatar(avatar?: string | null): string | undefined {
+  return typeof avatar === 'string' && avatar.startsWith('https://') ? avatar : undefined;
+}
+
 export interface FoundMatch {
   role: 'host' | 'guest';
   code: string;

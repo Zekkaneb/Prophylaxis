@@ -17,7 +17,11 @@ export interface PlayerProfile {
   lastName: string;
   /** Display rating. A label on the player's side, never an engine setting. */
   elo: number;
-  /** The player's own picture, already squared and shrunk to a data URL. */
+  /**
+   * The player's own picture: the squared crop as a `data:` URL, or the bucket
+   * URL that crop was published to. Only the URL may travel between accounts —
+   * the data URL never leaves the device.
+   */
   avatar?: string;
   /** The flag they play under, an ISO 3166-1 alpha-2 code. Absent = no flag. */
   country?: string;
@@ -41,6 +45,9 @@ export const PLAYER_ELO_RANGE = { min: 100, max: 3000 } as const;
  */
 export const AVATAR_MAX_LENGTH = 160_000;
 
+/** A bucket URL is a hundred-odd characters; this bounds junk, not size. */
+export const AVATAR_URL_MAX_LENGTH = 512;
+
 export const DEFAULT_PLAYER_PROFILE: PlayerProfile = Object.freeze({
   firstName: 'Player',
   lastName: 'One',
@@ -53,8 +60,21 @@ export function normalisePlayerName(value: unknown): string {
   return value.replace(/\s+/g, ' ').trim().slice(0, PLAYER_NAME_MAX);
 }
 
+/**
+ * The two shapes a profile picture has.
+ *
+ * `data:image/…` is the crop this device made, and it stays here. `https://…`
+ * is the bucket URL `publishPublicProfile` stored after uploading that crop;
+ * keeping it in the profile is what puts the face back on the network, because
+ * an online identity only ever carries an `https://` avatar. Anything else
+ * falls back to initials rather than a broken image.
+ */
 export function normaliseAvatar(value: unknown): string | undefined {
-  if (typeof value !== 'string' || !value.startsWith('data:image/')) return undefined;
+  if (typeof value !== 'string') return undefined;
+  if (value.startsWith('https://')) {
+    return value.length <= AVATAR_URL_MAX_LENGTH && !/\s/.test(value) ? value : undefined;
+  }
+  if (!value.startsWith('data:image/')) return undefined;
   return value.length <= AVATAR_MAX_LENGTH ? value : undefined;
 }
 

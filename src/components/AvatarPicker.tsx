@@ -15,8 +15,9 @@ export interface AvatarPickerProps {
 
 /**
  * The profile photo control: a face, a picker, and a way back to initials.
- * The file never leaves the device — it is squared and shrunk into the same
- * localStorage profile the nameplate already uses.
+ * The picked file never leaves the device: it is squared and shrunk here, and
+ * the profile keeps that crop until `publishPublicProfile` uploads it and the
+ * profile replaces it with the bucket URL.
  */
 export default function AvatarPicker({
   avatar,
