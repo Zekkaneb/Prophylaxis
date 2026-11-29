@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { AvatarError, fileToAvatar } from '../profile/avatar.ts';
+import { AvatarImage } from './AvatarImage';
 import './AvatarPicker.css';
 
 export interface AvatarPickerProps {
@@ -48,7 +49,7 @@ export default function AvatarPicker({
   return (
     <div className="avatar-picker">
       <span className="avatar-picker__face" aria-hidden="true">
-        {avatar ? <img src={avatar} alt="" /> : initials}
+        <AvatarImage src={avatar} fallback={initials} />
       </span>
 
       <div className="avatar-picker__body">

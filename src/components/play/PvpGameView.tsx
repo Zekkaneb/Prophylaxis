@@ -9,6 +9,7 @@ import { useTitleState } from '../../play/titleStore.ts';
 import { ratingForSeconds, useRatingsMap } from '../../play/ratingStore.ts';
 import type { TitleId } from '../../play/titles.ts';
 import { PlayerNameplate } from '../PlayerNameplate';
+import { AvatarImage } from '../AvatarImage';
 import { Flag } from '../Flag';
 
 /**
@@ -51,11 +52,11 @@ function SeatAvatar({ identity, self }: { identity: PvpSeatIdentity; self: boole
       className={`play-avatar play-avatar--md${self ? ' play-avatar--self' : ''}`}
       aria-hidden="true"
     >
-      {photo ? (
-        <img className="play-avatar__photo" src={photo} alt="" />
-      ) : (
-        <span className="play-avatar__initial">{initialsFor(identity)}</span>
-      )}
+      <AvatarImage
+        src={photo}
+        className="play-avatar__photo"
+        fallback={<span className="play-avatar__initial">{initialsFor(identity)}</span>}
+      />
     </span>
   );
 }

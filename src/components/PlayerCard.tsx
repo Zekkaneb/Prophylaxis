@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { countryName } from '../profile/countries.ts';
 import { playerDisplayName } from '../profile/playerProfile.ts';
+import { AvatarImage } from './AvatarImage';
 import { usePlayerProfile } from '../profile/usePlayerProfile.ts';
 import { titleForRating, type TitleId } from '../play/titles.ts';
 import { useTitleState } from '../play/titleStore.ts';
@@ -400,7 +401,7 @@ export function PlayerCard({
       <section className="player-card__panel" role="dialog" aria-modal="true" aria-label={`${name}'s profile`}>
         <header className="player-card__head">
           <span className="player-card__avatar" aria-hidden="true">
-            {avatar ? <img src={avatar} alt="" /> : initials}
+            <AvatarImage src={avatar} fallback={initials} />
           </span>
 
           <div className="player-card__who">

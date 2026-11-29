@@ -10,6 +10,7 @@ import {
 } from '../profile/playerProfile.ts';
 import { updatePlayerProfile, usePlayerProfile } from '../profile/usePlayerProfile.ts';
 import AvatarPicker from './AvatarPicker';
+import { AvatarImage } from './AvatarImage';
 import { CountryPicker } from './CountryPicker';
 import { Flag } from './Flag';
 import { PlayerNameplate } from './PlayerNameplate';
@@ -279,13 +280,10 @@ export default function AccountMenu({
           }
         >
           <span className="account-rail__badge" aria-hidden="true">
-            {profile.avatar || avatarUrl ? (
-              <img src={profile.avatar ?? avatarUrl ?? ''} alt="" />
-            ) : hasIdentity ? (
-              playerInitials(profile)
-            ) : (
-              '♟'
-            )}
+            <AvatarImage
+              src={profile.avatar ?? avatarUrl ?? null}
+              fallback={hasIdentity ? playerInitials(profile) : '♟'}
+            />
           </span>
           {collapsed ? null : <em>{nameLabel}</em>}
         </button>
@@ -304,11 +302,10 @@ export default function AccountMenu({
         >
           {hasIdentity ? (
             <span className="account-trigger__avatar">
-              {profile.avatar || avatarUrl ? (
-                <img src={profile.avatar ?? avatarUrl ?? ''} alt="" />
-              ) : (
-                playerInitials(profile)
-              )}
+              <AvatarImage
+                src={profile.avatar ?? avatarUrl ?? null}
+                fallback={playerInitials(profile)}
+              />
             </span>
           ) : null}
           <span className="account-trigger__name">{nameLabel}</span>

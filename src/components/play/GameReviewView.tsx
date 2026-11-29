@@ -7,6 +7,7 @@ import { usePlayerProfile } from '../../profile/usePlayerProfile.ts';
 import { useTitleState } from '../../play/titleStore.ts';
 import { ratingForSeconds, useRatingsMap } from '../../play/ratingStore.ts';
 import { PlayerNameplate, botTitle } from '../PlayerNameplate';
+import { AvatarImage } from '../AvatarImage';
 import { playSoundEvent } from '../../play/audio/soundManager.ts';
 import { replayPlySound, replaySans, type ReplayResult } from '../../play/replay.ts';
 import {
@@ -308,11 +309,11 @@ export function GameReviewView({ gameId, onBack, onDeleted }: GameReviewViewProp
             <OpponentAvatar opponent={whiteBot} size="md" loading="eager" />
           ) : (
             <span className="play-avatar play-avatar--md play-avatar--self" aria-hidden="true">
-              {profile.avatar ? (
-                <img className="play-avatar__photo" src={profile.avatar} alt="" />
-              ) : (
-                <span className="play-avatar__initial">{playerInitials(profile)}</span>
-              )}
+              <AvatarImage
+                src={profile.avatar}
+                className="play-avatar__photo"
+                fallback={<span className="play-avatar__initial">{playerInitials(profile)}</span>}
+              />
             </span>
           )}
           <div className="play-seat__id">

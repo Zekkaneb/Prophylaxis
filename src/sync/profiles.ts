@@ -1,4 +1,8 @@
-import { playerDisplayName, type PlayerProfile } from '../profile/playerProfile.ts';
+import {
+  loadPlayerProfile,
+  playerDisplayName,
+  type PlayerProfile,
+} from '../profile/playerProfile.ts';
 import { updatePlayerProfile } from '../profile/usePlayerProfile.ts';
 import { uploadAvatar } from '../profile/avatar.ts';
 import { supabase, syncConfigured } from './client.ts';
@@ -88,9 +92,17 @@ export async function publishPublicProfile(profile: PlayerProfile): Promise<stri
     if (error) return readableBackendError(error.message);
 
     /* Adopt the URL only after the row accepted it, so a failed publish cannot
-       leave the device pointing at a picture the server does not have. */
+       leave the device pointing at a picture the server does not have. It is
+       written onto the profile in storage, not onto the snapshot this call was
+       given: a name or flag edited while the upload was in flight belongs to a
+       newer state and must not be reverted by the publish that started first.
+       The picture has to be the crop that was just uploaded, so a photo removed
+       or replaced in the meantime is left alone too. */
     if (avatar && avatar !== profile.avatar) {
-      updatePlayerProfile({ ...profile, avatar });
+      const current = loadPlayerProfile();
+      if (current.avatar === profile.avatar) {
+        updatePlayerProfile({ ...current, avatar });
+      }
     }
     return null;
   } catch {

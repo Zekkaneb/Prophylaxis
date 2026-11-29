@@ -9,6 +9,7 @@ import {
   type LeaderboardResult,
   type LeaderboardRow,
 } from '../sync/leaderboard.ts';
+import { AvatarImage } from './AvatarImage';
 import Flag from './Flag';
 import PlayerCard from './PlayerCard';
 import './Leaderboard.css';
@@ -285,13 +286,18 @@ export default function Leaderboard() {
                 </span>
 
                 <span className="leaderboard__name">
-                  {row.avatar ? (
-                    <img className="leaderboard__avatar" src={row.avatar} alt="" />
-                  ) : (
-                    <span className="leaderboard__avatar leaderboard__avatar--initials" aria-hidden="true">
-                      {initials(row.display_name)}
-                    </span>
-                  )}
+                  <AvatarImage
+                    src={row.avatar}
+                    className="leaderboard__avatar"
+                    fallback={
+                      <span
+                        className="leaderboard__avatar leaderboard__avatar--initials"
+                        aria-hidden="true"
+                      >
+                        {initials(row.display_name)}
+                      </span>
+                    }
+                  />
                   <span className="leaderboard__name-text">{row.display_name}</span>
                   <Flag code={row.country} size="sm" className="leaderboard__flag" />
                   {isMe ? <span className="leaderboard__you">You</span> : null}
