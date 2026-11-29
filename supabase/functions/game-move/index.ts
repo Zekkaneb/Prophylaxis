@@ -97,6 +97,28 @@ Deno.serve(async (request) => {
   if (authError || !auth.user) return json({ error: 'Sign in first.' }, 401);
   const userId = auth.user.id;
 
+  /* One allowance per account, shared by every action: a legal move, a resign
+     and a flag report each cost a read, a write and a broadcast, and a stream
+     of illegal ones still costs the parse. 120 a minute is far above a bullet
+     game (the fastest legal pace is about one move a second) and far below what
+     a script would send. */
+  const allowance = await admin.rpc('consume_rate_limit', {
+    p_user: userId,
+    p_action: 'game-move',
+    p_limit: 120,
+    p_window_seconds: 60,
+  });
+  if (allowance.error) {
+    console.error('[game-move] rate limiter unavailable', allowance.error.message);
+    return json(
+      { error: 'Rate limiting is not installed on this account yet. Run supabase/migrations/0017_rate_limits.sql.' },
+      503,
+    );
+  }
+  if (allowance.data !== true) {
+    return json({ error: 'Too many moves at once. Try again in a moment.' }, 429);
+  }
+
   let body: {
     gameId?: unknown;
     action?: unknown;

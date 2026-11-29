@@ -4,6 +4,7 @@ import { BoardSlot, useBoardHandle } from '../board/PersistentBoard';
 import type { Puzzle, WoodpeckerCycleResult, WoodpeckerSet } from '../db';
 import { PUZZLE_TIERS, getTier } from '../puzzles/puzzleTiers';
 import EmptyBoardArt from './EmptyBoardArt';
+import { LoadingPanel, Spinner } from './Progress';
 import { playTone } from '../play/audio/soundManager.ts';
 import {
   clearWoodpeckerSession,
@@ -877,9 +878,7 @@ export default function WoodpeckerTrainer() {
             <h2 className="wp-panel__title">Available sets</h2>
           </header>
           {!setsLoaded && sets.length === 0 ? (
-            <p className="wp-muted wp-loading" role="status">
-              Loading your saved sets…
-            </p>
+            <LoadingPanel compact title="Opening your saved sets" />
           ) : sets.length === 0 ? (
             <div className="wp-empty">
               <EmptyBoardArt glyph="♟" />
@@ -1281,11 +1280,16 @@ export default function WoodpeckerTrainer() {
         </dl>
 
         <p className="wp-muted">
-          {puzzle
-            ? `You play ${orientation === 'white' ? 'White' : 'Black'}. ${
-                userMoves > 1 ? `${userMoves} moves to find.` : 'Find the best move.'
-              }`
-            : 'Loading puzzle…'}
+          {puzzle ? (
+            `You play ${orientation === 'white' ? 'White' : 'Black'}. ${
+              userMoves > 1 ? `${userMoves} moves to find.` : 'Find the best move.'
+            }`
+          ) : (
+            <>
+              <Spinner size="sm" />
+              Opening the next puzzle
+            </>
+          )}
         </p>
 
         {puzzle && (

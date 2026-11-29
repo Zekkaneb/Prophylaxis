@@ -1,4 +1,4 @@
--- Checks for the hardening migrations (0013–0016).
+-- Checks for the hardening migrations (0013–0017).
 --
 -- Paste this into the Supabase SQL editor after applying them. Every row is a
 -- boolean `ok`; anything false is a real problem and the name says which.
@@ -95,6 +95,34 @@ select 'games: membership helper exists',
          select 1 from pg_proc
           where proname = 'is_game_member'
             and pronamespace = 'public'::regnamespace
+       )
+
+union all
+select 'rate limits: table exists with row level security on',
+       coalesce(
+         (select c.relrowsecurity from pg_class c
+           where c.oid = to_regclass('public.rate_limits')),
+         false
+       )
+
+union all
+select 'rate limits: clients cannot read their counters',
+       coalesce(
+         (select not has_table_privilege('authenticated', c.oid, 'SELECT')
+            from pg_class c
+           where c.oid = to_regclass('public.rate_limits')),
+         false
+       )
+
+union all
+select 'rate limits: consume_rate_limit is server-only',
+       coalesce(
+         (select not has_function_privilege('authenticated', p.oid, 'EXECUTE')
+            from pg_proc p
+           where p.pronamespace = 'public'::regnamespace
+             and p.proname = 'consume_rate_limit'
+           limit 1),
+         false
        )
 
 union all

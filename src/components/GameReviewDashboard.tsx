@@ -10,6 +10,7 @@ import SaveToFile from './play/SaveToFile';
 import { recordSyncedChange } from '../sync/outbox.ts';
 import { useStockfish, type EngineCandidate } from '../engine/useStockfish';
 import ActionSheet from './ActionSheet';
+import { Spinner } from './Progress';
 import BoardSizeInline from './BoardSizeInline';
 import { getPlayedGame } from '../play/gameStore';
 import {
@@ -713,14 +714,14 @@ export default function GameReviewDashboard({
   /* Side lines grouped by the main-line move whose row they print after. */
   const variations = useMemo(() => variationRowsByAnchor(tree), [tree]);
 
+  /* Starting is drawn as a spinner beside the label, so this only has to name
+     the states that are worth reading. */
   const engineLabel =
-    stockfish.status === 'loading'
-      ? 'Loading Stockfish…'
-      : stockfish.status === 'ready'
-        ? `Stockfish ready · MultiPV 2 · depth ${reviewProfile.depth}`
-        : stockfish.status === 'error'
-          ? 'Engine error'
-          : `Stockfish idle · depth ${reviewProfile.depth}`;
+    stockfish.status === 'ready'
+      ? `Stockfish ready · MultiPV 2 · depth ${reviewProfile.depth}`
+      : stockfish.status === 'error'
+        ? 'Engine error'
+        : `Stockfish idle · depth ${reviewProfile.depth}`;
 
   /* -------------------------------- Input -------------------------------- */
 
@@ -795,7 +796,16 @@ export default function GameReviewDashboard({
             >
               Analyse game
             </button>
-            <span className={`gr-engine gr-engine--${stockfish.status}`}>{engineLabel}</span>
+            <span className={`gr-engine gr-engine--${stockfish.status}`}>
+              {stockfish.status === 'loading' ? (
+                <>
+                  <Spinner size="sm" />
+                  Starting Stockfish
+                </>
+              ) : (
+                engineLabel
+              )}
+            </span>
           </div>
 
           <p className="gr-muted gr-book-note">

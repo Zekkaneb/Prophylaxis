@@ -10,6 +10,7 @@ import {
   setCourseColor,
   setCourseCoverPiece,
 } from '../courses/courseService';
+import { Spinner } from './Progress';
 import {
   COVER_PIECES,
   coverPieceFor,
@@ -339,11 +340,16 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
         </div>
 
         <span className="courses__count" role="status" aria-live="polite">
-          {loading
-            ? 'Loading…'
-            : `${visible.length} course${visible.length === 1 ? '' : 's'}${
-                scope === 'all' ? '' : ` · ${scope === 'w' ? 'White' : 'Black'}`
-              }${query ? ` matching “${query.trim()}”` : ''}`}
+          {loading ? (
+            <>
+              <Spinner size="sm" />
+              Reading your courses
+            </>
+          ) : (
+            `${visible.length} course${visible.length === 1 ? '' : 's'}${
+              scope === 'all' ? '' : ` · ${scope === 'w' ? 'White' : 'Black'}`
+            }${query ? ` matching “${query.trim()}”` : ''}`
+          )}
         </span>
       </div>
 

@@ -12,6 +12,7 @@ import {
 import { AvatarImage } from './AvatarImage';
 import Flag from './Flag';
 import PlayerCard from './PlayerCard';
+import { LoadingPanel } from './Progress';
 import './Leaderboard.css';
 
 /**
@@ -196,8 +197,8 @@ export default function Leaderboard() {
 
   if (loading && !result) {
     return frame(
-      <div className="leaderboard--empty" role="status">
-        <p>Loading the board…</p>
+      <div className="leaderboard--empty">
+        <LoadingPanel compact title="Fetching the leaderboard" />
       </div>,
     );
   }

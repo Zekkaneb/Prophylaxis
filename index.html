@@ -8,6 +8,9 @@
     <title>Prophylaxis</title>
     <!-- A static file, not an inline script, so the CSP can say script-src 'self'. -->
     <script src="/theme-init.js"></script>
+    <!-- Same-origin, so the CSP needs no exception; it must be a file rather
+         than an inline <style> for the same reason theme-init is a script. -->
+    <link rel="stylesheet" href="/boot.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,7 +19,17 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The window is not blank while the account's database opens: this says
+         so, in the shape the app uses for every wait. React replaces the node
+         on its first commit. -->
+    <div id="root">
+      <div id="boot" role="status">
+        <span class="boot__row">
+          <span class="boot__spinner" aria-hidden="true"></span>
+          Opening your library
+        </span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

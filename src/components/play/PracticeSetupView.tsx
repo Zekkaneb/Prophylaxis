@@ -8,6 +8,7 @@ import {
   type PracticeMode,
 } from '../../play/practice.ts';
 import type { PlayColor } from '../../play/types.ts';
+import { LoadingPanel } from '../Progress';
 
 export interface PracticeStartOptions {
   course: PgnCourseRecord;
@@ -102,7 +103,7 @@ export function PracticeSetupView({
     return (
       <div className="play-empty-state">
         <p className="play-eyebrow">Opening practice</p>
-        <h2>Loading your courses…</h2>
+        <LoadingPanel compact title="Opening your courses" />
       </div>
     );
   }

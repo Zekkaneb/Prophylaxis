@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { LoadingPanel } from './Progress';
 import { recordActivity } from '../activity/activity.ts';
 import EndgameTrainer from './EndgameTrainer';
 import SparringBoard from './SparringBoard';
@@ -291,9 +292,9 @@ export default function EndgamesPage() {
       </div>
 
       {curriculum === null ? (
-        <p className="egr-loading" role="status">
-          Loading the roadmap…
-        </p>
+        <div className="egr-loading">
+          <LoadingPanel compact title="Building the roadmap" />
+        </div>
       ) : curriculum.tiers.length === 0 ? (
         <p className="et-empty">{error ?? curriculum.note}</p>
       ) : (

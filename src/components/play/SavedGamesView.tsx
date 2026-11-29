@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { listPlayedGames } from '../../play/gameStore';
 import { profileFromRecord } from '../../play/opponents.ts';
+import { LoadingPanel } from '../Progress';
 import {
   addGameToFile,
   createGameFile,
@@ -212,7 +213,7 @@ export function SavedGamesView({ onOpenGame, onReviewGame }: SavedGamesViewProps
       ) : null}
 
       {loading ? (
-        <p className="saved-games__empty">Reading your files…</p>
+        <LoadingPanel compact title="Reading your game files" />
       ) : files.length === 0 ? (
         <div className="play-history__empty">
           <span className="play-history__empty-mark" aria-hidden="true">

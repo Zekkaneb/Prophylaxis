@@ -7,6 +7,7 @@ import { usePlayerProfile } from '../../profile/usePlayerProfile.ts';
 import { useTitleState } from '../../play/titleStore.ts';
 import { ratingForSeconds, useRatingsMap } from '../../play/ratingStore.ts';
 import { PlayerNameplate, botTitle } from '../PlayerNameplate';
+import { LoadingPanel } from '../Progress';
 import { AvatarImage } from '../AvatarImage';
 import { playSoundEvent } from '../../play/audio/soundManager.ts';
 import { replayPlySound, replaySans, type ReplayResult } from '../../play/replay.ts';
@@ -189,7 +190,7 @@ export function GameReviewView({ gameId, onBack, onDeleted }: GameReviewViewProp
       <div className="play-review">
         <div className="play-review__main">
           <div className="play-skeleton play-skeleton--board" />
-          <p className="play-review__status">Loading game…</p>
+          <LoadingPanel compact title="Opening your game" />
         </div>
       </div>
     );

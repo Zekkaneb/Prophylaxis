@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { countryName } from '../profile/countries.ts';
 import { playerDisplayName } from '../profile/playerProfile.ts';
 import { AvatarImage } from './AvatarImage';
+import { Spinner } from './Progress';
 import { usePlayerProfile } from '../profile/usePlayerProfile.ts';
 import { titleForRating, type TitleId } from '../play/titles.ts';
 import { useTitleState } from '../play/titleStore.ts';
@@ -291,7 +292,11 @@ export function PlayerCard({
 
   const name = self
     ? playerDisplayName(localProfile) || 'You'
-    : profile?.display_name ?? (loading ? 'Loading…' : 'Player');
+    : (profile?.display_name ?? 'Player');
+  /* The name and the picture arrive with the public row. Until they do the
+     header shows a spinner instead of the word "Loading…", which said nothing
+     about whose card this is. */
+  const awaitingName = !self && loading && !profile;
   const avatar = self ? localProfile.avatar ?? null : detail?.avatar ?? null;
   const country = self ? localProfile.country : profile?.country ?? null;
   const title: TitleId | null = self
@@ -406,6 +411,7 @@ export function PlayerCard({
 
           <div className="player-card__who">
             <h2>
+              {awaitingName ? <Spinner size="sm" /> : null}
               <PlayerNameplate name={name} title={title} size="lg" showRating={false} />
               <Flag code={country} size="md" />
               {self ? <span className="player-card__you">You</span> : null}

@@ -10,6 +10,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Move } from 'chess.js';
+import { Spinner } from './Progress';
 import ChessBoardWrapper, { type ChessBoardWrapperHandle } from './ChessBoardWrapper';
 import { useStockfish } from '../engine/useStockfish';
 import type { SparringSetup } from '../endgames/curriculum';
@@ -250,12 +251,8 @@ export default function SparringBoard({
 
   const turn = fen.split(' ')[1] === 'w' ? 'White' : 'Black';
   const interactive = phase === 'ready' && !outcome && fen.split(' ')[1] === setup.side;
-  const engineLine =
-    engine.status === 'loading'
-      ? 'Stockfish loading…'
-      : engine.status === 'error'
-        ? `Engine error: ${engine.error ?? 'unavailable'}`
-        : null;
+  const engineError =
+    engine.status === 'error' ? `Engine error: ${engine.error ?? 'unavailable'}` : null;
 
   return (
     <section className="egr-spar" aria-label="Sparring position">
@@ -311,7 +308,15 @@ export default function SparringBoard({
 
           <p className="egr-spar__turn">
             {outcome ? 'Position finished.' : `${turn} to move.`}
-            {engineLine ? ` ${engineLine}` : ''}
+            {engine.status === 'loading' ? (
+              <>
+                {' '}
+                <Spinner size="sm" />
+                Starting Stockfish
+              </>
+            ) : engineError ? (
+              ` ${engineError}`
+            ) : null}
           </p>
 
           {outcome ? (

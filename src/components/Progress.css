@@ -1,0 +1,97 @@
+/*
+ * Progress indicators, in one place.
+ *
+ * Two kinds, following the platform guidance:
+ *
+ *   * indeterminate — an activity indicator, for work whose duration nobody can
+ *     know (opening a database, waiting on the network). That is almost every
+ *     wait in this app.
+ *   * determinate — a bar that fills, for work with a countable progress. The
+ *     game-review analysis already has one (`.gr-progress`, driven by
+ *     "move N of M"); it stays where it is because its markup is tied to that
+ *     screen's layout.
+ *
+ * The spinner is decorative: the sentence next to it carries the meaning, so a
+ * screen reader hears the task, not an empty animated box. Indicators are only
+ * ever rendered while the work is in flight, and they are removed on completion.
+ */
+
+.spinner {
+  --spinner-size: 18px;
+  flex: none;
+  display: inline-block;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spinner-turn 800ms linear infinite;
+}
+
+/* Beside a caption rather than above one. */
+.spinner--sm {
+  --spinner-size: 13px;
+  vertical-align: -1px;
+  margin-right: 6px;
+}
+
+.spinner--lg {
+  --spinner-size: 26px;
+  border-width: 3px;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  animation: loading-arrive 200ms ease-out;
+}
+
+/* For a wait inside a panel or a list, where 40px of padding is a hole. */
+.loading--compact {
+  padding: 14px 12px;
+  gap: 8px;
+}
+
+.loading__title {
+  margin: 0;
+  /* Explicit, so a muted container cannot grey the sentence meant to be read. */
+  color: var(--text);
+  font-size: var(--type-md);
+  font-weight: var(--weight-semibold);
+}
+
+.loading__detail {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: var(--type-sm);
+}
+
+@keyframes loading-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+/* Slowing the spin keeps it visibly in motion; stopping it would read as a
+   frozen process. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+
+  .loading {
+    animation: none;
+  }
+}

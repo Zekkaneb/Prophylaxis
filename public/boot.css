@@ -1,0 +1,54 @@
+/*
+ * The screen shown before React paints.
+ *
+ * `main.tsx` waits for the account's own database to open (up to 2.5s) before
+ * the first render, so without this the window is blank and looks frozen. The
+ * styles live outside the bundle because nothing has loaded yet: the CSP allows
+ * a same-origin stylesheet, not an inline <style>.
+ */
+
+#boot {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #121214;
+  color: #b9b3a7;
+  font-family: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-theme='light'] #boot {
+  background: #f7f3ec;
+  color: #6b655a;
+}
+
+.boot__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.boot__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(200, 165, 106, 0.22);
+  border-top-color: #c8a56a;
+  border-radius: 50%;
+  animation: boot-turn 800ms linear infinite;
+}
+
+@keyframes boot-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* A stationary indicator reads as a stalled one, so reduced motion slows the
+   rotation rather than stopping it. */
+@media (prefers-reduced-motion: reduce) {
+  .boot__spinner {
+    animation-duration: 2.4s;
+  }
+}

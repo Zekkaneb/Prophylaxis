@@ -78,6 +78,31 @@ Deno.serve(async (request) => {
   if (authError || !auth.user) return json({ error: 'Sign in first.' }, 401);
   const userId = auth.user.id;
 
+  const admin = createClient(url, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  /* Ten an hour. The client de-duplicates by picture content, so a player
+     changing their photo a few times never comes close; a loop writing objects
+     stops at ten. Checked before the base64 is decoded, so a rejected upload
+     costs nothing but the counter. */
+  const allowance = await admin.rpc('consume_rate_limit', {
+    p_user: userId,
+    p_action: 'upload-avatar',
+    p_limit: 10,
+    p_window_seconds: 3600,
+  });
+  if (allowance.error) {
+    console.error('[upload-avatar] rate limiter unavailable', allowance.error.message);
+    return json(
+      { error: 'Rate limiting is not installed on this account yet. Run supabase/migrations/0017_rate_limits.sql.' },
+      503,
+    );
+  }
+  if (allowance.data !== true) {
+    return json({ error: 'Too many picture uploads. Try again later.' }, 429);
+  }
+
   let payload: { image?: unknown };
   try {
     payload = await request.json();
@@ -104,10 +129,6 @@ Deno.serve(async (request) => {
   if (!extension) {
     return json({ error: 'That file is not a JPEG or WebP image.' }, 415);
   }
-
-  const admin = createClient(url, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
 
   const path = `${userId}/${crypto.randomUUID()}.${extension}`;
   const upload = await admin.storage.from(BUCKET).upload(path, bytes, {

@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Local environment files. Only the variable names belong in the repo:
+# .env.example is the committed template.
+.env
+.env.*
+!.env.example
+
 # Single-file build (npm run build:single) — generated, not source
 opening-lab.html
 
