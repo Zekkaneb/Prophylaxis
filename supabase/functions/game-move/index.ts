@@ -70,19 +70,28 @@ function snapshotOf(game: GameRow, overrides: Partial<GameRow> = {}) {
 }
 
 Deno.serve(async (request) => {
+  /* Every refusal is logged as well as answered: the board's one line is easy
+     to lose, and the log is what says whether the request arrived at all.
+     `trace` fills in as the request gets further in. */
+  const trace: { userId?: string; gameId?: string } = {};
+  const refuse = (status: number, message: string): Response => {
+    console.warn('[game-move] refused', status, message, JSON.stringify(trace));
+    return json({ error: message }, status);
+  };
+
   if (request.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405);
+  if (request.method !== 'POST') return refuse(405, 'Use POST.');
 
   const url = Deno.env.get('SUPABASE_URL');
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !anonKey || !serviceKey) {
-    return json({ error: 'The function is missing its Supabase environment.' }, 500);
+    return refuse(500, 'The function is missing its Supabase environment.');
   }
 
   const authorization = request.headers.get('Authorization') ?? '';
   if (!authorization.toLowerCase().startsWith('bearer ')) {
-    return json({ error: 'Sign in first.' }, 401);
+    return refuse(401, 'Sign in first.');
   }
 
   const admin = createClient(url, serviceKey, {
@@ -94,8 +103,9 @@ Deno.serve(async (request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: auth, error: authError } = await userClient.auth.getUser();
-  if (authError || !auth.user) return json({ error: 'Sign in first.' }, 401);
+  if (authError || !auth.user) return refuse(401, 'Sign in first.');
   const userId = auth.user.id;
+  trace.userId = userId;
 
   /* One allowance per account, shared by every action: a legal move, a resign
      and a flag report each cost a read, a write and a broadcast, and a stream
@@ -116,7 +126,7 @@ Deno.serve(async (request) => {
     );
   }
   if (allowance.data !== true) {
-    return json({ error: 'Too many moves at once. Try again in a moment.' }, 429);
+    return refuse(429, 'Too many moves at once. Try again in a moment.');
   }
 
   let body: {
@@ -129,14 +139,15 @@ Deno.serve(async (request) => {
   try {
     body = await request.json();
   } catch {
-    return json({ error: 'Expected a JSON body.' }, 400);
+    return refuse(400, 'Expected a JSON body.');
   }
 
   const gameId = typeof body.gameId === 'string' ? body.gameId : '';
   const action = body.action;
-  if (!/^[0-9a-f-]{36}$/i.test(gameId)) return json({ error: 'Unknown game.' }, 400);
+  trace.gameId = gameId || undefined;
+  if (!/^[0-9a-f-]{36}$/i.test(gameId)) return refuse(400, 'Unknown game.');
   if (action !== 'move' && action !== 'resign' && action !== 'flag') {
-    return json({ error: 'Unknown action.' }, 400);
+    return refuse(400, 'Unknown action.');
   }
 
   const { data: game, error: gameError } = await admin
@@ -144,14 +155,14 @@ Deno.serve(async (request) => {
     .select('*')
     .eq('id', gameId)
     .maybeSingle<GameRow>();
-  if (gameError || !game) return json({ error: 'Unknown game.' }, 404);
+  if (gameError || !game) return refuse(404, 'Unknown game.');
 
   const { data: members } = await admin
     .from('game_members')
     .select('user_id, color')
     .eq('game_id', gameId);
   const seat = (members ?? []).find((member) => member.user_id === userId);
-  if (!seat) return json({ error: 'You are not seated in this game.' }, 403);
+  if (!seat) return refuse(403, 'You are not seated in this game.');
 
   const color = seat.color as 'w' | 'b';
   const opponentSeated = (members ?? []).some((member) => member.user_id !== userId);
@@ -198,7 +209,7 @@ Deno.serve(async (request) => {
   };
 
   if (!opponentSeated && game.status !== 'playing') {
-    return json({ error: 'Your opponent has not joined yet.' }, 409);
+    return refuse(409, 'Your opponent has not joined yet.');
   }
 
   /* --------------------------------------------------------------- resign -- */
@@ -210,9 +221,9 @@ Deno.serve(async (request) => {
   }
 
   if (game.status !== 'playing') {
-    return json({ error: 'The game is not running.' }, 409);
+    return refuse(409, 'The game is not running.');
   }
-  if (game.turn !== color) return json({ error: 'It is not your turn.' }, 409);
+  if (game.turn !== color) return refuse(409, 'It is not your turn.');
 
   const untimed = game.initial_ms === 0;
   const elapsed = Math.max(0, Date.now() - new Date(game.last_move_at).getTime());
@@ -237,10 +248,10 @@ Deno.serve(async (request) => {
     const flagged: 'w' | 'b' =
       reported === 'w' || reported === 'b' ? reported : game.turn === 'w' ? 'b' : 'w';
 
-    if (flagged !== game.turn) return json({ error: 'That clock is not running.' }, 409);
+    if (flagged !== game.turn) return refuse(409, 'That clock is not running.');
     const flaggedMs = flagged === 'w' ? game.white_ms : game.black_ms;
     if (untimed || flaggedMs - (game.sans.length === 0 ? 0 : elapsed) > 0) {
-      return json({ error: 'That clock still has time.' }, 409);
+      return refuse(409, 'That clock still has time.');
     }
     return endGame(flagged === 'w' ? '0-1' : '1-0', 'timeout', flagged);
   }
@@ -250,10 +261,10 @@ Deno.serve(async (request) => {
   const to = typeof body.to === 'string' ? body.to : '';
   const promotion = typeof body.promotion === 'string' ? body.promotion : undefined;
   if (!/^[a-h][1-8]$/.test(from) || !/^[a-h][1-8]$/.test(to)) {
-    return json({ error: 'That is not a square.' }, 400);
+    return refuse(400, 'That is not a square.');
   }
   if (promotion && !/^[qrbn]$/.test(promotion)) {
-    return json({ error: 'Unknown promotion piece.' }, 400);
+    return refuse(400, 'Unknown promotion piece.');
   }
 
   const chess = new Chess(game.fen);
@@ -263,7 +274,7 @@ Deno.serve(async (request) => {
   } catch {
     played = null;
   }
-  if (!played) return json({ error: 'That move is not legal.' }, 422);
+  if (!played) return refuse(422, 'That move is not legal.');
 
   const sans = [...game.sans, played.san];
   /* An increment can take a clock above its starting time (5+3 does exactly
@@ -290,7 +301,7 @@ Deno.serve(async (request) => {
     .maybeSingle<GameRow>();
 
   if (updateError || !updated) {
-    return json({ error: 'That move was already played.' }, 409);
+    return refuse(409, 'That move was already played.');
   }
 
   await broadcast('move', {

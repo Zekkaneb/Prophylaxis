@@ -580,57 +580,96 @@ export function useOnlineRoom(): OnlineRoomApi {
     [open],
   );
 
+  /** Puts a failed request on the board, where the player can act on it. */
+  const report = useCallback((message: string) => {
+    setState((current) => (current.error === message ? current : { ...current, error: message }));
+  }, []);
+
   /**
    * Asks the server to play this move.
    *
    * The board has already drawn it (that is what makes the piece land under
    * your finger), so a rejection is recovered by asking for the authoritative
    * game rather than by silently leaving two different positions on screen.
+   * A request that never arrives is reported the same way: the board cannot
+   * tell the difference between "the server said no" and "the server never
+   * heard it", and a move that silently goes nowhere is the worse of the two.
    */
-  const sendMove = useCallback((payload: PvpMovePayload) => {
-    const gameId = gameIdRef.current;
-    if (!syncConfigured || !supabase || !gameId) return;
+  const sendMove = useCallback(
+    (payload: PvpMovePayload) => {
+      const gameId = gameIdRef.current;
+      if (!syncConfigured || !supabase || !gameId) return;
 
-    void supabase.functions
-      .invoke('game-move', {
-        body: {
-          gameId,
-          action: 'move',
-          from: payload.move.from,
-          to: payload.move.to,
-          promotion: payload.move.promotion,
-        },
-      })
-      .then(async ({ error }) => {
-        if (!error) {
-          /* Accepted: whatever the last refusal said is no longer true. */
-          setState((current) => (current.error ? { ...current, error: null } : current));
-          return;
-        }
-        /* A missing deployment is not a rejected move; saying so is the only
-           thing that helps here, since no move will ever be accepted. */
-        if (isMissingFunction(error)) {
-          setState((current) => ({ ...current, error: GAME_SERVER_MISSING }));
-          return;
-        }
-        /* The function answers with its reason ("It is not your turn.", "Your
-           opponent has not joined yet."). Passing it through is what turns a
-           dead board into something the player can act on. */
-        const reason = await rejectionMessage(error);
-        setState((current) => ({
-          ...current,
-          error: reason ?? 'The server did not accept that move. Reloading the position…',
-        }));
-        /* The board drew the move before asking; the server does not have it,
-           so it comes back off rather than sitting there unconfirmed. */
+      /* The board drew the move before asking, so a move the game does not have
+         comes back off rather than sitting there unconfirmed. */
+      const rejected = (message: string, reason: string | null) => {
+        report(message);
         for (const handler of rejectHandlers.current) handler(reason);
         const channel = channelRef.current;
         if (channel) send(channel, { type: 'broadcast', event: 'state-request', payload: {} });
-      })
-      .catch(() => {
-        /* the room's connection state reports the outage */
-      });
-  }, []);
+      };
+
+      void supabase.functions
+        .invoke('game-move', {
+          body: {
+            gameId,
+            action: 'move',
+            from: payload.move.from,
+            to: payload.move.to,
+            promotion: payload.move.promotion,
+          },
+        })
+        .then(async ({ data, error }) => {
+          if (!error) {
+            /* Relay the accepted move over this player's own socket as well.
+               The function broadcasts it too, but that is a second hop, and
+               this is the hop that carried every move before the server became
+               the authority. The board applies a move only at the ply it
+               expects, so a duplicate is ignored; the numbers sent here are the
+               server's, never this board's. */
+            const snapshot = (data as { snapshot?: PvpSnapshot } | null)?.snapshot;
+            const channel = channelRef.current;
+            if (channel && snapshot) {
+              send(channel, {
+                type: 'broadcast',
+                event: 'move',
+                payload: {
+                  ...payload,
+                  fen: snapshot.fen,
+                  whiteTimeMs: snapshot.whiteTimeMs,
+                  blackTimeMs: snapshot.blackTimeMs,
+                  ply: snapshot.ply,
+                },
+              });
+            }
+            /* Accepted: whatever the last failure said is no longer true. */
+            setState((current) => (current.error ? { ...current, error: null } : current));
+            return;
+          }
+          /* A missing deployment is not a rejected move; saying so is the only
+             thing that helps, since no move will ever be accepted. */
+          if (isMissingFunction(error)) {
+            rejected(GAME_SERVER_MISSING, null);
+            return;
+          }
+          /* The function answers with its reason ("It is not your turn.").
+             Passing it through is what turns a dead board into something the
+             player can act on. */
+          const reason = await rejectionMessage(error);
+          rejected(reason ?? 'The server did not accept that move. Reloading the position…', reason);
+        })
+        /* The request never reached the function: offline, DNS, a proxy, CORS.
+           Nothing the server owns changed, so the board takes the move back and
+           says so. */
+        .catch(() =>
+          rejected(
+            'The move never reached the game server. Check the connection and try again.',
+            null,
+          ),
+        );
+    },
+    [report],
+  );
 
   const onMove = useCallback((handler: (payload: PvpMovePayload) => void) => {
     moveHandlers.current.add(handler);
@@ -646,21 +685,35 @@ export function useOnlineRoom(): OnlineRoomApi {
     };
   }, []);
 
-  const sendResign = useCallback((color: PlayColor) => {
-    const gameId = gameIdRef.current;
-    if (!syncConfigured || !supabase || !gameId) return;
-    void supabase.functions
-      .invoke('game-move', { body: { gameId, action: 'resign', color } })
-      .then(async ({ error }) => {
-        if (!error || isMissingFunction(error)) return;
-        const reason = await rejectionMessage(error);
-        setState((current) => ({
-          ...current,
-          error: reason ?? 'The server did not record the resignation.',
-        }));
-      })
-      .catch(() => {});
-  }, []);
+  const sendResign = useCallback(
+    (color: PlayColor) => {
+      const gameId = gameIdRef.current;
+      if (!syncConfigured || !supabase || !gameId) return;
+      void supabase.functions
+        .invoke('game-move', { body: { gameId, action: 'resign', color } })
+        .then(async ({ error }) => {
+          if (!error) {
+            /* The same relay the move path uses: the function broadcasts the
+               resignation, and this socket carried it before. A second copy is
+               ignored because the board has already ended. */
+            const channel = channelRef.current;
+            if (channel) send(channel, { type: 'broadcast', event: 'resign', payload: { color } });
+            return;
+          }
+          if (isMissingFunction(error)) {
+            report(GAME_SERVER_MISSING);
+            return;
+          }
+          report((await rejectionMessage(error)) ?? 'The server did not record the resignation.');
+        })
+        .catch(() =>
+          report(
+            'Your resignation never reached the game server. Check the connection, then resign again.',
+          ),
+        );
+    },
+    [report],
+  );
 
   const onResign = useCallback((handler: (color: PlayColor) => void) => {
     resignHandlers.current.add(handler);
@@ -669,21 +722,28 @@ export function useOnlineRoom(): OnlineRoomApi {
     };
   }, []);
 
-  const sendFlag = useCallback((color: PlayColor) => {
-    const gameId = gameIdRef.current;
-    if (!syncConfigured || !supabase || !gameId) return;
-    void supabase.functions
-      .invoke('game-move', { body: { gameId, action: 'flag', color } })
-      .then(async ({ error }) => {
-        if (!error || isMissingFunction(error)) return;
-        const reason = await rejectionMessage(error);
-        setState((current) => ({
-          ...current,
-          error: reason ?? 'The server did not record the clock.',
-        }));
-      })
-      .catch(() => {});
-  }, []);
+  const sendFlag = useCallback(
+    (color: PlayColor) => {
+      const gameId = gameIdRef.current;
+      if (!syncConfigured || !supabase || !gameId) return;
+      void supabase.functions
+        .invoke('game-move', { body: { gameId, action: 'flag', color } })
+        .then(async ({ error }) => {
+          if (!error) return;
+          if (isMissingFunction(error)) {
+            report(GAME_SERVER_MISSING);
+            return;
+          }
+          report((await rejectionMessage(error)) ?? 'The server did not record the clock.');
+        })
+        .catch(() =>
+          report(
+            'Your clock report never reached the game server, so the result is not settled yet.',
+          ),
+        );
+    },
+    [report],
+  );
 
   const provideSnapshot = useCallback((provider: (() => PvpSnapshot | null) | null) => {
     snapshotProvider.current = provider;
