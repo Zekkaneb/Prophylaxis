@@ -80,4 +80,9 @@ export interface PgnCourseRecord {
   chapters: CourseChapter[];
   /** Import-time problems that did not stop the import (truncated lines, …). */
   warnings: string[];
+  /**
+   * Compiled into the app rather than stored on this device (see
+   * `starterCourses.ts`). Everyone has these; they cannot be edited or deleted.
+   */
+  builtin?: boolean;
 }

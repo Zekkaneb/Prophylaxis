@@ -375,8 +375,9 @@ export default function App() {
                       Your repertoire <em>library.</em>
                     </h1>
                     <p className="subheading">
-                      Import a PGN study, pick the side you play, and every line becomes
-                      something to read, test and drill.
+                      Start with the included courses, or import a PGN study — pick the
+                      side you play and every line becomes something to read, test and
+                      drill.
                     </p>
                   </div>
                 </div>

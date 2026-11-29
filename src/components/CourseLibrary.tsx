@@ -451,33 +451,51 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
           const menuOpen = openMenu === entry.course_id;
           const coverOpen = openCover === entry.course_id;
           const piece = coverPieceFor(entry);
+          /* Included courses ship with the app: readable and drillable by
+             everyone, but with nothing here that writes to this device. */
+          const included = Boolean(entry.builtin);
           return (
             <article className="course-card" key={entry.course_id}>
-              <div className="course-card__cover-wrap" data-cover-picker>
-                <button
-                  type="button"
-                  className="course-card__cover"
-                  data-side={entry.repertoire_color}
-                  aria-label={`Change the cover piece for ${entry.title}`}
-                  aria-expanded={coverOpen}
-                  title="Change cover piece"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    setOpenCover(coverOpen ? null : entry.course_id);
-                  }}
-                >
-                  <img
-                    src={assetUrl(coverPieceImage(piece, entry.repertoire_color))}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="course-card__cover-edit" aria-hidden="true">
-                    ✎
-                  </span>
-                </button>
+              <div className="course-card__cover-wrap">
+                {included ? (
+                  <div
+                    className="course-card__cover is-included"
+                    data-side={entry.repertoire_color}
+                  >
+                    <img
+                      src={assetUrl(coverPieceImage(piece, entry.repertoire_color))}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="course-card__cover"
+                    data-side={entry.repertoire_color}
+                    aria-label={`Change the cover piece for ${entry.title}`}
+                    aria-expanded={coverOpen}
+                    title="Change cover piece"
+                    onClick={() => {
+                      setOpenMenu(null);
+                      setOpenCover(coverOpen ? null : entry.course_id);
+                    }}
+                    data-cover-picker
+                  >
+                    <img
+                      src={assetUrl(coverPieceImage(piece, entry.repertoire_color))}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="course-card__cover-edit" aria-hidden="true">
+                      ✎
+                    </span>
+                  </button>
+                )}
 
-                {coverOpen && (
+                {!included && coverOpen && (
                   <div
                     className="course-card__pieces"
                     data-side={entry.repertoire_color}
@@ -523,32 +541,35 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
                     >
                       {entry.title}
                     </button>
+                    {included ? <span className="course-card__tag">Included</span> : null}
                   </h3>
-                  <div className="course-card__tools">
-                    <button
-                      type="button"
-                      className="course-card__chip"
-                      data-side={entry.repertoire_color}
-                      title={`You study ${entry.repertoire_color === 'b' ? 'Black' : 'White'} — click to switch`}
-                      onClick={() =>
-                        void handleColorChange(entry, entry.repertoire_color === 'w' ? 'b' : 'w')
-                      }
-                    >
-                      {entry.repertoire_color === 'b' ? '♟ Black' : '♙ White'}
-                    </button>
-                    <button
-                      type="button"
-                      className="course-card__more"
-                      aria-label={`Actions for ${entry.title}`}
-                      aria-expanded={menuOpen}
-                      onClick={() => {
-                        setOpenCover(null);
-                        setOpenMenu(menuOpen ? null : entry.course_id);
-                      }}
-                    >
-                      ⋯
-                    </button>
-                  </div>
+                  {included ? null : (
+                    <div className="course-card__tools">
+                      <button
+                        type="button"
+                        className="course-card__chip"
+                        data-side={entry.repertoire_color}
+                        title={`You study ${entry.repertoire_color === 'b' ? 'Black' : 'White'} — click to switch`}
+                        onClick={() =>
+                          void handleColorChange(entry, entry.repertoire_color === 'w' ? 'b' : 'w')
+                        }
+                      >
+                        {entry.repertoire_color === 'b' ? '♟ Black' : '♙ White'}
+                      </button>
+                      <button
+                        type="button"
+                        className="course-card__more"
+                        aria-label={`Actions for ${entry.title}`}
+                        aria-expanded={menuOpen}
+                        onClick={() => {
+                          setOpenCover(null);
+                          setOpenMenu(menuOpen ? null : entry.course_id);
+                        }}
+                      >
+                        ⋯
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <p className="course-card__count">
@@ -601,7 +622,7 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
                 </div>
               </div>
 
-              {menuOpen && (
+              {menuOpen && !included && (
                 <div className="course-card__menu">
                   <button
                     type="button"

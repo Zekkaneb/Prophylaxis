@@ -375,6 +375,32 @@
   transform: translateY(-1px);
 }
 
+/* Included courses ship with the app: the cover is a picture, not a control. */
+.course-card__cover.is-included {
+  cursor: default;
+}
+
+.course-card__cover.is-included:hover {
+  transform: none;
+}
+
+/* Marks the courses that come with the app, so a new library has a floor. */
+.course-card__tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 .course-card__cover:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

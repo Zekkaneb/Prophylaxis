@@ -13,6 +13,7 @@ import { recordSyncedChange } from '../sync/outbox.ts';
 import type { CoverPiece } from './coverPiece.ts';
 import { orientationOfGames } from './orientation.ts';
 import type { CourseChapter, CoursePly, CourseVariation, PgnCourseRecord } from './types';
+import { STARTER_COURSES } from './starterCourses';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -183,17 +184,25 @@ function buildChapter(
   };
 }
 
+export interface ParseCourseOptions {
+  /** Fixed id, for compiled-in courses; uploaded files get a generated one. */
+  course_id?: string;
+  /** Overrides the title that would be taken from the PGN or the file name. */
+  title?: string;
+}
+
 /**
- * Parses and stores a PGN file.
+ * Parses a PGN into a course record without storing it.
  *
  * Throws only when nothing usable came out of the file — individual bad games
- * are reported in `warnings` on the saved course.
+ * are reported in `warnings` on the record.
  */
-export async function importCoursePgn(
+export function parseCoursePgn(
   pgnText: string,
   sourceName: string,
   repertoireColor: 'w' | 'b' = 'w',
-): Promise<PgnCourseRecord> {
+  options: ParseCourseOptions = {},
+): PgnCourseRecord {
   const text = pgnText.trim();
   if (!text) throw new Error('That file is empty — drop a PGN with at least one game.');
 
@@ -215,6 +224,7 @@ export async function importCoursePgn(
 
   const first = parsed.games[0].headers;
   const title =
+    options.title ||
     tag(first, 'StudyName') ||
     tag(first, 'Event') ||
     courseTitleFromFile(sourceName);
@@ -224,8 +234,8 @@ export async function importCoursePgn(
      files that carry no Orientation tag. */
   const declared = orientationOfGames(parsed.games);
 
-  const record: PgnCourseRecord = {
-    course_id: newId('course'),
+  return {
+    course_id: options.course_id ?? newId('course'),
     title,
     repertoire_color: declared ?? repertoireColor,
     source_name: sourceName || 'pasted PGN',
@@ -233,10 +243,59 @@ export async function importCoursePgn(
     chapters,
     warnings: warnings.slice(0, 25),
   };
+}
 
+/** Parses and stores a PGN file as this device's course. */
+export async function importCoursePgn(
+  pgnText: string,
+  sourceName: string,
+  repertoireColor: 'w' | 'b' = 'w',
+): Promise<PgnCourseRecord> {
+  const record = parseCoursePgn(pgnText, sourceName, repertoireColor);
   await db.pgn_courses.put(record);
   await recordSyncedChange('pgn_courses', record.course_id, false);
   return record;
+}
+
+/* ---------------------------- starter courses --------------------------- */
+
+/** Stamped before any import, so the included courses always read as oldest. */
+const STARTER_IMPORTED_AT = Date.UTC(2026, 0, 1);
+
+let starterCache: PgnCourseRecord[] | null = null;
+
+/**
+ * The courses compiled into the app: everyone has them, nobody owns them.
+ *
+ * They are parsed once, lazily, by the same importer an upload goes through, so
+ * a starter behaves exactly like an imported study everywhere it is read.
+ */
+export function starterCourses(): PgnCourseRecord[] {
+  if (starterCache) return starterCache;
+  const parsed: PgnCourseRecord[] = [];
+  for (const entry of STARTER_COURSES) {
+    try {
+      parsed.push({
+        ...parseCoursePgn(entry.pgn, entry.source_name, entry.repertoire_color, {
+          course_id: entry.course_id,
+          title: entry.title,
+        }),
+        imported_at: STARTER_IMPORTED_AT,
+        builtin: true,
+      });
+    } catch (cause) {
+      /* A broken starter is a bug in the bundle, not in the user's data: skip
+         it and keep the rest of the library usable. */
+      console.warn(`[courses] included course ${entry.course_id} did not parse`, cause);
+    }
+  }
+  starterCache = parsed;
+  return parsed;
+}
+
+/** True for the included courses, which cannot be edited or deleted. */
+export function isBuiltinCourse(courseId: string): boolean {
+  return starterCourses().some((course) => course.course_id === courseId);
 }
 
 /** Courses imported before the colour field existed read as White. */
@@ -244,14 +303,18 @@ function withColor(course: PgnCourseRecord): PgnCourseRecord {
   return course.repertoire_color ? course : { ...course, repertoire_color: 'w' };
 }
 
-/** Newest first. */
+/**
+ * The whole library: the included courses first (they are the starting point),
+ * then this device's imports, newest first.
+ */
 export async function listCourses(): Promise<PgnCourseRecord[]> {
   const rows = await db.pgn_courses.orderBy('imported_at').reverse().toArray();
-  return rows.map(withColor);
+  return [...starterCourses(), ...rows.map(withColor)];
 }
 
 /** Flip which side a course is written for; drills follow immediately. */
 export async function setCourseColor(courseId: string, color: 'w' | 'b'): Promise<void> {
+  if (isBuiltinCourse(courseId)) return;
   const course = await db.pgn_courses.get(courseId);
   if (!course) return;
   await db.pgn_courses.put({ ...course, repertoire_color: color });
@@ -266,6 +329,7 @@ export async function setCourseCoverPiece(
   courseId: string,
   piece: CoverPiece | null,
 ): Promise<void> {
+  if (isBuiltinCourse(courseId)) return;
   const course = await db.pgn_courses.get(courseId);
   if (!course) return;
   const next: PgnCourseRecord = { ...course };
@@ -551,6 +615,8 @@ export async function recordDrill(
 }
 
 export async function deleteCourse(courseId: string): Promise<void> {
+  /* Included courses are not this device's to delete. */
+  if (isBuiltinCourse(courseId)) return;
   await db.pgn_courses.delete(courseId);
   await recordSyncedChange('pgn_courses', courseId, true);
 }
