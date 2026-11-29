@@ -292,6 +292,37 @@
   opacity: 0.85;
 }
 
+/* One block per ECO volume: the heading is the shelf label, the grid below it
+   the courses filed there. */
+.courses__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.courses__group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.courses__group-title {
+  margin: 0;
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.courses__group-count {
+  font-size: var(--type-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .courses__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr));
@@ -382,6 +413,37 @@
 
 .course-card__cover.is-included:hover {
   transform: none;
+}
+
+/* The course's ECO code, on the card's own container: the classification the
+   library is shelved by, visible without opening the course. */
+.course-card__eco {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.6rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Credit for the study's author, under the title rather than beside it: it is
+   attribution, not a second name for the course. */
+.course-card__author {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Marks the courses that come with the app, so a new library has a floor. */

@@ -81,6 +81,13 @@ export interface PgnCourseRecord {
   /** Import-time problems that did not stop the import (truncated lines, …). */
   warnings: string[];
   /**
+   * ECO code of the line most of the chapters play, e.g. `C92`. Absent when
+   * neither the headers nor the first moves identify an opening.
+   */
+  eco?: string;
+  /** Who wrote the study (`Annotator`), shown as credit under the title. */
+  author?: string;
+  /**
    * Compiled into the app rather than stored on this device (see
    * `starterCourses.ts`). Everyone has these; they cannot be edited or deleted.
    */

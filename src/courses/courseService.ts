@@ -11,6 +11,7 @@ import { countNodes, mainline, parsePgn, type PgnNode } from '../pgn/index.ts';
 import { db } from '../db';
 import { recordSyncedChange } from '../sync/outbox.ts';
 import type { CoverPiece } from './coverPiece.ts';
+import { openingTag } from './openingTag.ts';
 import { orientationOfGames } from './orientation.ts';
 import type { CourseChapter, CoursePly, CourseVariation, PgnCourseRecord } from './types';
 import { STARTER_COURSES } from './starterCourses';
@@ -198,6 +199,63 @@ function buildChapter(
   };
 }
 
+/* --------------------------- course identity ---------------------------- */
+
+/**
+ * The course's ECO code: the one most of its chapters are classified as, in
+ * the order they appear. A study branches — a Ruy Lopez course holds C60 to
+ * C99 — so the label is the line the course is mostly about, not a per-chapter
+ * fact (each chapter keeps its own code on the course page).
+ */
+export function courseEco(chapters: CourseChapter[]): string | undefined {
+  const counts = new Map<string, number>();
+  for (const chapter of chapters) {
+    const tag = openingTag(chapter);
+    if (!tag) continue;
+    counts.set(tag.eco, (counts.get(tag.eco) ?? 0) + 1);
+  }
+  let best: string | undefined;
+  let bestCount = 0;
+  for (const [eco, count] of counts) {
+    if (count > bestCount) {
+      best = eco;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+/** `https://lichess.org/@/Mr_Penings` → `Mr_Penings`; anything else as written. */
+function authorName(value: string): string {
+  return value
+    .trim()
+    .replace(/^https?:\/\/(?:www\.)?lichess\.org\/@\//i, '')
+    .replace(/^@/, '')
+    .trim();
+}
+
+/**
+ * Who to credit for the study, from the `Annotator` tag Lichess writes on each
+ * chapter. The most frequent name leads; co-authors are counted, not dropped.
+ */
+export function courseAuthor(chapters: CourseChapter[]): string | undefined {
+  const counts = new Map<string, number>();
+  for (const chapter of chapters) {
+    const name = authorName(chapter.headers.Annotator ?? '');
+    if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  let best: string | undefined;
+  let bestCount = 0;
+  for (const [name, count] of counts) {
+    if (count > bestCount) {
+      best = name;
+      bestCount = count;
+    }
+  }
+  if (!best) return undefined;
+  return counts.size > 1 ? `${best} +${counts.size - 1}` : best;
+}
+
 export interface ParseCourseOptions {
   /** Fixed id, for compiled-in courses; uploaded files get a generated one. */
   course_id?: string;
@@ -248,6 +306,9 @@ export function parseCoursePgn(
      files that carry no Orientation tag. */
   const declared = orientationOfGames(parsed.games);
 
+  const eco = courseEco(chapters);
+  const author = courseAuthor(chapters);
+
   return {
     course_id: options.course_id ?? newId('course'),
     title,
@@ -256,6 +317,8 @@ export function parseCoursePgn(
     imported_at: Date.now(),
     chapters,
     warnings: warnings.slice(0, 25),
+    ...(eco ? { eco } : {}),
+    ...(author ? { author } : {}),
   };
 }
 

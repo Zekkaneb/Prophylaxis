@@ -64,6 +64,18 @@ finishes development before resolving the centre.} *`;
 
 const MAX_FILES = 6;
 
+/* The five ECO volumes, in the order the classification lists them. A course is
+   filed under the volume of its code, so the library reads like an opening
+   book rather than in import order. */
+const ECO_ORDER = ['A', 'B', 'C', 'D', 'E'] as const;
+const ECO_VOLUMES: Record<string, string> = {
+  A: 'Flank openings',
+  B: 'Semi-open games',
+  C: 'Open games',
+  D: 'Closed games',
+  E: 'Indian defences',
+};
+
 interface CourseProgress {
   chapters: number;
   learned: number;
@@ -277,106 +289,33 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
     });
   }, [courses, deferredQuery, scope]);
 
+  /* Grouped by ECO volume, then ordered by code; anything the importer could
+     not classify falls to the end instead of heading the list. */
+  const groups = useMemo(() => {
+    const byVolume = new Map<string, PgnCourseRecord[]>();
+    for (const entry of visible) {
+      const letter = entry.eco?.charAt(0).toUpperCase() ?? '';
+      const key = (ECO_ORDER as readonly string[]).includes(letter) ? letter : 'other';
+      const bucket = byVolume.get(key);
+      if (bucket) bucket.push(entry);
+      else byVolume.set(key, [entry]);
+    }
+    const rank = (key: string) =>
+      key === 'other' ? ECO_ORDER.length : ECO_ORDER.indexOf(key as (typeof ECO_ORDER)[number]);
+    return [...byVolume.entries()]
+      .map(([key, entries]) => ({
+        key,
+        label: key === 'other' ? 'Other openings' : `${key} · ${ECO_VOLUMES[key]}`,
+        entries: [...entries].sort(
+          (a, b) =>
+            (a.eco ?? 'Z99').localeCompare(b.eco ?? 'Z99') || a.title.localeCompare(b.title),
+        ),
+      }))
+      .sort((a, b) => rank(a.key) - rank(b.key));
+  }, [visible]);
+
   return (
     <section className="courses" aria-label="PGN courses">
-      <div
-        className={`courses__drop${dragging ? ' is-dragging' : ''}${busy ? ' is-busy' : ''}`}
-        aria-busy={busy}
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          void handleFiles(Array.from(event.dataTransfer.files));
-        }}
-      >
-        {busy ? (
-          <span className="courses__spinner" aria-hidden="true" />
-        ) : (
-          <span className="courses__drop-icon" aria-hidden="true">
-            ⇪
-          </span>
-        )}
-        <div className="courses__drop-text">
-          <strong role="status" aria-live="polite">
-            {busy ? 'Reading your PGN…' : 'Drop a PGN course here'}
-          </strong>
-          <p>
-            Every game in the file becomes a chapter. Parsed locally, stored on this
-            device — nothing is uploaded.
-          </p>
-        </div>
-        <div className="courses__drop-side">
-          <span
-            className="courses__side-label"
-            id="import-side-label"
-            title="Used when the PGN has no Orientation tag — a study that declares one keeps the side it was written for"
-          >
-            I play
-          </span>
-          <div className="courses__side-switch" role="group" aria-labelledby="import-side-label">
-            {(['w', 'b'] as const).map((side) => (
-              <button
-                key={side}
-                type="button"
-                className={`courses__side-btn${importColor === side ? ' is-active' : ''}`}
-                data-side={side}
-                aria-pressed={importColor === side}
-                onClick={() => setImportColor(side)}
-              >
-                {side === 'w' ? 'White' : 'Black'}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="courses__drop-actions">
-          <button
-            type="button"
-            className="primary-btn"
-            onClick={() => fileInput.current?.click()}
-            disabled={busy}
-          >
-            Choose file…
-          </button>
-          <button
-            type="button"
-            className="secondary-btn"
-            disabled={busy}
-            onClick={() =>
-              void handleFiles([
-                new File([SAMPLE_PGN], 'sample-study.pgn', {
-                  type: 'application/x-chess-pgn',
-                }),
-              ])
-            }
-          >
-            Load sample
-          </button>
-        </div>
-        <input
-          ref={fileInput}
-          type="file"
-          accept=".pgn,application/x-chess-pgn,text/plain"
-          multiple
-          hidden
-          onChange={(event) => {
-            const files = Array.from(event.target.files ?? []);
-            event.target.value = '';
-            void handleFiles(files);
-          }}
-        />
-      </div>
-
-      {error && (
-        <p className="courses__alert" role="alert">
-          {error}
-        </p>
-      )}
-
       <div className="courses__head">
         <h2>Library</h2>
 
@@ -431,8 +370,17 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
         </div>
       )}
 
-      <div className="courses__grid">
-        {visible.map((entry) => {
+      {groups.map((group) => (
+        <section className="courses__group" key={group.key} aria-label={group.label}>
+          <div className="courses__group-head">
+            <h3 className="courses__group-title">{group.label}</h3>
+            <span className="courses__group-count">
+              {group.entries.length} course{group.entries.length === 1 ? '' : 's'}
+            </span>
+          </div>
+
+          <div className="courses__grid">
+            {group.entries.map((entry) => {
           const stats = cardProgress.get(entry.course_id) ?? {
             chapters: entry.chapters.length,
             learned: 0,
@@ -541,6 +489,11 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
                     >
                       {entry.title}
                     </button>
+                    {entry.eco ? (
+                      <span className="course-card__eco" title={`ECO ${entry.eco}`}>
+                        {entry.eco}
+                      </span>
+                    ) : null}
                     {included ? <span className="course-card__tag">Included</span> : null}
                   </h3>
                   {included ? null : (
@@ -571,6 +524,12 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
                     </div>
                   )}
                 </div>
+
+                {entry.author ? (
+                  <p className="course-card__author" title={`Study by ${entry.author}`}>
+                    by {entry.author}
+                  </p>
+                ) : null}
 
                 <p className="course-card__count">
                   {stats.learned} of {stats.chapters} chapter{stats.chapters === 1 ? '' : 's'}{' '}
@@ -638,8 +597,108 @@ function CourseLibrary({ query = '', onClearSearch, onStudy, onNotify }: CourseL
               )}
             </article>
           );
-        })}
+            })}
+          </div>
+        </section>
+      ))}
+
+      <div
+        className={`courses__drop${dragging ? ' is-dragging' : ''}${busy ? ' is-busy' : ''}`}
+        aria-busy={busy}
+        onDragOver={(event) => {
+          event.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(event) => {
+          event.preventDefault();
+          setDragging(false);
+          void handleFiles(Array.from(event.dataTransfer.files));
+        }}
+      >
+        {busy ? (
+          <span className="courses__spinner" aria-hidden="true" />
+        ) : (
+          <span className="courses__drop-icon" aria-hidden="true">
+            ⇪
+          </span>
+        )}
+        <div className="courses__drop-text">
+          <strong role="status" aria-live="polite">
+            {busy ? 'Reading your PGN…' : 'Drop a PGN course here'}
+          </strong>
+          <p>
+            Every game in the file becomes a chapter. Parsed locally, stored on this
+            device — nothing is uploaded.
+          </p>
+        </div>
+        <div className="courses__drop-side">
+          <span
+            className="courses__side-label"
+            id="import-side-label"
+            title="Used when the PGN has no Orientation tag — a study that declares one keeps the side it was written for"
+          >
+            I play
+          </span>
+          <div className="courses__side-switch" role="group" aria-labelledby="import-side-label">
+            {(['w', 'b'] as const).map((side) => (
+              <button
+                key={side}
+                type="button"
+                className={`courses__side-btn${importColor === side ? ' is-active' : ''}`}
+                data-side={side}
+                aria-pressed={importColor === side}
+                onClick={() => setImportColor(side)}
+              >
+                {side === 'w' ? 'White' : 'Black'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="courses__drop-actions">
+          <button
+            type="button"
+            className="primary-btn"
+            onClick={() => fileInput.current?.click()}
+            disabled={busy}
+          >
+            Choose file…
+          </button>
+          <button
+            type="button"
+            className="secondary-btn"
+            disabled={busy}
+            onClick={() =>
+              void handleFiles([
+                new File([SAMPLE_PGN], 'sample-study.pgn', {
+                  type: 'application/x-chess-pgn',
+                }),
+              ])
+            }
+          >
+            Load sample
+          </button>
+        </div>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".pgn,application/x-chess-pgn,text/plain"
+          multiple
+          hidden
+          onChange={(event) => {
+            const files = Array.from(event.target.files ?? []);
+            event.target.value = '';
+            void handleFiles(files);
+          }}
+        />
       </div>
+
+      {error && (
+        <p className="courses__alert" role="alert">
+          {error}
+        </p>
+      )}
 
       <ActionSheet
         open={Boolean(pendingDelete)}
