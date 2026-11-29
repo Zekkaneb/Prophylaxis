@@ -254,6 +254,12 @@ export function CurrentGameView({
   const playerAdvantage = browser.material * (session.playerColor === 'w' ? 1 : -1);
 
   const finished = session.status === 'finished' && session.result !== null;
+  /* The result card greets the player once; dismissing it leaves the finished
+     board, the move list and the clock, which is where a game is looked over. */
+  const [endDismissed, setEndDismissed] = useState(false);
+  useEffect(() => {
+    if (!finished) setEndDismissed(false);
+  }, [finished]);
   /* Play time, not wall-clock time since the first move: leaving a game
      overnight must not print "47h 27m" on the result card. Older sessions
      without the measurement fall back to the old behaviour. */
@@ -667,6 +673,20 @@ export function CurrentGameView({
                   {premoves.length > 1 ? 'Clear premoves' : 'Clear premove'}
                 </button>
               ) : null}
+              {finished && session.savedGameId ? (
+                <button
+                  type="button"
+                  className="play-action play-action--review"
+                  onClick={() => onReview(session.savedGameId as string)}
+                >
+                  Send to Game Review
+                </button>
+              ) : null}
+              {finished ? (
+                <button type="button" className="play-action" onClick={onHistory}>
+                  Game History
+                </button>
+              ) : null}
               <button type="button" className="play-action" onClick={onNewGame}>
                 New game
               </button>
@@ -708,7 +728,7 @@ export function CurrentGameView({
         </PlayOverlay>
       ) : null}
 
-      {finished && session.result ? (
+      {finished && session.result && !endDismissed ? (
         <PlayOverlay>
         <div className="play-end" role="dialog" aria-modal="true" aria-labelledby="play-end-title">
           <div className="play-end__card">
@@ -738,18 +758,25 @@ export function CurrentGameView({
               </p>
             )}
             <div className="play-modal__actions">
-              <button type="button" className="primary-btn" onClick={onRematch}>
-                Rematch
-              </button>
               {session.savedGameId ? (
                 <button
                   type="button"
-                  className="secondary-btn"
+                  className="primary-btn"
                   onClick={() => onReview(session.savedGameId as string)}
                 >
-                  Review game
+                  Send to Game Review
                 </button>
               ) : null}
+              <button type="button" className="secondary-btn" onClick={onRematch}>
+                Rematch
+              </button>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setEndDismissed(true)}
+              >
+                Look at the game
+              </button>
               <button type="button" className="secondary-btn" onClick={onHistory}>
                 Game History
               </button>

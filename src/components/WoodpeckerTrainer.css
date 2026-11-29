@@ -1048,3 +1048,26 @@
 .wp-loading {
   padding: 18px 2px;
 }
+
+/* ------------------------------ cycle review ------------------------------ */
+
+/* A redo link inside the previous-cycles table: small, quiet, and only there
+   for cycles that actually stored their missed puzzles. */
+.wp-history__redo {
+  padding: 1px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--soft);
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.wp-history__redo:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}

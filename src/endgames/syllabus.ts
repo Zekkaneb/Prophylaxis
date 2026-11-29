@@ -25,11 +25,35 @@ export interface SparringSetup {
 
 export type ModuleMode = 'puzzles' | 'sparring';
 
+/**
+ * The force the solver must hold for a module to be on topic.
+ *
+ * Theme tags alone are not enough: `rookEndgame` also covers rook-and-pawn
+ * endings, and a rook and a pawn is not a two-rook ladder. When a module sets
+ * `material`, the solver's own pieces are counted from the FEN, so "two-rook
+ * ladder" only ever serves positions with two rooks on the board.
+ */
+export type ModuleMaterial =
+  | 'two-rooks'
+  | 'queen-and-rook'
+  | 'queen-or-rook'
+  | 'queen'
+  | 'rook';
+
 export interface ModuleDef {
   id: string;
   name: string;
   concept: string;
+  /**
+   * Lichess theme tags, any of which qualifies — narrowed further by
+   * `material` and by `fallback` when the pool is thin. An empty list means the
+   * material check alone defines the topic.
+   */
   themes: string[];
+  /** Position filter, applied on top of the tags. */
+  material?: ModuleMaterial;
+  /** Still-on-topic themes used only when the primary ones cannot fill a module. */
+  fallback?: string[];
   mode?: ModuleMode;
   sparring?: SparringSetup;
 }
@@ -83,19 +107,31 @@ export const SYLLABUS: TierDef[] = [
         id: 'staircase',
         name: 'The Staircase (two-rook ladder)',
         concept: 'Two rooks win by cutting off ranks — check, drop back, repeat until the edge.',
-        themes: ['rookEndgame'],
+        /* A mate, with two rooks on the solver's side. Both halves matter: the
+           mate tag says the puzzle is forced, the material says it is a
+           ladder rather than a rook-and-pawn squeeze. */
+        themes: ['mateIn1', 'mateIn2', 'mateIn3', 'mateIn4'],
+        material: 'two-rooks',
+        fallback: ['mateIn5', 'mateIn6'],
       },
       {
         id: 'the-box',
         name: 'The Box (queen and rook mates)',
         concept: 'Shrink the box one rank at a time; the lone king is mated on the rim.',
-        themes: ['queenEndgame', 'rookEndgame'],
+        themes: ['mateIn1', 'mateIn2', 'mateIn3', 'mateIn4'],
+        material: 'queen-or-rook',
+        /* Thin at low bands: widen to the same force's endgames, which are the
+           same box-shrinking technique without the forced mate. */
+        fallback: ['queenEndgame', 'rookEndgame'],
       },
       {
         id: 'stalemate-awareness',
-        name: 'Stalemate awareness',
-        concept: 'Leave the defender a legal move when you are winning — and hunt for stalemate when you are not.',
-        themes: ['quietMove', 'defensiveMove', 'zugzwang'],
+        name: 'Stalemate & zugzwang',
+        concept: 'Leave the defender a legal move when you are winning — and hunt for stalemate, or zugzwang, when you are not.',
+        /* Exactly these two tags. Nothing in the pool carries `stalemate`, so
+           the module is named for both topics rather than borrowing quiet-move
+           or defensive-move puzzles, which are not about stalemate at all. */
+        themes: ['stalemate', 'zugzwang'],
       },
     ],
   },

@@ -158,8 +158,10 @@
 /* Theme + accent controls ------------------------------------------------ */
 
 .settings__segmented {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Five grounds no longer divide evenly into three columns: flex lets the
+     second row's two tiles share the width instead of leaving a hole. */
+  display: flex;
+  flex-wrap: wrap;
   gap: 3px;
   padding: 3px;
   border: 1px solid var(--line-soft);
@@ -168,6 +170,7 @@
 }
 
 .settings__segment {
+  flex: 1 1 28%;
   border: 0;
   border-radius: 11px;
   padding: 9px 6px;
@@ -204,8 +207,8 @@
   align-items: center;
 }
 
-/* Eight named accents plus the house gold make a clean three-by-three wall;
-   a two-column grid left the ninth tile hanging across the full panel. */
+/* Eighteen accents (house gold, the originals, and the warm/teal/berry/metal
+   additions) divide evenly into three columns at any width. */
 .settings__accent-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

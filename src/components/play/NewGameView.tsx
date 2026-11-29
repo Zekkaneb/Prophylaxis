@@ -68,6 +68,12 @@ const COLOR_OPTIONS: Array<{ id: ColorChoice; label: string }> = [
 export type HubTab = 'online' | 'bot' | 'friend';
 
 export interface NewGameViewProps {
+  /**
+   * Which of the three ways to play is open. Owned by the section, not by this
+   * view: the same choice is the top tab strip above it now, so the two must
+   * never disagree.
+   */
+  tab: HubTab;
   hasLiveGame: boolean;
   resumable: ActiveGameRecord | null;
   resumeError: string | null;
@@ -107,6 +113,7 @@ export interface NewGameViewProps {
  * choices and the button that begins the game.
  */
 export function NewGameView({
+  tab,
   hasLiveGame,
   resumable,
   resumeError,
@@ -117,7 +124,6 @@ export function NewGameView({
   onOpenOnline,
   onOpenFriend,
 }: NewGameViewProps) {
-  const [tab, setTab] = useState<HubTab>('online');
   /* One shelf is open at a time, like a bot menu rather than a filter. */
   const [openCategory, setOpenCategory] = useState<string | null>(
     PERSONALITY_OPPONENTS[0]?.category ?? null,
@@ -267,12 +273,6 @@ export function NewGameView({
     window.scrollTo({ top: 0 });
   }
 
-  const tabs: Array<{ id: HubTab; label: string; hint: string }> = [
-    { id: 'online', label: 'Play Online', hint: 'Quick pair' },
-    { id: 'bot', label: 'Play a Bot', hint: 'Personalities' },
-    { id: 'friend', label: 'Play a Friend', hint: 'Room code' },
-  ];
-
   const colourPicker = (value: ColorChoice, onChange: (next: ColorChoice) => void) => (
     <div className="play-segment play-segment--compact" role="group" aria-label="Your colour">
       {COLOR_OPTIONS.map((option) => (
@@ -363,22 +363,6 @@ export function NewGameView({
 
   return (
     <div className="play-hub">
-      <div className="play-hub__tabs" role="tablist" aria-label="How to play">
-        {tabs.map((entry) => (
-          <button
-            key={entry.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === entry.id}
-            className={`play-hub__tab${tab === entry.id ? ' is-active' : ''}`}
-            onClick={() => setTab(entry.id)}
-          >
-            <strong>{entry.label}</strong>
-            <span>{entry.hint}</span>
-          </button>
-        ))}
-      </div>
-
       <section className="play-hub__setup" aria-label="Game setup">
         {resumable ? (
           <div className="play-resume play-resume--tight" role="status">

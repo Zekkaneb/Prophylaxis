@@ -32,12 +32,20 @@
   flex: none;
 }
 
-.dash-ring svg {
+/* The progress ring starts at twelve o'clock, so it is turned a quarter. The
+   flame lives in the same corner but must stand upright, so it is excluded. */
+.dash-ring svg:not(.streak-flame) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   transform: rotate(-90deg);
+}
+
+.dash-flame .streak-flame {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 .dash-ring__track,
@@ -120,15 +128,15 @@
 .dash-goals {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 
 .dash-goals__head {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
 }
 
 .dash-goals__title {
@@ -145,10 +153,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The week is its own column, so the strip reads ring → today → week instead of
+   trailing a long empty line behind the goals. */
+.dash-week-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  justify-self: end;
+}
+
 .dash-goals__list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 8px 22px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -189,8 +207,7 @@
 .dash-week {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
-  margin-top: 3px;
+  gap: 9px;
 }
 
 .dash-week__day {
@@ -202,8 +219,8 @@
 }
 
 .dash-week__dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: transparent;
@@ -220,7 +237,7 @@
 }
 
 .dash-week__letter {
-  font-size: 7.5px;
+  font-size: 8.5px;
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -585,6 +602,11 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 
+  .dash-week-block {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .dash-pills {
     grid-column: 1 / -1;
     justify-content: flex-start;
@@ -604,6 +626,10 @@
 
   .dash-ring {
     justify-self: center;
+  }
+
+  .dash-week-block {
+    justify-self: start;
   }
 
   .dash-cta {
@@ -645,5 +671,264 @@
 
   .dash-ring__fill {
     transition: none;
+  }
+}
+
+/* -------------------------------- streak fire ----------------------------- */
+
+/* The flame rides the corner of the ring, so it sits beside the streak count
+   rather than adding a column to the strip. */
+.dash-flame {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+  color: var(--line-strong);
+  pointer-events: none;
+}
+
+/* Lit: the accent warms the chip and the flame starts to move. */
+.dash-flame.is-lit {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 0 20px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.streak-flame__body,
+.streak-flame__core {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+}
+
+.streak-flame__body {
+  opacity: 0.92;
+}
+
+.streak-flame__core {
+  opacity: 0.42;
+}
+
+/* Cold: a flat grey outline, no motion — the habit is there, unlit. */
+.streak-flame.is-cold .streak-flame__body {
+  opacity: 0.55;
+}
+
+.streak-flame.is-lit .streak-flame__body {
+  animation: streak-flame-lick 1.7s var(--ease) infinite;
+}
+
+.streak-flame.is-lit .streak-flame__core {
+  opacity: 0.8;
+  animation: streak-flame-core 1.05s var(--ease) infinite;
+}
+
+@keyframes streak-flame-lick {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  35% {
+    transform: scale(1.03, 1.09) translateY(-1px);
+  }
+  70% {
+    transform: scale(0.98, 0.97) translateY(0);
+  }
+}
+
+@keyframes streak-flame-core {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(0.88, 1.14);
+    opacity: 0.5;
+  }
+}
+
+/* ------------------------------ ignition overlay -------------------------- */
+
+/* A lamp in the middle of the screen: the flame catches, the count settles over
+   it, then the whole veil fades. Nothing behind it is interactive until it is
+   gone, and it removes itself even if the player ignores it. */
+.streak-ignite {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 2px;
+  padding: 24px;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 44%, rgb(0 0 0 / 38%), rgb(0 0 0 / 74%));
+  color: var(--text);
+  cursor: pointer;
+  animation: streak-ignite-veil 3.4s var(--ease) both;
+}
+
+.streak-ignite__glow {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(72vmin, 420px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 60%, transparent),
+    color-mix(in srgb, var(--accent) 18%, transparent) 45%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  animation: streak-ignite-glow 3.4s ease-out both;
+  pointer-events: none;
+}
+
+.streak-ignite__spark {
+  position: relative;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--accent) 70%, transparent));
+  animation: streak-ignite-flame 3.4s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+}
+
+.streak-ignite__count {
+  position: relative;
+  grid-row: 3;
+  margin-top: 4px;
+  font-size: clamp(48px, 9vw, 76px);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  animation: streak-ignite-text 3.4s var(--ease) both;
+}
+
+.streak-ignite__label {
+  position: relative;
+  grid-row: 4;
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: streak-ignite-text 3.4s var(--ease) both;
+}
+
+.streak-ignite__hint {
+  position: relative;
+  grid-row: 5;
+  margin-top: 12px;
+  max-width: 26ch;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  animation: streak-ignite-text 3.4s var(--ease) both;
+}
+
+@keyframes streak-ignite-veil {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes streak-ignite-glow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  60% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes streak-ignite-flame {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translateY(14px);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.08) translateY(0);
+  }
+  30% {
+    transform: scale(0.96);
+  }
+  42% {
+    transform: scale(1.02);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94) translateY(-8px);
+  }
+}
+
+@keyframes streak-ignite-text {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  26%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* The fire is motion; with motion unwelcome it is simply not shown. */
+@media (prefers-reduced-motion: reduce) {
+  .streak-ignite,
+  .streak-flame.is-lit .streak-flame__body,
+  .streak-flame.is-lit .streak-flame__core {
+    animation: none;
+  }
+
+  .streak-ignite {
+    display: none;
   }
 }

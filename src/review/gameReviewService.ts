@@ -8,6 +8,7 @@ import {
 } from '../db';
 import { isMoveClassification, type MoveClassification } from '../config/moveClassifications';
 import { recordSyncedChange } from '../sync/outbox.ts';
+import { recordActivity } from '../activity/activity.ts';
 import type { EngineEvaluation } from '../engine/useStockfish';
 import { sampleLessons } from '../lessons/sampleLessons';
 import { mainline, parsePgn as parsePgnText } from '../pgn';
@@ -1156,6 +1157,8 @@ export async function analyzeGame(
 
   await db.saved_reviews.put(review);
   await recordSyncedChange('saved_reviews', review.game_id, false);
+  /* The review is finished once it is stored: it counts for the day. */
+  await recordActivity('review', `${review.white_player} – ${review.black_player}`);
 
   return { review, summary };
 }

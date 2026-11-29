@@ -1,5 +1,6 @@
 import { db } from '../db.ts';
 import { recordSyncedChange } from '../sync/outbox.ts';
+import { recordActivity } from '../activity/activity.ts';
 import { STANDARD_START_FEN } from './pgn.ts';
 import type { ActiveGameRecord, PlayedGameRecord } from './types.ts';
 
@@ -28,6 +29,8 @@ function enqueue<T>(task: () => Promise<T>): Promise<T> {
 export async function savePlayedGame(record: PlayedGameRecord): Promise<void> {
   await enqueue(() => db.played_games.put(record));
   await recordSyncedChange('played_games', record.game_id, false);
+  /* A finished game is a completed session, whatever the result. */
+  await recordActivity('game');
 }
 
 export async function listPlayedGames(limit = 100): Promise<PlayedGameRecord[]> {
@@ -58,6 +61,7 @@ export async function finalizePlayedGame(record: PlayedGameRecord): Promise<void
     });
   });
   await recordSyncedChange('played_games', record.game_id, false);
+  await recordActivity('game');
   /* The live game is gone once it is archived, and the other devices need to
      hear that or they keep offering to resume it. */
   await recordSyncedChange('active_game', record.game_id, true);

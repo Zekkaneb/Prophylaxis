@@ -6,13 +6,13 @@
  * palettes, so those defaults collide with most of them — pale grey letters on
  * alabaster, cream on sage, and so on.
  *
- * The classic relationship is kept where it is readable: the file letters on a
- * light square start as the dark square's colour, and the rank numbers on a
- * dark square start as the light one. Each is then pushed toward whichever of
- * black or white that square can actually contrast with, as far as needed to
- * reach `MIN_CONTRAST`. That matters for mid-tone palettes (alabaster, sage,
- * ice), whose "dark" squares are light enough that white text could never
- * clear the floor.
+ * The classic relationship is kept: the file letters and rank numbers are
+ * painted in the opposite square's colour — dark glyphs on a light square, light
+ * glyphs on a dark one — exactly as a printed board's labels sit on the square
+ * they name. Each is only pushed toward whichever of black or white that square
+ * can actually contrast with when the opposite colour would be illegible. That
+ * matters for mid-tone palettes (alabaster, sage, ice), whose "dark" squares are
+ * light enough that no glyph of the other square's colour could be read.
  */
 
 export interface NotationPalette {
@@ -29,8 +29,17 @@ export interface NotationColours {
 
 type Rgb = [number, number, number];
 
-/** WCAG contrast floor for small text. */
-const MIN_CONTRAST = 4.5;
+/**
+ * Contrast floor for the coordinate glyphs.
+ *
+ * These are 13px labels, but they are decoration rather than text to read: the
+ * board itself says which square a piece is on. 3:1 is the WCAG floor for
+ * graphical objects (1.4.11), and it is deliberately lower than the 4.5:1 text
+ * floor so the opposite-colour pairing survives on palettes whose squares
+ * contrast just under it — walnut's own pair is 4.26:1, and nudging the labels
+ * away from it there defeats the whole point.
+ */
+const MIN_CONTRAST = 3;
 const STEPS = 10;
 
 function parseHex(hex: string): Rgb | null {

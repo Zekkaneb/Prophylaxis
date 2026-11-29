@@ -1,0 +1,122 @@
+[Event "🏹 The Trompowsky Attack 🏹: Introduction"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "Introduction"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/sxTRFfhq"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "13:18:16"]
+[Orientation "white"]
+
+1. d4 Nf6 { Black invites White to enter the expanse of Indian Defences or possibly the Grünfeld Defence. } 2. Bg5 { The Trompowsky Attack is an aggressive opening that prevents Black from trying any form of the Indian. It is one of the less analyzed queen's pawn openings so it can lead to tricky off-the-book play.
+White aims to trade off their dark-squared bishop for one of Black's best kingside defenders, the f6 knight. } *
+
+
+[Event "🏹 The Trompowsky Attack 🏹: 2... Ne4 — Main Line"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "2... Ne4 — Main Line"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/Fyq5snqz"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "14:33:38"]
+[Orientation "white"]
+
+1. d4 Nf6 2. Bg5 Ne4 { The most popular move, attacking the g5 bishop.
+White has 3 main options here: Bf4, Bh4, h4. } { [%cal Gg5f4,Gh2h4,Gg5h4] } 3. Bf4 (3. Bh4 { Edge Variation. } 3... g5 4. Bg3 Bg7 5. e3 Nxg3 6. hxg3 c5 7. c3 d5 8. dxc5 O-O { White has a semi-open h-file, but their pawn structure is ugly and the king may have a hard time finding safety. }) (3. h4 { Raptor Variation. } { [%cal Gh4g5] } 3... c5 (3... Nxg5 4. hxg5 { Black has wasted 3 moves moving the knight and now it's gone. }) 4. dxc5 Na6 5. Bf4 Naxc5 6. f3 Ne6 7. Bh2 Qa5+ 8. c3 Nf6) 3... d5 (3... c5 4. d5 Qb6 { [%cal Rb6b2] } 5. Nf3 Qxb2 6. Be5 { [%cal Re5b2] } 6... Qb4+ 7. c3 Qa5 { An improved Trompowsky-Vaganian Gambit that allows White to keep the bishop pair but shatters their queenside pawn structure. } { [%csl Ya2,Yd5,Yc3][%cal Ra5e1] }) 4. Nd2 (4. f3 Nf6 { White's knight is locked in, however, Black has wasted a lot of time moving their knight. } { [%csl Yg1][%cal Yg1f3,Yg1e2] }) 4... Nxd2 5. Qxd2 Bf5 { Solid for both sides. White is arguably better with the option to castle immediately. } { [%csl Gc6,Ge6][%cal Gc7c6,Gc6d5,Ge7e6,Ge6d5] } 6. Nf3 e6 7. e3 Bd6 8. Bd3 Bxd3 9. Qxd3 O-O 10. O-O *
+
+
+[Event "🏹 The Trompowsky Attack 🏹: 2... e6 — Classical Defence"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack: Classical Defense, Big Center Variation"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "2... e6 — Classical Defence"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/qeyYxklD"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "14:19:54"]
+[Orientation "white"]
+
+1. d4 Nf6 2. Bg5 e6 { Now the queen can protect the knight, preventing doubled pawns. Black's dark-squared bishop is also released. However, this results in the knight being pinned. } { [%csl Bf8][%cal Gd8f6,Bf8a3] } 3. e4 (3. Nf3 { Transposes into the Torre Attack. }) 3... d6 { [%csl Gc5,Gd5,Ge5,Gf5] } 4. Nf3 h6 5. Bxf6 Qxf6 6. Bd3 (6. Bc4 c5 7. dxc5 Qxb2 8. Nbd2) 6... Qd8 { A weird-looking move, but it's the strongest recommended by the engine.
+This mitigates the threat of e5 which would unfavourably break open the centre for Black. } (6... Nd7 7. O-O Be7 8. c3 O-O { This line works too, but Stockfish considers it slightly worse for Black. }) 7. O-O Be7 8. Nbd2 O-O *
+
+
+[Event "🏹 The Trompowsky Attack 🏹: 2... d5"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "2... d5"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/LPrq6EWR"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "14:13:30"]
+[Orientation "white"]
+
+{ Played by Karjakin against Carlsen in the World Chess Championship 2016 (round 1). } 1. d4 Nf6 2. Bg5 d5 3. e3 c5 4. Bxf6 gxf6 5. dxc5 Nc6 6. Bb5 { [%csl Rc6][%cal Rb5e8] } 6... e6 { [%cal Rf8c5] } 7. c4 { White gives back the pawn to weaken Black's pawn structure. } (7. Nf3 Bxc5 8. c4 a6 9. Bxc6+ bxc6 10. O-O O-O) 7... dxc4 { [%csl Ba7,Bb7,Be6,Bf6,Bf7,Bc4,Bh7] } 8. Nd2 { [%cal Rd2c4] } 8... Bxc5 9. Ngf3 (9. Nxc4 Bd7 10. Nf3 a6 11. Bxc6 Bxc6 12. Qxd8+ Rxd8 { Black's bishops are active and their rook controls the open d-file. } { [%cal Gd8d1,Rc5f2,Rc6g2] }) 9... O-O { Unpins the knight. } { [%csl Gc6] } 10. O-O { Both sides are fine, but White's pawn structure is vastly better. } { [%cal Rd1d8,Rd8d1,Gd2c4] } *
+
+
+[Event "🏹 The Trompowsky Attack 🏹: 2... c5 (WIP)"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "2... c5 (WIP)"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/CLZTkvW2"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "17:24:26"]
+[Orientation "white"]
+
+1. d4 Nf6 2. Bg5 c5 3. d5 { White's d5-pawn will be a pain during Black's development, taking away the best square for the queenside knight and preventing e5. } { [%csl Rc6,Re6][%cal Rd5c6,Rd5e6] } 3... d6 4. Nc3 e6 5. e4 Be7 6. Bb5+ Bd7 (6... Nbd7 7. dxe6 fxe6 8. Bxf6 Bxf6 9. Qxd6) 7. Bxd7+ Qxd7 { White can opt to castle queenside (Qd2 or Qxd5 in the future) or kingside (Nf3). } 8. Nf3 exd5 9. Bxf6 Bxf6 10. Nxd5 Bxb2 11. Rb1 Bf6 12. O-O *
+
+
+[Event "🏹 The Trompowsky Attack 🏹: 2... c5 — Trompowsky-Vaganian Gambit"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "2... c5 — Trompowsky-Vaganian Gambit"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/2ZqMafA7"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "15:28:50"]
+[Orientation "white"]
+
+{ Played by Vaganian against Kupreichik in 1974, this variation is named the Trompowsky-Vaganian Gambit or the Poisoned Pawn Variation of the Trompowsky Attack. } 1. d4 Nf6 2. Bg5 c5 3. d5 (3. dxc5 e6 4. Nf3 Bxc5) 3... Qb6 4. Nf3 { White gives up the b2 pawn for some development. } 4... Qxb2 { Black accepts the poisoned b-pawn. } 5. Bxf6 Qxf6 (5... gxf6 6. Nbd2 Na6 7. Rb1 Qxa2) 6. Nbd2 { This variation is a novelty at best. Although White does have more development and a semi-open b-file, Black's queen isn't poorly placed and the a1 rook may come under fire if Black fianchettos kingside. } { [%cal Gf8g7,Rg7a1,Rf6a1] } *
+
+
+[Event "🏹 The Trompowsky Attack 🏹: 2... g6 — Fianchetto Variation"]
+[Date "2018.07.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A45"]
+[Opening "Trompowsky Attack"]
+[StudyName "🏹 The Trompowsky Attack 🏹"]
+[ChapterName "2... g6 — Fianchetto Variation"]
+[ChapterURL "https://lichess.org/study/owKlBM4O/EK1FniSX"]
+[Annotator "https://lichess.org/@/boxspah"]
+[UTCDate "2018.07.24"]
+[UTCTime "14:21:22"]
+[Orientation "white"]
+
+1. d4 Nf6 2. Bg5 g6 { [%csl Gg7][%cal Gf8g7] } 3. Bxf6 exf6 4. e3 (4. c4 Bg7 5. e3 { [%cal Ge3d4] } 5... f5 { [%csl Bg7][%cal Bg7a1] } 6. Nc3 { [%csl Rd4,Rc3][%cal Rg7d4,Rd4c3] } 6... O-O) 4... f5 5. Nf3 Bg7 { The defense } { [%cal Gg7a1] } 6. g3 { [%csl Gg2][%cal Gf1g2] } 6... O-O 7. Bg2 { White can respond with their own kingside fianchetto. } { [%csl Bg2][%cal Bg2b7] } 7... d5 { Defence of the d4/d5 pawn will become a main theme of the game. } { [%cal Rg7d4,Rg2d5] } *
+
+

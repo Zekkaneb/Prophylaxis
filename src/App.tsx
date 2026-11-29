@@ -7,11 +7,14 @@ import CourseOverview from './components/CourseOverview';
 import Drill from './components/Drill';
 import PlayPage from './components/PlayPage';
 import WoodpeckerTrainer from './components/WoodpeckerTrainer';
+import Leaderboard from './components/Leaderboard';
 import EndgamesPage from './components/EndgamesPage';
 import GameReviewDashboard from './components/GameReviewDashboard';
 import AnalysisPage from './components/AnalysisPage';
 import SettingsDrawer from './components/SettingsDrawer';
-import AccountMenu from './components/AccountMenu';
+import ChallengePill from './components/ChallengePill';
+import WhatsNew from './components/WhatsNew';
+import type { PlayRequest } from './components/play/PlaySection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PersistentBoardProvider } from './board/PersistentBoard';
 import { listCourses } from './courses/courseService';
@@ -37,6 +40,7 @@ const ROOM_LABELS: Record<TabId, string> = {
   endgames: 'Endgames',
   drill: 'Drill',
   puzzles: 'Puzzles',
+  rankings: 'Rankings',
   play: 'Play',
   review: 'Review',
   analysis: 'Analysis',
@@ -51,6 +55,7 @@ const TAB_IDS: TabId[] = [
   'review',
   'analysis',
   'puzzles',
+  'rankings',
 ];
 
 /** Tabs that are a fixed-height board room: the window never scrolls there. */
@@ -114,6 +119,9 @@ export default function App() {
   const [reviewPgn, setReviewPgn] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [busy, setBusy] = useState<'export' | 'import' | null>(null);
+  /* A play view asked for from the rail (Friends). The nonce makes a repeat
+     request distinct, so pressing it twice still lands on the list. */
+  const [playRequest, setPlayRequest] = useState<PlayRequest | null>(null);
   const { soundOn, setSoundOn, fitBoard } = useAppearance();
   const [toast, setToast] = useState<{ message: string; tone: 'success' | 'error' } | null>(
     null,
@@ -269,6 +277,28 @@ export default function App() {
   const openDrill = useCallback(() => go({ tab: 'drill', courseId: null }), [go]);
   const openPuzzles = useCallback(() => go({ tab: 'puzzles', courseId: null }), [go]);
   const openEndgames = useCallback(() => go({ tab: 'endgames', courseId: null }), [go]);
+  const openFriends = useCallback(() => {
+    setPlayRequest((previous) => ({ view: 'friends', nonce: (previous?.nonce ?? 0) + 1 }));
+    go({ tab: 'play', courseId: null });
+  }, [go]);
+  /* A challenge names its own room, so accepting it is one jump into that
+     lobby as the challenged side, not a detour through the friend list. */
+  const joinChallenge = useCallback(
+    (challenge: { code: string; control: string }) => {
+      setPlayRequest((previous) => ({
+        view: 'pvp',
+        nonce: (previous?.nonce ?? 0) + 1,
+        pvp: {
+          color: 'b',
+          timeControlId: challenge.control,
+          autoCreate: false,
+          joinCode: challenge.code,
+        },
+      }));
+      go({ tab: 'play', courseId: null });
+    },
+    [go],
+  );
   const handleSearchSubmit = useCallback(
     () => go({ tab: 'courses', courseId: null }),
     [go],
@@ -303,23 +333,15 @@ export default function App() {
         Skip to content
       </a>
 
-      {/* The corner is outside the room boundary: a failure there must not take
-          the navigation with it. */}
-      <ErrorBoundary label="Account">
-        <AccountMenu />
-      </ErrorBoundary>
-
       <SideNav
         tab={route.tab}
         soundOn={soundOn}
-        busy={busy}
         query={query}
         onQuery={setQuery}
         onSearchSubmit={handleSearchSubmit}
         onNavigate={navigateTab}
         onSettings={openSettings}
-        onExport={handleExportClick}
-        onImport={handleImportClick}
+        onFriends={openFriends}
         onToggleSound={handleToggleSound}
       />
 
@@ -397,7 +419,9 @@ export default function App() {
             <Drill onBrowseCourses={() => navigateTab('courses')} onNotify={notify} />
           )}
 
-          {route.tab === 'play' && <PlayPage onReviewGame={startGameReview} />}
+          {route.tab === 'play' && (
+            <PlayPage onReviewGame={startGameReview} openView={playRequest} />
+          )}
 
           {route.tab === 'review' && (
             <div className="page page--review">
@@ -456,6 +480,24 @@ export default function App() {
               <WoodpeckerTrainer />
             </div>
           )}
+
+          {route.tab === 'rankings' && (
+            <div className="page page--rankings">
+              <div className="page-heading">
+                <div>
+                  <p className="eyebrow">Rankings</p>
+                  <h1>
+                    The global <em>board.</em>
+                  </h1>
+                  <p className="subheading">
+                    Every published player, highest rating first. Your row is marked; the
+                    rest is the field you are climbing.
+                  </p>
+                </div>
+              </div>
+              <Leaderboard />
+            </div>
+          )}
           </ErrorBoundary>
         </div>
       </main>
@@ -480,6 +522,11 @@ export default function App() {
           dataBusy={busy}
         />
       </ErrorBoundary>
+
+      {/* The knock and the release note both live outside the room boundary:
+          a challenge arriving on a crashing tab is still worth seeing. */}
+      <ChallengePill onJoin={joinChallenge} />
+      <WhatsNew />
 
       <input
         ref={fileInput}

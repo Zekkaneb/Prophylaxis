@@ -2,6 +2,8 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { Chess, type Move } from 'chess.js';
 import { BoardSlot } from '../board/PersistentBoard';
 import ShareSheet from './ShareSheet';
+import SaveToFile from './play/SaveToFile';
+import { saveAnalysisLine } from '../play/saveToFiles.ts';
 import { START_FEN } from './ChessBoardWrapper';
 import {
   useStockfish,
@@ -9,6 +11,7 @@ import {
   type EngineEvaluation,
 } from '../engine/useStockfish';
 import { formatEvaluation, whiteAdvantagePercent } from '../review/gameReviewService';
+import { recordActivity } from '../activity/activity.ts';
 import {
   appendUci,
   createLineTree,
@@ -176,6 +179,11 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
     mate: null,
   });
 
+  /* One visit to the board counts once, when the engine finishes on the first
+     position it was asked about. Moving on to further positions is still the
+     same session. */
+  const activityLogged = useRef(false);
+
   const [fenOpen, setFenOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [fenDraft, setFenDraft] = useState('');
@@ -225,6 +233,10 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
         setDepth(evaluation.depth);
         setFinalScore({ cp: evaluation.scoreCp, mate: evaluation.mate });
         setSearching(false);
+        if (!activityLogged.current) {
+          activityLogged.current = true;
+          void recordActivity('analysis');
+        }
       })
       .catch((cause: unknown) => {
         if (cancelled) return;
@@ -732,6 +744,18 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
                   Send to Game Review
                 </button>
               ) : null}
+              {/* The sandbox keeps no record of its own; this is the player
+                  explicitly keeping the line, filed under an event. */}
+              <SaveToFile
+                disabled={plies.length === 0}
+                resolveGameId={() =>
+                  saveAnalysisLine({
+                    pgn,
+                    sans: plies.map((ply) => ply.san),
+                    finalFen: plies[plies.length - 1]?.fen ?? '',
+                  })
+                }
+              />
               <button
                 type="button"
                 className="button button--ghost button--small"

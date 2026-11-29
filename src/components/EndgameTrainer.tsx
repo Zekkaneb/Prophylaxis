@@ -30,6 +30,9 @@ import { Chess, type Move } from 'chess.js';
 import ChessBoardWrapper, {
   type ChessBoardWrapperHandle,
 } from './ChessBoardWrapper';
+import { playTone } from '../play/audio/soundManager.ts';
+import { explainPuzzle } from '../endgames/explain';
+import ConfettiBurst from './ConfettiBurst';
 import './EndgameTrainer.css';
 
 /* -------------------------------------------------------------------------- */
@@ -98,6 +101,8 @@ export interface EndgameTrainerProps {
   onFail?: (puzzle: EndgamePuzzle, index: number) => void;
   onProgress?: (progress: EndgameProgress) => void;
   onComplete?: (summary: EndgameSummary) => void;
+  /** Shown as "Back to roadmap" once the module is finished. */
+  onExit?: () => void;
   /**
    * Test mode: hints, Retry, Next and the mode switch are removed, and the
    * first blunder ends the question instead of snapping back.
@@ -222,6 +227,7 @@ export default function EndgameTrainer({
   onFail,
   onProgress,
   onComplete,
+  onExit,
   test = false,
   className,
 }: EndgameTrainerProps) {
@@ -426,6 +432,7 @@ export default function EndgameTrainer({
   const finishModule = useCallback(() => {
     if (!mounted.current) return;
     boardRef.current?.cancelPlayback();
+    playTone('achievement');
     setFinished(true);
     setReady(false);
     setStatus({ tone: 'good', text: 'Module complete.' });
@@ -454,6 +461,7 @@ export default function EndgameTrainer({
 
   const markSolved = useCallback(() => {
     if (!puzzle || !mounted.current) return;
+    playTone('correct');
     setSolved(true);
     setReady(false);
     setHintOn(false);
@@ -478,6 +486,7 @@ export default function EndgameTrainer({
   const registerMiss = useCallback(
     (message: string) => {
       if (!mounted.current) return;
+      playTone('wrong');
       setAttempts((value) => value + 1);
       setMisses((value) => value + 1);
       setHintOn(false);
@@ -646,6 +655,7 @@ export default function EndgameTrainer({
     );
   }
 
+  const explanation = explainPuzzle(puzzle, studyModule.concept);
   const solver = timeline?.solver ?? solverOf(puzzle.fen);
   const goal = isMatePuzzle(puzzle.themes)
     ? `${sideName(solver)} to play and mate`
@@ -736,27 +746,38 @@ export default function EndgameTrainer({
           </div>
 
           {test ? null : (
-          <div className="et-modes" role="group" aria-label="Training mode">
-            <button
-              type="button"
-              className={`et-mode${mode === 'learn' ? ' is-active' : ''}`}
-              aria-pressed={mode === 'learn'}
-              onClick={() => changeMode('learn')}
-            >
-              Learn
-            </button>
-            <button
-              type="button"
-              className={`et-mode${mode === 'drill' ? ' is-active' : ''}`}
-              aria-pressed={mode === 'drill'}
-              onClick={() => changeMode('drill')}
-            >
-              Drill
-            </button>
-            <span className="et-modes__clock" aria-label="Elapsed time">
-              {formatClock(elapsed)}
-            </span>
-          </div>
+            <>
+              <div className="et-modes" role="group" aria-label="Training mode">
+                <button
+                  type="button"
+                  className={`et-mode${mode === 'learn' ? ' is-active' : ''}`}
+                  aria-pressed={mode === 'learn'}
+                  onClick={() => changeMode('learn')}
+                >
+                  Guided
+                </button>
+                <button
+                  type="button"
+                  className={`et-mode${mode === 'drill' ? ' is-active' : ''}`}
+                  aria-pressed={mode === 'drill'}
+                  onClick={() => changeMode('drill')}
+                >
+                  Drill
+                </button>
+                {/* The clock is a drill instrument; in Guided it would only
+                    add pressure to a lesson. */}
+                {mode === 'drill' ? (
+                  <span className="et-modes__clock" aria-label="Elapsed time">
+                    {formatClock(elapsed)}
+                  </span>
+                ) : null}
+              </div>
+              <p className="et-mode-note">
+                {mode === 'learn'
+                  ? 'Guided: hints on tap, the idea explained, and you decide when to move on.'
+                  : 'Drill: no hint until you miss, and a solved position advances on its own.'}
+              </p>
+            </>
           )}
 
           <p className={`et-status et-status--${status.tone}`} role="status" aria-live="polite">
@@ -770,6 +791,28 @@ export default function EndgameTrainer({
             <p className="et-concept">
               <strong>Idea.</strong> {studyModule.concept}
             </p>
+          ) : null}
+
+          {/* What this particular puzzle is about, and — once it is solved or
+              revealed — the line that does it. Drill mode withholds the idea
+              until then; Guided shows it from the start. */}
+          {!test ? (
+            <div className="et-explain">
+              <p className="et-explain__topic">{explanation.topic}</p>
+              {mode === 'learn' || solved ? (
+                <p className="et-explain__idea">{explanation.idea}</p>
+              ) : (
+                <p className="et-explain__idea et-explain__idea--held">
+                  The idea is shown once the position is solved, or pick Guided to
+                  read it now.
+                </p>
+              )}
+              {solved && explanation.line ? (
+                <p className="et-explain__line">
+                  <span>Solution</span> {explanation.line}
+                </p>
+              ) : null}
+            </div>
           ) : null}
 
           <dl className="et-stats">
@@ -794,14 +837,22 @@ export default function EndgameTrainer({
             <p className="et-note">Test conditions: no hints, no retries. One wrong move ends the question.</p>
           ) : finished ? (
             <div className="et-complete">
+              <ConfettiBurst />
               <p className="et-complete__title">Module complete</p>
               <p className="et-complete__copy">
                 {solvedCount} of {total} solved ({summary.accuracy}%) in{' '}
                 {formatClock(elapsed)}.
               </p>
-              <button type="button" className="button" onClick={restartModule}>
-                Restart module
-              </button>
+              <div className="et-complete__actions">
+                {onExit ? (
+                  <button type="button" className="button" onClick={onExit}>
+                    Back to roadmap
+                  </button>
+                ) : null}
+                <button type="button" className="button button--ghost" onClick={restartModule}>
+                  Restart module
+                </button>
+              </div>
             </div>
           ) : (
             <div className="et-actions">

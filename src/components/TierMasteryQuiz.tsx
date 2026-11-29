@@ -17,6 +17,7 @@ import {
   type QuizQuestion,
 } from '../endgames/curriculum';
 import { TIER_COUNT, type QuizBreakdownEntry, type TierQuizResult } from '../endgames/progress';
+import { playTone } from '../play/audio/soundManager.ts';
 import './EndgameRoadmap.css';
 
 export interface TierMasteryQuizProps {
@@ -87,9 +88,14 @@ export default function TierMasteryQuiz({ tier, onExit, onFinish }: TierMasteryQ
           breakdown: breakdownFor(questions, next),
         };
         setResult(finished);
+        if (finished.passed) playTone('achievement');
+        else playTone('wrong');
         onFinish(finished);
         return;
       }
+      /* The answer cue: the same pair the study drills use, so a right and a
+         wrong answer sound the same everywhere in the app. */
+      playTone(correct ? 'correct' : 'wrong');
       advanceTimer.current = setTimeout(
         () => setIndex(next.length),
         correct ? 380 : 1100,

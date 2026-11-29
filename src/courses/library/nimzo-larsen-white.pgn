@@ -1,0 +1,121 @@
+[Event "The Nimzo-Larsen Attack: Introduction"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A01"]
+[Opening "Nimzo-Larsen Attack"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "Introduction"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/tjZQT7pM"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "13:47:52"]
+[Orientation "white"]
+
+{ In this study we are going to go over a very unusual opening of whites: the Nimzo-Larsen attack. This opening is not very aggressive and it aims to control the centre of the board with the minor pieces. } 1. b3 { The Nimzo-Larsen Attack starts with the move b3 aiming to move the dark squared bishop in b2 to control the long dark-squared diagonal, putting enormous pressure on the g7 pawn. This opening is mainly for positional players who aim to build up a slow but efficient attack. } { [%cal Gc1b2,Gb2h8] } *
+
+
+[Event "The Nimzo-Larsen Attack: Modern Variation"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A01"]
+[Opening "Nimzo-Larsen Attack: Modern Variation"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "Modern Variation"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/cwaVDueq"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "13:46:05"]
+[Orientation "white"]
+
+{ The modern variation is the most common, in which blacks respond to b3 with the move e5, attempting to control the centre of the board. } 1. b3 { [%csl Ge5][%cal Ge7e5,Be5d4,Be5f4] } 1... e5 { [%cal Ge5d4,Ge5f4] } 2. Bb2 { Moreover, e5 removes the pressure of the bishop to the g7 pawn } { [%cal Gb2h8] } 2... Nc6 { Simple developing move to protect the e5 pawn } { [%csl Ge5][%cal Gc6e5] } 3. e3 { This move is crucial in the Nimzo-Larsen: it controls the d4 square and it allows the move f4.Moreover, it allows the development of the light-squared bishop early in the game. } { [%csl Gd4,Bf1][%cal Ge3d4,Gf2f4] } 3... d5 { Blacks are trying to gain control of the centre with its pawns } 4. Bb5 { The knight is now pinned and the e5 pawn is now unprotected } { [%csl Rc6][%cal Gb5e8] } 4... Bd6 { Very common move from blacks since it protects the e5 pawn and it is now developed. } { [%anno "EndeavourMorse", endeavourmorse] d4 is still a problem for black if exd4, then Bxd4 can gain a pawn and an attack on g7. Following e4 with f6 gives dxe5, fxe5, Bxe5, Bxe5, Qh5+, g6, Qxe5+ and the rook falls too! } { [%cal Gd6e5,Rb2e5] } 5. f4 { Now whites are putting enormous pressure on the e5 pawn } { [%csl Ge5][%cal Gb2e5,Gf4e5] } (5. d4) 5... f6 { This is the only move blacks can do to protect the e5 pawn. however, it prevents the knight's development in f6 as well as the Queen's development. } (5... exf4 { VERY BAD MOVE! } { [%cal Gb2g7] } 6. Bxg7 { [%csl Rh8][%cal Gg7h8] }) (5... Nf6 { Another bad move } { [%cal Gf4e5] } 6. fxe5 { Double move and a big advantage for whites } { [%csl Gd6,Gf6][%cal Ge5f6,Ge5d6] }) (5... Qh4+ { Useless move since the Queen will be forced to retreat } { [%cal Gg2g3] } 6. g3 { [%cal Gh4d8] }) (5... Qe7 { A nice move but whites can continue the attack on that pawn with Nf3 } { [%cal Gd6e5,Ge7e5] } 6. Nf3 { [%cal Gf3e5,Gb2e5,Gf4e5] }) *
+
+
+[Event "The Nimzo-Larsen Attack: Classical Variation"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A01"]
+[Opening "Nimzo-Larsen Attack: Classical Variation"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "Classical Variation"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/QIXEPSzP"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "14:20:33"]
+[Orientation "white"]
+
+{ This is the classical variation, in which blacks make the move d5 after b3 } 1. b3 d5 2. Bb2 e6 { Blacks are now controlling the dark squares whereas whites the light squares } { [%csl Gb2,Gc3,Gd4,Ge5,Gf6,Bf5,Be4] } 3. e3 Nf6 4. f4 { [%csl Gd4,Ge5,Gc3] } 4... Nc6 5. Nf3 *
+
+
+[Event "The Nimzo-Larsen Attack: English Variation"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B20"]
+[Opening "Sicilian Defense: Czerniak Attack"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "English Variation"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/khyU0pxN"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "14:27:06"]
+[Orientation "white"]
+
+{ This chapter goes over the English Variation, in which blacks respond with the move c5 } 1. b3 c5 2. e4 { c5 allows whites to play e4, taking control of the centre } (2. f4 { This is a more aggressive variation in which whites are aiming to attack the kingside. }) 2... Nc6 3. Bb2 { [%cal Gb2g7] } 3... e6 (3... Nf6 { Not the best move for blacks since whites can push forward their pawn attacking the knight } { [%cal Ge4e5] } 4. e5 { [%cal Ge5f6] }) *
+
+
+[Event "The Nimzo-Larsen Attack: Indian Variation"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A01"]
+[Opening "Nimzo-Larsen Attack: Indian Variation"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "Indian Variation"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/wBMNvksQ"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "14:35:19"]
+[Orientation "white"]
+
+{ This Indian Variation is not very common and blacks move the knight in f6 after b3 } 1. b3 { [%cal Gg8f6] } 1... Nf6 { In this variation moving the bishop in b2 is not the best move, since there is no pressure on the g7 pawn, so whites usually move d4 } 2. d4 g6 3. e3 *
+
+
+[Event "The Nimzo-Larsen Attack: Nimzowitsch-Larsen Attack"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A06"]
+[Opening "Nimzo-Larsen Attack: Classical Variation"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "Nimzowitsch-Larsen Attack"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/f41kNrdj"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "17:48:31"]
+[Orientation "white"]
+
+{ This opening is very similar to the Nimzo-Larsen attack but it starts with Nf3 to prevent the move e5 and blacks then continue by moving the pawn to b3 } 1. Nf3 d5 { [%cal Gb2b3] } 2. b3 Nc6 3. Bb2 { [%cal Gb2g7] } *
+
+
+[Event "The Nimzo-Larsen Attack: Variants where white playing f2-f4"]
+[Date "2017.06.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A01"]
+[Opening "Nimzo-Larsen Attack: Classical Variation"]
+[StudyName "The Nimzo-Larsen Attack"]
+[ChapterName "Variants where white playing f2-f4"]
+[ChapterURL "https://lichess.org/study/zXGzTPpO/ZzchE1H0"]
+[Annotator "https://lichess.org/@/francesco_super"]
+[UTCDate "2017.06.22"]
+[UTCTime "18:03:25"]
+[Orientation "white"]
+
+1. b3 (1. f4 { [%anno "Nazar1005", nazar1005] This variants can be in Birds opening }) 1... d5 2. Bb2 c5 { [%anno "Nazar1005", nazar1005] Black have good centre } { [%csl Gd5,Gc5] } 3. f4 { [%anno "Nazar1005", nazar1005] It is very intresting move white
+Grab space on kingside
+Capture the important point e5 it is one of the ideas of Nimzo-Larsen attack } { [%csl Ge5] } 3... Nc6 4. Nf3 Nf6 5. e3 { [%csl Gd4,Ge5] } 5... e6 6. Be2 { [%anno "Nazar1005", nazar1005] quite move } (6. Bb5 { [%anno "Nazar1005", nazar1005] Is more active and I think better } 6... Bd7 { [%anno "Nazar1005", nazar1005] it is better } (6... Be7 7. Ne5 { [%anno "Nazar1005", nazar1005] this is idea of Bb5 move if blacks plays 6...Be7 }) 7. O-O Bd6 { [%anno "Nazar1005", nazar1005] now black can play a6 and it is not good for white bishop } { [%cal Ga7a6] } (7... Be7 { [%anno "Nazar1005", nazar1005] it is not good move })) 6... Be7 7. O-O O-O 8. h3 { [%anno "Nazar1005", nazar1005] some prophyilactik } { [%cal Rf6g4] } (8. d3 Ng4 { [%cal Rg4e3] } 9. Qd2) 8... Re8 9. d3 b6 10. Nbd2 Ba6 11. Rc1 { [%anno "Nazar1005", nazar1005] White is better White can play c4 or e4 } { [%cal Gc2c4,Ge3e4,Ga6c4] } *
+
+

@@ -22,6 +22,8 @@ export const BACKUP_TABLES = [
   'puzzle_attempts',
   'played_games',
   'active_game',
+  // The habit log behind the daily streak, so a restore keeps the run intact.
+  'activity',
   // Rebuildable cache, but exporting it keeps a restore consistent with the
   // puzzle rows that were downloaded from published shards.
   'puzzle_shards',

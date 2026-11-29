@@ -1,4 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
+import AccountMenu from './AccountMenu';
+import ErrorBoundary from './ErrorBoundary';
 import './SideNav.css';
 
 export type TabId =
@@ -9,7 +11,8 @@ export type TabId =
   | 'play'
   | 'review'
   | 'analysis'
-  | 'puzzles';
+  | 'puzzles'
+  | 'rankings';
 
 interface TabDef {
   id: TabId;
@@ -30,6 +33,7 @@ const TABS: TabDef[] = [
   { id: 'courses', label: 'Courses', href: '#/courses', glyph: '♜' },
   { id: 'endgames', label: 'Endgames', href: '#/endgames', glyph: '♚' },
   { id: 'puzzles', label: 'Puzzles', href: '#/puzzles', glyph: '✧' },
+  { id: 'rankings', label: 'Rankings', href: '#/rankings', glyph: '♛' },
   { id: 'review', label: 'Review', href: '#/review', glyph: '⌕' },
   { id: 'analysis', label: 'Analysis', href: '#/analysis', glyph: '⌗' },
 ];
@@ -64,15 +68,14 @@ function readCollapsed(): boolean {
 export interface SideNavProps {
   tab: TabId;
   soundOn: boolean;
-  busy: 'export' | 'import' | null;
   /** The live search term, owned by the app so the library can clear it. */
   query: string;
   onQuery: (value: string) => void;
   onSearchSubmit: () => void;
   onNavigate: (tab: TabId) => void;
   onSettings: () => void;
-  onExport: () => void;
-  onImport: () => void;
+  /** Opens the playing room on the friends list. */
+  onFriends: () => void;
   onToggleSound: () => void;
 }
 
@@ -88,14 +91,12 @@ export interface SideNavProps {
 function SideNavComponent({
   tab,
   soundOn,
-  busy,
   onQuery,
   onSearchSubmit,
   onNavigate,
   query,
   onSettings,
-  onExport,
-  onImport,
+  onFriends,
   onToggleSound,
 }: SideNavProps) {
   const [collapsed, setCollapsed] = useState(readCollapsed);
@@ -322,33 +323,24 @@ function SideNavComponent({
           {collapsed ? null : <em>Settings</em>}
         </button>
 
+        {/* The two data actions moved into the settings sheet; this slot is
+            the friends list, which is navigation, not a utility. */}
         <button
           type="button"
           className="nav-item sidenav__action"
-          aria-label="Export data"
-          title="Export data"
-          onClick={onExport}
-          disabled={busy !== null}
+          aria-label="Friends"
+          title="Friends"
+          onClick={onFriends}
         >
-          <span aria-hidden="true">↓</span>
-          {collapsed ? null : (
-            <em>{busy === 'export' ? 'Exporting…' : 'Export data'}</em>
-          )}
+          <span aria-hidden="true">⚭</span>
+          {collapsed ? null : <em>Friends</em>}
         </button>
 
-        <button
-          type="button"
-          className="nav-item sidenav__action"
-          aria-label="Import data"
-          title="Import data"
-          onClick={onImport}
-          disabled={busy !== null}
-        >
-          <span aria-hidden="true">↑</span>
-          {collapsed ? null : (
-            <em>{busy === 'import' ? 'Importing…' : 'Import data'}</em>
-          )}
-        </button>
+        {/* The account pill lives here now: the corner was a fixed overlay that
+            floated over the board rooms, and the rail has a natural slot. */}
+        <ErrorBoundary label="Account">
+          <AccountMenu variant="rail" collapsed={collapsed} />
+        </ErrorBoundary>
       </div>
     </aside>
   );

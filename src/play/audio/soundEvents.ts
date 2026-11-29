@@ -43,6 +43,18 @@ export const MOVE_SOUND_PRIORITY = [
   'capture',
 ] as const;
 
+/**
+ * Cues the app synthesises instead of loading a file.
+ *
+ * The nine bundled MP3s are chess sounds; answers, achievements and a friend's
+ * challenge need a different vocabulary, and shipping more files for a 300ms figure is
+ * more weight than they are worth. These are drawn with oscillators by the
+ * sound manager, so they follow volume and mute like everything else.
+ */
+export type ToneCue = 'correct' | 'wrong' | 'achievement' | 'challenge';
+
+export const TONE_CUES: readonly ToneCue[] = ['correct', 'wrong', 'achievement', 'challenge'];
+
 export type MoveSide = 'self' | 'opponent';
 
 export interface MoveSoundFacts {

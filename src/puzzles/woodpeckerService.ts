@@ -5,6 +5,7 @@ import {
   type WoodpeckerSet,
 } from '../db';
 import { recordSyncedChange } from '../sync/outbox.ts';
+import { recordActivity } from '../activity/activity.ts';
 import { buildFallbackPuzzles, type PuzzleTier } from './puzzleTiers';
 import { assetUrl } from '../assets/assetUrl';
 import { normalizePuzzle } from './shardPlan.ts';
@@ -281,12 +282,16 @@ export async function completeCycle(
   set: WoodpeckerSet,
   correctCount: number,
   elapsedSeconds: number,
+  missedIds: readonly string[] = [],
 ): Promise<CompletedCycle> {
+  const known = new Set(set.puzzle_ids);
+  const missed = missedIds.filter((id, index) => known.has(id) && missedIds.indexOf(id) === index);
   const result: WoodpeckerCycleResult = {
     cycle_num: set.current_cycle,
     total_time_seconds: Math.max(0, Math.round(elapsedSeconds)),
     correct_count: Math.max(0, Math.min(correctCount, set.puzzle_ids.length)),
     total_count: set.puzzle_ids.length,
+    ...(missed.length > 0 ? { missed_ids: missed } : {}),
   };
 
   // A planned programme stops counting up once its last cycle is done; the
@@ -303,5 +308,7 @@ export async function completeCycle(
 
   await db.woodpecker_sets.put(updated);
   await recordSyncedChange('woodpecker_sets', updated.set_id, false);
+  /* A finished cycle is a finished piece of work: it earns the day. */
+  await recordActivity('puzzle', updated.set_id);
   return { set: updated, result };
 }

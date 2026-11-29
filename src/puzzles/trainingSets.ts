@@ -14,6 +14,7 @@
 
 import { db } from '../db.ts';
 import { recordSyncedChange } from '../sync/outbox.ts';
+import { recordActivity } from '../activity/activity.ts';
 import { DEFAULT_QUALITY_FILTERS } from './types.ts';
 import type {
   PuzzleAttempt,
@@ -362,6 +363,8 @@ export async function completeCycle(setId: string, cycleNum: number): Promise<Pu
 
   await db.puzzle_cycles.put(updated);
   await recordSyncedChange('puzzle_cycles', updated.cycle_id, false);
+  /* Closing a cycle is a completion, so the day counts whatever else was done. */
+  await recordActivity('puzzle', set.name);
   return updated;
 }
 

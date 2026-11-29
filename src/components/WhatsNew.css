@@ -1,0 +1,210 @@
+/* Above the settings drawer and the streak ignite card: this is the one thing
+   that should be read before anything else on a release load. */
+.whats-new__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  animation: whats-new-fade 180ms var(--ease) both;
+}
+
+.whats-new {
+  width: min(560px, 100%);
+  max-height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow-drawer);
+  overflow: hidden;
+  animation: whats-new-in 220ms var(--ease) both;
+}
+
+.whats-new__head {
+  padding: 24px 26px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.whats-new__head h2 {
+  margin: 4px 0 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.whats-new__head h2 em {
+  font-family: var(--font-display, inherit);
+  color: var(--accent);
+}
+
+.whats-new__date {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.whats-new__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 6px 26px 10px;
+}
+
+.whats-new__item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.whats-new__item:last-child {
+  border-bottom: 0;
+}
+
+.whats-new__item h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.whats-new__item p {
+  margin: 0 0 8px;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.whats-new__item p:last-child {
+  margin-bottom: 0;
+}
+
+.whats-new__item--data {
+  margin-top: 10px;
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-1));
+}
+
+.whats-new__item--data h3 {
+  color: var(--text);
+}
+
+.whats-new__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 26px 20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.whats-new__hide {
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.whats-new__hide:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.whats-new__close {
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 999px;
+  padding: 9px 22px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.whats-new__close:hover {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  border-color: var(--accent);
+}
+
+/* Counting down: the button says so and cannot be pressed. */
+.whats-new__close:disabled {
+  opacity: 0.55;
+  cursor: default;
+  background: var(--surface-2);
+  border-color: var(--line-soft);
+  color: var(--muted);
+}
+
+.whats-new__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.whats-new:focus {
+  outline: none;
+}
+
+.whats-new__hide:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes whats-new-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes whats-new-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .whats-new__scrim {
+    padding: 14px;
+  }
+
+  .whats-new__head {
+    padding: 20px 20px 14px;
+  }
+
+  .whats-new__body {
+    padding: 4px 20px 8px;
+  }
+
+  .whats-new__foot {
+    padding: 12px 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whats-new__scrim,
+  .whats-new {
+    animation: none;
+  }
+}

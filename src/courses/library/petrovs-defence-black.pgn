@@ -1,0 +1,223 @@
+[Event "Petrov's Defense, a full repertoire for black: Chapter 1"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "Chapter 1"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/3Oufjps3"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "18:37:23"]
+[Orientation "black"]
+
+1. e4 { The Petrov's Defense can be a very quiet, safe choice for black, making it a solid opening for any whom aim to bring white into a slower positional game. In this study I am to detail many common variations which can be found in the petrov.
+chess discord u can find me in |discord.com/invite/QGS2FnNUeu } 1... e5 2. Nf3 Nf6 { This is Petrov's Defense, at this point white has many different moves,
+3. Nc3 - The Three Knights Game
+3. Bc4 - The Italian variation
+3. d4 - the Modern Attack
+3. Nxe4 - Petrov's Defense
+this study will cover the Modern Attack and the many variations in the petrov. } 3. Nxe5 { 3 ... d6 is best here, this chases the knight away allowing black to capture on e4 } 3... d6 { After 3 ... d6 White has 4 replies
+4. Nf3(most common)
+4. Nc4 - Paulsen Attack
+4. Nd3!? - Karklins-Martinovsky Variation
+4. Nxf7!? - Cochrane Gambit } *
+
+
+[Event "Petrov's Defense, a full repertoire for black: 4. Nf3"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "4. Nf3"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/bXK32JfR"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "18:52:00"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 { Capturing back the pawn is a must, after Nxe4, White has six responses.
+5. d4 - The Classical Attack
+5. Nc3 - Nimzowitsch Attack
+5. Qe2 - Cozio Attack
+5. c4 - Kaufmann Attack
+5. d3 - French Attack
+5. Bd3 - Millennium Attack } *
+
+
+[Event "Petrov's Defense, a full repertoire for black: The Classical Attack"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Classical Attack, Chigorin Variation, Main Line"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "The Classical Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/qMfoOwtV"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "18:59:28"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 { 5 ... d5 supports Knight on e4 and opens vision of dark squared bishop. } 6. Bd3 Nc6 7. O-O Be7 8. c4 (8. Re1 Bg4 9. c3 f5 10. Qb3 O-O 11. Nbd2 Na5 12. Qc2 Nc6 13. b4 a6 14. a4 Bd6) (8. Nbd2 Nxd2 9. Bxd2 Bg4 10. c3 O-O 11. h3 Bh5 12. g3 Qd7 { targeting the h3 pawn } 13. Kg2) (8. Nc3 Nxc3 9. bxc3 Bg4 10. Rb1 Rb8) 8... Nb4 { after 8. c4 we gain a tempo on the bishop on d3, white will usually decline this trade with Be2 but on occasion will capture on d5. } 9. Be2 (9. cxd5 Nxd3 10. Qxd3 Qxd5 11. Re1 Bf5 12. Nc3 Nxc3 13. Qxc3 Be6 14. Re5 Qc6 15. Qa5 Rd8 16. Bf4) 9... O-O 10. Nc3 (10. a3 { Second most common line after 9 ... O-O } 10... Nc6 11. cxd5 Qxd5 12. Nc3 Nxc3 13. bxc3 Bf5 14. Re1 Rfe8 15. Bf4 Rac8 16. Bd3 Qd7 17. Rb1 b6 18. d5 Bxd3 19. Qxd3 Bxa3 20. Ng5 g6) 10... Bf5 { Bf5 is common in many lines, if white plays Nxe4 , dxe4 and the pawn ends up as a thorn in whites position. } 11. a3 Nxc3 12. bxc3 Nc6 13. Re1 Re8 14. cxd5 (14. Bf4 dxc4 15. Bxc4 Bd6 16. Rxe8+ Qxe8 17. Ng5 Bg6 18. Bxd6 cxd6) 14... Qxd5 15. Bf4 Rac8 16. Bd3 Qd7 17. Rb1 b6 18. d5 Bxd3 19. Qxd3 Bxa3 20. Ng5 g6 *
+
+
+[Event "Petrov's Defense, a full repertoire for black: Nimzowitsch Attack"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Nimzowitsch Attack"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "Nimzowitsch Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/9VMhZ3ZI"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "19:06:04"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 Nxc3 6. dxc3 Be7 7. Be3 (7. Bf4 O-O 8. Qd2 Nd7 9. O-O-O Nc5 10. Be3 Re8 11. Bc4 Be6 12. Bxe6 Nxe6) 7... Nc6 8. Qd2 Be6 9. O-O-O Qd7 10. Kb1 Bf6 11. h4 O-O-O *
+
+
+[Event "Petrov's Defense, a full repertoire for black: Cozio Attack"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Cozio Attack"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "Cozio Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/n5P8rAd0"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "19:09:21"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Qe2 Qe7 6. d3 Nf6 7. Bg5 { the cozio attack forces an early queen trade, which helps black equalize quicker. } 7... Qxe2+ 8. Bxe2 Be7 9. Nc3 c6 { c6 prevents Nb5, which forces black to go Kd8 } 10. O-O-O Na6 { Na6, with plans to reroute knight to e6. } { [%cal Ga6c7,Gc7e6] } 11. Rhe1 Nc7 12. Ne4 Nxe4 13. dxe4 Bxg5+ 14. Nxg5 Ke7 { Ke7 allows king to get active in preparation for endgame. } { [%cal Gc7e6] } *
+
+
+[Event "Petrov's Defense, a full repertoire for black: Kaufmann Attack"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Kaufmann Attack"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "Kaufmann Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/wsytEYzM"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "19:12:30"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. c4 { in the Kaufmann attack, white tries to grab a large center. } 5... Be7 6. d4 O-O 7. Bd3 Ng5 8. Nxg5 Bxg5 9. Qh5 Re8+ 10. Kd1 h6 11. Bxg5 Qxg5 12. Qxg5 hxg5 *
+
+
+[Event "Petrov's Defense, a full repertoire for black: French Attack"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: French Attack"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "French Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/tWEHTHe3"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "19:12:39"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d3 { the French Attack allows a transposition into an exchange french position. } 5... Nf6 6. d4 d5 7. Bd3 Bd6 8. O-O O-O *
+
+
+[Event "Petrov's Defense, a full repertoire for black: Millennium Attack"]
+[Date "2022.05.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Millennium Attack"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "Millennium Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/gVcxgaSA"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.05.31"]
+[UTCTime "19:13:03"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Bd3 { after Bd3, simply retreat knight or it will become a liability after 6. O-O } 5... Nf6 6. O-O Be7 7. c3 O-O 8. Bc2 Bg4 9. d4 Nbd7 10. Re1 Re8 *
+
+
+[Event "Petrov's Defense, a full repertoire for black: 4. Nc4 - Paulsen Attack"]
+[Date "2022.06.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Paulsen Attack"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "4. Nc4 - Paulsen Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/b5sraKLq"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.06.06"]
+[UTCTime "00:34:27"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nc4 Nxe4 5. d4 (5. Qe2 Qe7 6. Ne3 c6 { disallows Nd5, prepares d5 } 7. b3 d5) (5. Nc3 Nxc3 6. bxc3) 5... d5 6. Ne3 Qf6 7. Qe2 Be6 8. c3 Nc6 *
+
+
+[Event "Petrov's Defense, a full repertoire for black: 4. Nxf7 - The Cochrane Gambit"]
+[Date "2022.06.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Cochrane Gambit, Center Variation"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "4. Nxf7 - The Cochrane Gambit"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/69LLIx66"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.06.06"]
+[UTCTime "00:37:38"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nxf7?! { This is the Cochrane gambit, its a very dubious line, and as long as black is able to bring the king back towards the th rank, they should be fine, black must also push c5 in most cases to prevent, d4 followed by e5. } 4... Kxf7 { After Kxf7 theres 3 main variations
+5. d4 - Center variation
+5. Bc4+ - Bishop check line
+5. Nc3 - (this line does not have a name, however its the second most played line) } 5. d4 (5. Bc4+ d5 6. exd5 Bd6 { blockading pawn }) (5. Nc3 c5 { prevents d4 } { [%cal Gc5d4] } (5... Be6) 6. Bc4+ Be6 7. Bxe6+ Kxe6 8. d4 cxd4 9. Qxd4 Kf7) 5... c5 6. dxc5 Nc6 7. Bc4+ Be6 8. Bxe6+ Kxe6 9. O-O Kf7 *
+
+
+[Event "Petrov's Defense, a full repertoire for black: 4. Nd3 - Karklins-Martinovsky Variation"]
+[Date "2022.06.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C42"]
+[Opening "Petrov's Defense: Karklins-Martinovsky Variation"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "4. Nd3 - Karklins-Martinovsky Variation"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/lJy0HpEa"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.06.06"]
+[UTCTime "00:46:17"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nd3 { This is the Karklins-Martinovsky Variation of petrov's Defense, the idea is usually to reroute the knight to f4, then to d5, this is rarely played but ill still cover the lines here. } { [%cal Gd3f4,Gf4d5] } 4... Nxe4 5. Qe2 Qe7 6. Nf4 (6. Nc3 Nf6 { [%cal Gd3f4] } 7. Nf4 c6 { prevents Nd5 }) 6... Nc6 7. Nd5 Nd4 8. Nxe7 Nxe2 9. Nd5 Nd4 10. Na3 Ne6 *
+
+
+[Event "Petrov's Defense, a full repertoire for black: 3. d4 - Modern Attack"]
+[Date "2022.06.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "C43"]
+[Opening "Petrov's Defense: Modern Attack, Center Variation"]
+[StudyName "Petrov's Defense, a full repertoire for black"]
+[ChapterName "3. d4 - Modern Attack"]
+[ChapterURL "https://lichess.org/study/3qJoIWG0/HGZhwsd8"]
+[Annotator "https://lichess.org/@/Irethegreat"]
+[UTCDate "2022.06.06"]
+[UTCTime "00:51:00"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. Bd3 (4. dxe5 d5 5. Nbd2 Nxd2 6. Qxd2 Be7) 4... d5 5. Nxe5 Nd7 6. Nxd7 Bxd7 7. O-O Bd6 8. c4 (8. Nc3 Nxc3 9. bxc3 O-O 10. Qh5 f5) 8... c6 9. cxd5 cxd5 10. Nc3 Nxc3 11. bxc3 O-O 12. Qh5 g6 13. Qxd5 Qc7 14. Bh6 Rfd8 { while white is slightly better here, there is no clear way to push the attack. } *
+
+

@@ -340,3 +340,49 @@
   margin-left: 8px;
   vertical-align: middle;
 }
+
+/* ------------------------------- rail variant ----------------------------- */
+
+/* In the sidebar the pill is an action, not a floating corner: it keeps the
+   column's width and the panel opens beside the rail. */
+.account-corner--rail {
+  position: static;
+  width: 100%;
+}
+
+.account-rail {
+  width: 100%;
+}
+
+.account-rail__badge {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-1);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+
+.account-rail__badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-corner--rail .account-popover {
+  position: fixed;
+  top: auto;
+  right: auto;
+  left: 12px;
+  bottom: 76px;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(72vh, 680px);
+  transform-origin: bottom left;
+}

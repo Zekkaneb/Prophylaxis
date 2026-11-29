@@ -1,0 +1,509 @@
+[Event "Dutch Defence - New Amsterdam System: Theory A - The Usual 'Catalan' d4 Nf3 g3 Bg2 c4 System"]
+[Site "https://lichess.org/study/q0Qj7dlX/bYE7HFjN"]
+[Date "2019.??.??"]
+[White "Chapter #1: MAINLINE"]
+[Black "The Usual 'Catalan' d4 Nf3 g3 Bg2 c4 System"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A96"]
+[Opening "Dutch Defense: Classical Variation, Buenos Aires Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #1: MAINLINE - The Usual 'Catalan' d4 Nf3 g3 Bg2 c4 System"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/7BvZJmHL"]
+[Orientation "black"]
+
+1. d4 f5 { Welcome to my opening course on the Dutch Defence! The Dutch Defence is characterized by the move d4 and f5!?The move f5!? has it's own PROS and CONS. the PROS are that the Dutch has a comfortable and guaranteed attack on the kingside. Black has a major counterplay on the kingside and also have a great potential on attacking the center with the usual idea of e5! after d6 and so on. The CONS are of course it weakens black's kingside and white gets to have a comfortable and flexible play on the center and the queenside.My Dutch Defence journey hasn't always been the brightest. I did once won a rapid game with a Queen sacrifice. Where has others well I immediately overpress and lost due to the breakthrough of e5 and overpowered by white's central pawns. Other times well I choose to ignore everything and place my might fist on white's kingside. I bring every piece blitzing through white's king... and it failed.As it turns out white has a powerful defensive system against the Dutch's immediate kingside attack. If white successfully provoke black's center and queenside all what black can do is defend react and defend. Black's attack would slowly dwindle away until the morning breaks loose.Despite of uncertainty and chaotic position. I remained faithful to the Dutch. I went on and seek answers hopefully finding the right plan with the Dutch. I found it!The Dutch has a well known reputation on the attack on the kingside. But what if I told you it's partly refuted?Black needs to be wary of white's pieces. First and foremost black needs to develop his pieces before launching such attack. White has different systems on the Dutch so black needs to find the right plan on different systems.Everything would be further explained in the next couple or moves and pages. So have fun playing the Dutch Defence! } 2. g3 { White's usual set up in the Dutch Defence is g3. Although other systems include c4 before g3 but it usually tranposes before Black could ever develop the rest of his pieces. } (2. c4 e6 3. g3 { White is coming back with his usual Main line otherwise what I like to call the "Catalan" with d4 c4 Nf3 Nc3 g3 Bg2 0-0 and onwards } (3. Nf3 Nf6 4. g3 Be7 5. Bg2 O-O 6. O-O d6 7. Nc3 Ne4 8. Re1 Nc6 9. d5 Nxc3 10. bxc3 Na5) 3... Nf6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d6 { A little bit of survey, why d6 instead of d5? Well d5 transposes into a Stonewall Dutch. The Stonewall Dutch has a good reputation of being solid and positional. But the problem is d5 immediate commits to the Stonewall thus blocking the light square bishop via b6 and Bb7 and the attack on the kingside would have been delayed. } 7. Nc3 { White is preparing for the e4 breakthrough. A little question, why is white willing to exchange one of his central pawns in exchange for black's wing pawn? Well the short answer is black's position would have been cramped and under white's domination on the center, queenside, and last but not least the e file (If the e4 breakthrough was made successful) } 7... Ne4 8. Nxe4 fxe4 9. Nd2 d5 { Black has a strong center. Despite of the double e pawn it is anchored by the d pawn. } 10. f3 Nc6 { Nc6 needs to be played since black is under developed and we want to provoke white's central pawns. } 11. fxe4 Rxf1+ 12. Kxf1 dxc4 { White now has both the e and d central pawn on the fourth rank. It's gonna be difficult for black to diffuse this but not to worry! White's king safety is at risk and the central pawns are also weak! } 13. Nf3 b5 14. Be3 (14. e5 Rb8) 14... Rb8 { End of opening preparation, white has the center but in exchange black gets a strong initiative both on the queenside and the assault on the kingside. } (14... a6)) 2... Nf6 3. Bg2 e6 4. c4 Be7 5. Nf3 O-O 6. O-O d6 7. Nc3 { There are other move orders which white could play but reaches the same system and position. Why is that? Well short answer is either white wants black to play other move order or simply to confuse and cause a diversion in the opening. This system (White's position) is the best to meet the Dutch. White has a favorable performance against this which is why it is favored amongst the purist. } 7... a5 { Why a5 you might ask? Well white usually gets a strong counterplay on the queenside. It's no wonder why white usually attack on the queenside whereas black attacks on the kingside! With a5 somehow black can slow down white's queenside counterplay. } 8. Re1 { Provacative response, white wants to play e4 thus this breakthrough if successful would deeply weaken black's position since black's central pawn is gone and other than that black's position is cramped. } (8. Qc2 { Qc2 a sneaky idea to play the move e4! What must black do to prevent this idea or at least suppress white's counterplay on the center? } 8... Nc6! { Nb4! The usual idea if Qc2 is played. It's no wonder why a3 is usually played before Qc2. e4 is still possible but at least black gets a strong counterplay with e5! } 9. d5 (9. a3 { a3 prevents Nb4. Thanks to black's a5 pawn Black's knight cannot find play in Na5 which usually finds counterplay on b3. } 9... e5 { e5 simply probes white's central pawns. A provocative response white has to play d5 or simply exchange pawns this passing the initiative to black. } 10. d5 Nb8 { Nb8 is alright even if it does waste a tempo. Black already achieved an outstanding strong center control with f5 and e5. } 11. Ng5 { With the idea of Nd6. There's nothing to worry about in here because well, black already achieved a strong central pawn. Besides the knight on d6 would be taken with the bishop. It's safe to say that the pawn on d6 could be dealt with in the near future. } 11... Qe8 12. Ne6 Bxe6 13. dxe6 e4 { Blocks both the queen and the light square bishop. This f3 is inevitable } 14. f3 Nc6 15. fxe4 fxe4 16. Nxe4 { What's the big idea in here? How can black get the e pawn? } 16... Nd4 17. Qd3 Nxe6 { Finally the e pawn is gone! }) (9. e4 fxe4 10. Nxe4 e5 11. Be3 Bf5) 9... Nb4 10. Qb1 e5) 8... Ne4 { Ne4 is forced, if black wants to stay alive then play Ne4 to prevent such nasty idea!Although top engines somehow kinda favors black ignoring the e4 breakthrough. You wouldn't want to happen play a cramped position feeling white's domination both on the center and the e file do you? } 9. Qd3 (9. Qc2 d5 { d5 is forced but at least black gets a strong and powerful pawn chain. f3 needs to be played in order to kick off the knight. } (9... Nxc3 10. bxc3 Nc6 11. e4 { Once e4 is played e5 should be played! Keep that in your Dutch repertoire pal! } 11... e5 12. exf5 Rxf5 (12... Bxf5 13. Qb3 Qc8)) 10. Be3 c6 11. Ne5 { Notice the beauty of black's pawn structure. Quite lovely isn't? } 11... Nd7 12. Red1 Bd6) 9... d5 { The end of black's opening preparation. There's not much to mention in here aside from developing and making sure that white doesn't get that e4 breakthrough. Knight takes knight would only favor black since black gets a strong center after fxe4! } (9... Nxc3 { I should mention that Nxc3 is also possible if you don't wanna commit to the usual Standard and classical Stonewall Dutch. } 10. bxc3 Nc6 11. e4 e5 12. dxe5 dxe5 13. Qd5+ Kh8 14. exf5 Bxf5) 10. Ne5 { Before we dive in, let's bear with me for a second. Why move the d pawn twice? Isn't this the Stonewall Dutch? Well you are correct, this transposes to the Stonewall Dutch, however it's worth taking a look at the position. If we play d5 right away which is the Stonewall Dutch. Chances are white wouldn't aim for this set up. Instead white would have played something else in regards to the hole on the d5 square. } 10... c6 { On top of that, the Stonewall Dutch is only suitable for certain positions. In here the queen is misplaced, dismayed, and misaligned. As for the tempo, well doesn't really matter. The queen is misplaced, theres no regard for that loss of tempo. } 11. f3 Nxc3 12. bxc3 Nd7 13. Nxd7 Bxd7 14. e4 fxe4 15. fxe4 dxc4 16. Qxc4 b5 17. Qb3 a4 18. Qc2 e5 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory B - White's 'Anti-Dutch' d4 c4 Nf3 Nc3 g3 Bg2 0-0 a3!? and Qc"]
+[Site "https://lichess.org/study/q0Qj7dlX/28mqmJvG"]
+[Date "????.??.??"]
+[White "Chapter #2: MAINLINE"]
+[Black "White's 'Anti-Dutch' d4 c4 Nf3 Nc3 g3 Bg2 0-0 a3!? and Qc2 b5!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A85"]
+[Opening "Dutch Defense: Queen's Knight Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #2: MAINLINE - White's 'Anti-Dutch' d4 c4 Nf3 Nc3 g3 Bg2 0-0 a3!? and Qc"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/yTAEkk9n"]
+[Orientation "black"]
+
+1. d4 (1. Nf3 { Nf3 The Reti System, well this line is dedicated to the main line with "Catalan" Dutch but as usual both the English and the Reti usually transposes either ways since there's really no other effective systems that are as strong as this. } 1... f5 2. c4 Nf6 3. g3 d6 4. d4 e6 5. Bg2 Be7 6. O-O O-O 7. Nc3 Ne4 8. Qc2 { [%csl R9,R10,R18][%cal R1018,R918] } { What's the point of Qc2? So that if black exchange knights there wouldn't be an obligation to take with the pawn this ruining black's pawn structure. } 8... Nxc3 9. Qxc3 Bf6 10. b4 { I have to admit, other Dutch Systems such as the Main line with Catalan d4 c4 Nc3 Nf3 g3 Bg2 0-0 looks a bit merciful and easier compare it to this system. This system has been played a couple of times and it is base on my analysis the only Anti-Dutch which is effective and worry some. First and foremost white expands on the queenside leaving black to decide "How to counter this?" "Should I counter this with an attack on the center?" "Should I counter this with moves like a5?" } (10. Qc2 { White's sneaky idea in here is the move e4! What must black do to find a strong counter against this? Attack on the center? Queenside? What? } 10... Qe7 { Simply Qe7 with several ideas such as e5! } 11. e4 Nc6 { Nc6 with the idea of this particular provocative Nb5! Thus giving white an eviction notice of his queen. } 12. Be3 Nb4 13. Qb1 fxe4 14. Qxe4 d5 15. Qb1 dxc4 16. Ne5 Nd5 17. Nxc4 Bd7) (10. Re1 Nc6 11. b4 e5 12. e3 e4 13. Nd2 Ne5 14. Ba3 Nd3) 10... Nd7 { Black needs to counter this with an attack both on the queenside and the kingside. With moves like a5 and if possible e5 would pose enough problem to freeze white's asset on the queenside. } 11. Qc2 { Simply slides back the queen to safety since it is pinned by the one and only dark square bishop. } (11. Bb2 a5 12. b5 c5 13. Qd2 cxd4 14. Nxd4 Nb6 15. Rac1 e5 { Black has achieved a powerful and strong center. Black should be doing fine in here. } 16. Nc2 Be6 17. Ne3 f4! { Black provokes white's kingside for attacking chances! "Some of you may die but it's a sacrifice! I'm willing to make" -Lord Farquad Lord of Duloc supposed "King" of Duloc } 18. Nd5 f3 19. exf3 Bxd5 20. cxd5 Bg5 21. f4 exf4) 11... e5! { Simply striking towards the center, white expands on the queenside, Black would expand both on the center and the kingside! } 12. Qxf5?! { Yes, white wins a pawn but in exchange the f file is open for black's rook to take advantage of and black gets an easy development and initiative since white would necessarily have to waste two tempos to bring the queen back to safety! } (12. dxe5 Nxe5 { Nxe5 is better than with pawn takes e pawn since Qxf4! would have been complicated to decide which play should black use. } 13. Rb1 Nxf3+ 14. exf3 Be6 15. f4 c6 16. Rd1 Qc7) 12... a5! { Black provokes white's queenside expansion before harassing the queen onwards. } 13. bxa5 (13. b5 { White stubbornly tries to keep the queenside extended pawns but loses because of Nc5! } 13... Nc5 14. Qc2 e4) 13... Nc5 14. Qc2 exd4) 1... f5 2. c4 Nf6 3. Nc3 e6 4. Nf3 Be7 5. g3 O-O 6. Bg2 Nc6 7. a3!? { Probably a dubious move, yes it's true that it prevents Nb4 but what about Na5 and b3 in the near future? Has white gone mad? } 7... d6 8. b4 e5 9. d5 (9. b5 { White forces black's knight to be evicted away from his apartment. } 9... Na5 10. dxe5 dxe5 11. Qxd8 Rxd8 12. Nxe5 Nb3 13. Rb1 Nxc1 14. Rxc1 Bxa3) 9... Nb8 { Nb8 is alright black has achieved a strong central control on the center. } 10. Ng5 Ne8 11. Ne6 Bxe6 12. dxe6 c6 13. O-O { With the idea of Qc8 thus the pawn would be dead in just a couple of moves ahead. } 13... Qc8 14. e4 Qxe6 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory C - White's 'London With c4' - d4 c4 with Nc3 and Bf4!?"]
+[Site "https://lichess.org/study/q0Qj7dlX/8xmw2H9H"]
+[Date "????.??.??"]
+[White "Chapter 3#: MAINLINE"]
+[Black "White's 'London With c4' - d4 c4 with Nc3 and Bf4!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A85"]
+[Opening "Dutch Defense: Queen's Knight Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter 3#: MAINLINE - White's 'London With c4' - d4 c4 with Nc3 and Bf4!?"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/lYHFHrP8"]
+[Orientation "black"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. Bf4!? { Bf4!? Perhaps a bit dubious since white d6 would have already dislodge white's dark square's bishop. This system isn't bad but either good. But you could safely say that white's system is at least "Playable" } 4... Bb4 { Black has to snap white's knight on c3 so that the e4 breakthrough would have been suppressed. } 5. e3 Bxc3+ 6. bxc3 O-O 7. Nf3 (7. c5 { White's powerful center could be countered with Nd5 and of course b6! Bb7 and onwards... } 7... Nd5 8. Ne2 b6 9. c4 Nxf4 10. exf4 Bb7 11. Rb1 Nc6 12. Nc3 { Play Qc6! and your opening preparation is complete! You are doing good from here! } 12... Qf6) 7... d6 { The dark square bishop has successfully been dislodged. Further development on the board! } 8. Bd3 Nbd7 9. O-O b6 10. Rb1 Bb7 11. Nd2 h6 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory D - White's 'Safest System' d4 c4 with e3!?"]
+[Site "https://lichess.org/study/q0Qj7dlX/FunRQInL"]
+[Date "????.??.??"]
+[White "Chapter #4: SIDELINE"]
+[Black "White's 'Safest System' d4 c4 with e3!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A84"]
+[Opening "Dutch Defense: Normal Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #4: SIDELINE - White's 'Safest System' d4 c4 with e3!?"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/2QPSk3l2"]
+[Orientation "black"]
+
+1. d4 f5 2. c4 Nf6 3. Nf3 e6 4. Nc3 Be7 5. e3! { This is a good Anti-Dutch System. e3 is the safest set up against the Dutch and doesn't really offer heavy theoretical plus homework lines. } 5... O-O 6. Bd3 b6 7. O-O Bb7 8. b3 { b3 Bb2 is the idea behind this. Overall an outstanding system for white I have to admit (You would usually see this against Colle System players) } (8. a3 { a3 prevents Nb4 but allows Ne4 } 8... Ne4 9. Bd2 Na6 10. b4 c5 11. bxc5 Nxd2 12. Qxd2 { What should black do now to damage white's pawn structure on the kingside? Maybe even an attack is possible! } 12... Bxf3 13. gxf3 bxc5 14. Rab1 Bf6) 8... Qe8 9. Bb2 Ne4 (9... Qh5 { Black has a strong attack in here. Questions heavily relies in which system should black play in order to continue such powerful attack. } 10. Be2 g5 11. Ne5 Qh6 12. d5 a6 13. f4 g4 14. e4 Bc5+ 15. Kh1 d6) 10. Nb5 Na6 11. Rc1 c6 12. Nc3 Nxc3 13. Bxc3 c5 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory E - Sidelines - Nf3 g3 without c4! but b3!?"]
+[Site "https://lichess.org/study/q0Qj7dlX/YZVca4Ao"]
+[Date "????.??.??"]
+[White "Chapter 5#: SIDELINE"]
+[Black "Sidelines - Nf3 g3 without c4! but b3!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter 5#: SIDELINE - Sidelines - Nf3 g3 without c4! but b3!?"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/zL6gEoGe"]
+[Orientation "black"]
+
+1. d4 f5 2. Nf3 Nf6 3. g3 e6 4. b3!? { b3!? with the idea of fianchettoed bishop on b2 and usually white continues with the set up of c4. Bg2 0-0 would be played later on in the near future. This system has been played a couple of times including Hikaru Nakamura. Problem is the move b3!? made c5! possible. } 4... c5 5. Bg2 { How should black proceed? Both the wing pawn is on the board. What should black play to expand his central control? } 5... d5 6. e3 Nc6 7. O-O Be7 8. Nbd2 cxd4 9. exd4 O-O 10. Bb2 { What should black do to get his light square bishop spring unto life? Is there anything else black can do? } 10... Bd7 11. Ne5 Rc8 12. c4 Be8 { Black can reroute his light square bishop to h5! The light square bishop has finally sprung into life! } 13. Ndf3 Bh5 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory F - White's 'Sneaky Breakthrough' d4 c4 Nc3 Qc2!?"]
+[Site "https://lichess.org/study/q0Qj7dlX/fnGZ6DvF"]
+[Date "????.??.??"]
+[White "Chapter #7: SIDELINE"]
+[Black "White's 'Sneaky Breakthrough' d4 c4 Nc3 Qc2!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A85"]
+[Opening "Dutch Defense: Queen's Knight Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #7: SIDELINE - White's 'Sneaky Breakthrough' d4 c4 Nc3 Qc2!?"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/5diyd3Q9"]
+[Orientation "black"]
+
+1. d4 f5 2. c4 { You would see c4 quite often, it is the main line in the Dutch. Although other systems includes Nf3 first before c4 but it usually transposes into the main line either ways. } 2... Nf6 3. Nc3 e6 4. Qc2!? { Perhaps a bit unorthodox since white develops his queen right away in exchange for a tempo. Thus more important development is g3 and Nf3 Bg2 0-0 and onwards but Qc2 is frankly alright as well. } 4... Bb4 { Bb4 is necessary to dislodge and suppress white's control on the e4 square which the knight on f6 usually find an outpost to. } 5. e3 O-O 6. Bd2 d6 7. Nge2 c5! { c5! To suppress white's central control! Without the d4 pawn well exchanged with black's c pawn black would get a superior center against white's rebelliousness! } 8. a3 { Just kicking off the bishop. Black should exchange bishop for knight } (8. d5 { Well? White is provoking black's center by d5! what should white do to resolve this? Remember the top I gave when e4 is played? Well does this look like e4 to you? well it's d5! but the tip also works on various breakthrough as well. } 8... e5 { e5! Black either has to stop this with the move e5! Or Ne4 and of course if white has a strong counterplay to meet e4. In here it's d5 but it also works against d5. } 9. f3 Nbd7 10. Qxf5!? { White wins a pawn but in exchange white is down a tempo and his kingside would have been in risk thanks to the open f file from black's rook. A dangerous choice I have to say for white. } 10... Nb6 11. Qd3 e4 { With a clear intention of provoking white's kingside. In the Dutch you will see typical sacrifices from the smallest pawn to the highest queen. All in the name of victory and checkmate! } 12. Nxe4 (12. fxe4? { [%csl R4,R30,R31][%cal R304,R5931,R4530] } { fxe4? Weakens the kingside thus exploitable on the dark square weakness diagonal on white's kingside. } 12... Ng4 13. Nf4 g5) 12... Nxe4 13. Bxb4 Qh4+ { Qh4 is necessary to probe white's king. Thus an immediate capture of knight to pawn followed by pawn takes bishop. } 14. g3 Nxg3 15. Nxg3 cxb4 16. O-O-O Na4) 8... Bxc3 9. Bxc3 Ne4 { Finally! Black now has a good outpost!Usually white would castle queenside to forward the rook and support the center via Re1 or Rd1. depends on white's option but black would get a strong attack by then! } 10. f3 Nxc3 11. Nxc3 cxd4 12. exd4 Bd7 13. O-O-O Nc6 14. d5 Ne5 15. c5 Rc8 16. Qb3 Qe7 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory G - Various Anti Dutch Systems"]
+[Site "https://lichess.org/study/q0Qj7dlX/tVngEWfp"]
+[Date "????.??.??"]
+[White "Chapter #8: SIDELINE"]
+[Black "Various Anti Dutch Systems"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A84"]
+[Opening "Dutch Defense: Rubinstein Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #8: SIDELINE - Various Anti Dutch Systems"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/h6ZhvYs8"]
+[Orientation "black"]
+
+{ So what happens if White avoids g3 and Bg2 ? At top level this is rather rare, but seen quite often lower down. I would suggest a plan based on ...d6 ...e5 and ...g6 ...Bg7 if possible developing the Bishop to a nice square. But first lets introduce ourselves to White's possibilities. } 1. d4 f5 2. c4 (2. Nf3 e6 3. Bg5 { This system was introduced in the Chessable course "Anti Dutch with Bg5" or "Destroy the Dutch" Particularly this course really interested me but found rather a mere disappointment since this system could easily be countered. (Reminds me of the good ol' Beat the Caro Kann with the Exchange Variation. Different course includes "Smash the Caro Kann" and of course WIM Sopiko's Chess24 "Beat the Caro, French, and Pirc" I could go on and on! ") } 3... Nf6 4. Nbd2 { This system aims for the immediate e4 breakthrough and an assault on black's central pressure. Both of which are unpleasant since in the Dutch the e5 breakthrough must be avoided or at least have a strong counterplay against it. } 4... Be7 5. Bxf6 { Black's pressure on the e4 square is gone since the knight on f3 has been detached. I can see why this Anti Dutch system attracted many both amateur and professional players. } (5. c3 { Black delays the movement on tbe e4 breakthrough but shifts his attention on tje prized attack on black's kingside. } 5... O-O 6. h4 b6 7. Bxf6 Bxf6 8. e4 d5 { Remember, cannot let the exchange of d pawns happen without having a strong counterplay against it! } 9. e5 Be7 10. Bd3 c5) 5... Bxf6 6. e4 O-O { Obviously black cannot exchange pawns since this would both cause a tempo and also weaken the e file. Black doesn't have to worry doubling up pawns since it would be anchored by the g pawn. } 7. Bd3 d5 8. exf5 exf5 9. O-O Nc6 10. Nb3 Qd6) 2... e6 3. Nc3 Nf6 4. e3 Be7 5. Bd3 O-O { Theres not much to explain aside from develop your pieces and to also set up your typical Dutch System. } 6. Nge2 d6 7. Qc2 { White's intention is to aim cor the e4! breakthrough. In all honesty theres really not much of a good way to counter this particular e4 thrust. But remember e4 can be met with e5! } 7... g6 { Just to support the center by just a little g6! } 8. e4 Nc6 9. a3 e5 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory H - Blackburne's and Karpov's d4 g3 Nh3!? System"]
+[Site "https://lichess.org/study/q0Qj7dlX/mqt2y8pd"]
+[Date "????.??.??"]
+[White "Chapter #9: SIDELINE"]
+[Black "Blackburne's and Karpov's d4 g3 Nh3!? System"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A81"]
+[Opening "Dutch Defense: Blackburne Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #9: SIDELINE - Blackburne's and Karpov's d4 g3 Nh3!? System"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/TacV0tlh"]
+[Orientation "black"]
+
+1. d4 f5 2. g3 Nf6 { We will continue with our standard Dutch Defence System. (Not much to annotate in here aside from the move Nh3! For white. } (2... e6 { Another move order would have been e6 but it usually transposes into the mainline eitherways. } 3. Bg2 Nf6 4. c4 { In here white ignores the immediate Nh3! But instead aimed for the queenside expansion (So that d5 the Stonewall Dutch would be countered) } 4... Be7 5. Nh3! { This Anti-Dutch is an old idea of none other than Anatoly Karpov... (First introduced by none other than Blackburne himself) This was made famous at the year 1910... Popularity rose from 1920-1930 once again. It lost popularity since others prefer the usual system against the Dutch. As of today it is still being played and currently growing stronger. (GM Vidit once beat GM Simon Williams in a game of blitz) } 5... O-O 6. O-O d6 { Black would aim for the e5 thrust since white's misplaced knight led white to play positionally instead of aggressive play. } 7. b3 c6 { Qc7 outpost which is the reason why c6 is instead played... } 8. Nd2 (8. Bb2 Qc7 9. Nd2 e5 10. e4 Na6 11. Qe2 h6 12. dxe5 dxe5 13. Rad1 Bb4 { An Early Nh3 - Theory-131. An Early Nh3 Theory 1: 8. Bb2, 9. Nd2, 10. e4 }) 8... e5 { Always aim for the e5 major breakthrough if necessary or possible. This is the standard idea of our Dutch Defence! } 9. dxe5 dxe5 10. Nf3 Qc7 11. Bb2 { White pressurizes our e5 pawn. How must black defend? Is it even possible or maybe hopeless? } 11... Ng4 12. Qc2 Na6 13. a3 Nc5 14. Nd2 a5) 3. Bg2 e6 4. Nh3! { This Anti-Dutch is an old idea of none other than Anatoly Karpov... (First introduced by none other than Blackburne himself) This was made famous at the year 1910... Popularity rose from 1920-1930 once again. It lost popularity since others prefer the usual system against the Dutch. As of today it is still being played and currently growing stronger. (GM Vidit once beat GM Simon Williams in a game of blitz) } 4... d5 { Eventually d5 has been proven the best move in here. White ignores the center and develops his knight in the rim of the board. The knight on h3 can be developed to f4 or f2 in the near future to support the e4 thrust. } 5. c4 c6 6. Qc2 Bd6 { Prepares to tuck in the king to safety by castling 0-0... } 7. O-O O-O 8. Bf4 { Taking the bishop is too shabby since bishop takes bishop would only be met with Nxf4 with a good outpost... Or even fxe4?!? Is also possible... It strengthen white's control of the e5 square with both the f4 and d4 pawn. Besides it also opens up the g file. Black would have been vulnerable to attack. } (8. Nd2 Nbd7 { With intention of developing both knight pair to f3 and f4 to bedazzle black's central control. } 9. Nf3 Ne4 10. Nf4 Qe7 11. c5 Bc7 12. Nd3 g5! { With a strong attack on the kingside! }) 8... Ne8 { Ne8 would have been a better move so that in case either white dismisses the exchange or accepts the exchange. Black can reinforce his knight to d6. } 9. Bxd6 Nxd6 10. Nd2 g5 { Expands on the kingside with a potential attack! } 11. c5 (11. b4 { b4 expands on the queenside but would have been easily countered with the sooner or later a5! } 11... Nd7 12. a4 f4 13. gxf4 g4 14. Ng5 Nf6) 11... Nf7 12. f4 g4 { End of opening preparation. Black is doing roughly fine in here. By fine meaning to say with a strong attack! } *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory I - Different London System c3!? or c4! Classical"]
+[Site "https://lichess.org/study/q0Qj7dlX/gRgaq9Gc"]
+[Date "????.??.??"]
+[White "Chapter #10: SIDELINE"]
+[Black "Different London System c3!? or c4! Classical"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #10: SIDELINE - Different London System c3!? or c4! Classical"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/yATI58TU"]
+[Orientation "black"]
+
+1. d4 f5 2. Bf4 { This is the London System... I know for a fact that this opening system could be a wee bit boring to play against. But oh well! Here goes nothing! } 2... Nf6 3. e3 b6 4. Nf3 { We fianchetto the bisbop to b2 to exploit over the light squares around white's diagonal a8-h1. } 4... Bb7 5. Be2 e6 6. O-O (6. c4 { c4! Transposing back to the usual main line... } 6... Be7 7. O-O Ne4 8. Nbd2 Nxd2 9. Qxd2 O-O) (6. Nc3 Bb4 7. O-O Bxc3 8. bxc3 O-O) 6... Bd6!? { To counter attack white's london bishop. Bishop takes bishop would only be beneficial for black since this would triple up black's central pawn. } 7. Bxd6 cxd6 8. c4 d5 { Strikes towards the center... } 9. Nc3 dxc4 10. Bxc4 Nc6 11. Rc1 O-O *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory J - White's Bewildered 'Staunton Gambit' with d4 f4 e4!"]
+[Site "https://lichess.org/study/q0Qj7dlX/GBO70fmi"]
+[Date "????.??.??"]
+[White "Chapter #11: MAINLINE"]
+[Black "White's Bewildered 'Staunton Gambit' with d4 f4 e4!"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A83"]
+[Opening "Dutch Defense: Staunton Gambit, Alekhine Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #11: MAINLINE - White's Bewildered 'Staunton Gambit' with d4 f4 e4!"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/V7SSd0ft"]
+[Orientation "black"]
+
+1. d4 f5 2. e4 { White sacrifices a pawn for quick development, hoping to launch an attack against Black's�kingside, which has been somewhat weakened by 1...f5. Black can decline the gambit with 2...d6, transposing to the�Balogh Defence, but accepting the pawn with 2...fxe4 is considered stronger.Although the Staunton Gambit was once a feared weapon for White, it is rarely played today, since theory has shown how to neutralise it, and White scores only about 50 percent. } 2... fxe4 { Studies have shown that pawn takes pawn is the best way to meet the Staunton Gambit. There are no other better ways to meet the Staunton Gambit aside from fxe4. I do believe that despite of theoretical lines which neutralizes the Staunton Gambit. The Staunton Gambit remains feared and respectable. There are no other better openings which gives white a guaranteed initiative which include an immediate pawn sacrifice in the Dutch. } 3. Nc3 (3. f3 { White provokes black to take the pawn but in exchange for initiative and assault. We can't fuel white's attack or otherwise suffer the inevitable. } 3... d5 4. Nc3 Nf6 { As mentioned before... Sacrifice if necessary. Give back the pawn or otherwise suffer white's dominant position. } 5. Bg5 { Developing move. This is primarily made to patch up the weaknesses on black's kingside. Can also be reinforced against a tidal attack from white. } 5... Bf5 6. fxe4 Nxe4 7. Nxe4 Bxe4 8. Nf3 Qd7 9. Be2 Nc6 10. O-O e6 { End of Opening Preparation... Black has successfully tranquilize white's Dangerous Staunton Gambit. }) (3. Nd2 { The American Attack. I've always wondered why there's not much openings associated with the name "American" Anyways back to the Staunton Gambit.. White simply develops the knight and nothing else... } 3... Nf6 4. f3 { White would of course tempt black into taking the pawn. This might look like a promising and beneficial idea. Taking the pawn thus the weak d pawn is gone? No! } 4... d5 5. c3 Nc6 6. Bb5 a6 { It does create a double pawn... But black's central pawns are it's main peers and advantage. } 7. Bxc6+ bxc6 8. fxe4 dxe4 9. Ne2 Bf5 10. O-O e6) 3... Nf6 { Trying to hold unto the pawn... (But black has to make amends and give back the pawn. There's really not much black can do but aim for equality at the beginning of his game. } 4. Bg5 g6 { With intention of playing safe. Black aims for a simplified and less in depth risk in the opening and chose to settle to fianchetto, Nf6, and of course shorr castle with 0-0. } 5. h4 { White's provocative attack would be met with an assault on the center... } 5... d5 6. h5 Bf5 { The only good move to make amends to white's probed attack... } 7. Bxf6 exf6 8. g4 Be6 9. hxg6 Qe7 { As mentioned before... Black must give back the pawn if necessary to tranquilize white's feasible assault on the kingside. } 10. Nge2 Nc6 11. Nf4 O-O-O 12. Rxh7 Rxh7 13. gxh7 Bh6 { We would pick up the dangling h pawn soon... } *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory K - Korchnoi's Anti Dutch with a3! b4!?"]
+[Site "https://lichess.org/study/q0Qj7dlX/NnYjPOW5"]
+[Date "????.??.??"]
+[White "Chapter #12: SIDELINE"]
+[Black "Korchnoi's Anti Dutch with a3! b4!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense: Janzen-Korchnoi Gambit"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #12: SIDELINE - Korchnoi's Anti Dutch with a3! b4!?"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/ihJDCjZB"]
+[Orientation "black"]
+
+1. d4 f5 2. h3 Nf6 { With a clear intention of playing g4. Thus this system is named after none other than the Soviet-Swiss GM Victor Korchnoi. This system has been proven an Anti-Dutch system. White disrupts black's kingside and even weaken it. } 3. g4 (3. Bf4 { Transposes into the usual London System with Bf4! Keep in mind that h3 is sometimes intentional just so to give tje light square bishop a bit of a breathing place. } 3... d6 4. e3 g6 { The Leningrad Dutch is perhaps a better system in here to meet the tedious London System! } 5. Nf3 Bg7 6. Bb5+ Nc6 7. O-O O-O) 3... d5 { It is necessary to transpose the position into a Stonewall Dutch structure. The Korchnoi Attack is venomous and dangerous. White is even willing to sacrifice his rook for a bishop and a pawn. An attack on the slightly weakened kingside is a risky battle. } 4. Bg2 (4. g5!? { White breaks the opening principle of moving pawns more than three times in the first eight moves. White's only reason in bere is to disrupt black's knight of f6 and make some problems on the kingside. } 4... Ne4 { The knight can be rerouted to d6 but in the meantime e4 is a good outpost! } 5. Nf3 c5 { It is important to strike towards the center with the move c5! } 6. c4 { Take white's central d pawn. } 6... cxd4 7. Qxd4 e6 { Stabilizes the center... } 8. cxd5 Qc7! { Threatening to take the dark square bishop and delivering a devastating checkmate! Attack the queen with your bishop } 9. Be3 Bc5 10. Qe5 Bd6 11. Qd4 { Develop your knight to a5... } 11... Na6 12. Nc3 Nxc3 { Exchanging pieces are the key to simplification... } 13. Rc1 Nb5 { Slides back the knight attacking the queen. } 14. Rxc7 Nxd4 15. Rxc8+ Rxc8 16. Bxd4 Bb4+ 17. Kd1 O-O { Black is frankly already winning in here! }) (4. Nf3 c5 { Without white's foothold on the center and decided to attack the kingside without any basic foundation of an attack. White's center remains vulnerable. } 5. c4 dxc4 6. Nc3 { The c pawn remains fairly weak so black doesn't really win a pawn in here since the c pawn remains undefendable. } 6... e6 { Simply defend and stabilize the center would frankly be alright... } 7. e3 cxd4 8. exd4 Bb4 9. Bg5 h6 10. Bd2 O-O 11. g5 { Provoking black's kingside... } 11... hxg5 12. Nxg5 Qxd4) 4... c6 5. c4 { logical thrust,trying to provoke black's well fortified center... Defend the center... } 5... e6 6. gxf5 exf5 7. cxd5 Nxd5 8. Qb3 a5 { With clear intention of a4 thus forcing white's queen to go away then the light square bishop can by then be developed } 9. Nc3 Nxc3 10. bxc3 a4 11. Qc2 Bd6 { Simply take the pawn and move ahead in life... } 12. e4 fxe4 13. Qxe4+ Qe7 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory L - White's Killer Nc3 Bg4!? and Early Bg4!?"]
+[Site "https://lichess.org/study/q0Qj7dlX/m8JTrClg"]
+[Date "????.??.??"]
+[White "Chapter #13: SIDELINE"]
+[Black "White's Killer Nc3 Bg4!? and Early Bg4!?"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense: Hopton Attack"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #13: SIDELINE - White's Killer Nc3 Bg4!? and Early Bg4!?"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/bJI0qGxl"]
+[Orientation "black"]
+
+1. d4 f5 2. Bg5 { The Bg5 Hopton Attack is frankly heavily associated with an immediate checkmate since h6 is frankly weakening. Light squares around black's kingside is at steak so expect an immediate danger. } (2. Nc3 { Nc3 with an intention of attacking black's f5 pawn with e4! Of course black wouldn't let that happen. } 2... Nf6 3. Bg5 { An effective Anti-Dutch, thus black is obligated to transpose into a Stonewall Dutch since black's center is compromised. } 3... d5 4. Nf3 e6 5. e3 Bd7 6. Be2 Bd6 7. Nb5 Bxb5 8. Bxb5+ c6 9. Bd3 O-O) 2... h6 { h6! Perhaps risky but Nf6 isn't even playable because bishop takes knight is already weakening. } 3. Bh4 { This effective Anti-Dutch is venomous and dangerous. No wonder why theres a Chessable course dedicated to it (But with Nc3) } 3... g5 { An absolute madman's repertoire! The Dutch Defence for madman it is! (Like Simon Kim Williams) } 4. e3 { Pawn takes bishop leads to checkmate with Qa5#! So better to play Bb7 first, keep in mind that white with Qa5+ is obselete. } 4... Bg7 5. Qh5+ (5. Bg3 c5 { Black should attack on the center since theres really no good counterplay for black. Developing is also logical. } 6. c3 Qb6 { With intention of taking the b2 pawn (Exception if white has a venomous plot) I suggest developing your pieces now before white gets ahold of the kingside. } 7. Qc2 d5 8. h4 { h4 a battle for black's vulnerable kingside. But not to worry! Theres so much pieces in legion to defend black's kingside. It would have been well fortified by then. } 8... Nc6 9. hxg5 hxg5 10. Rxh8 Bxh8 11. Nf3 Bf6 12. Nbd2 Bd7 13. O-O-O cxd4 14. exd4 g4) 5... Kf8 6. Bg3 Nf6 { Attacking the queen this forcing him to retreat and proceed with the usual developing move. } 7. Qg6 (7. Qd1 { A hit and run to black's face. Just trying to provoke black into succumbing to white's dominant attack on the kingside. } 7... c5 8. dxc5 Ne4 9. c3 Nxc5 10. Nd2 Nc6) 7... e6 8. h4 (8. Be5 { Be5 is the best move in here. But would be indulged into an early endgame. } 8... Nc6 9. Bxf6 Qxf6 10. Qxf6+ Bxf6) 8... Nc6 9. hxg5 Ne7 { The queen is now trapped! } *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory M - Other Systems - Try the Dutch Against the 'English' Opening!"]
+[Site "https://lichess.org/study/q0Qj7dlX/vJpdyHAl"]
+[Date "????.??.??"]
+[White "Chapter #13: Other Systems"]
+[Black "Try the Dutch Against the 'English' Opening!"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A10"]
+[Opening "English Opening: Anglo-Dutch Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #13: Other Systems - Try the Dutch Against the 'English' Opening!"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/ofi3lXEZ"]
+[Orientation "black"]
+
+1. c4 { This is an opening system against tje standard English Opening with both Botvinnik and of course Brehem System. The other sideline with the immediate d4 could easily be retaliated since it would only transpose into the main line with c4 d4 in which are all covered in here. } 1... f5 2. Nc3 Nf6 3. g3 e6 { This opening system is dedicated for those "Diehard" English Opening players. With no regard to transpose to the best c4 d4 system white chosed to play quite safe. (The English Opening is safe against immediate counterattack on the kingside, center, and queenside.) } 4. Bg2 Be7 5. e3 (5. e4 { This is the Botvinnik System. White has committed himself from the standard d4 c4 system. This system isn't really bad and I don't see it inferior either. Preferably safer I have to admit. } 5... Nxe4 { The e4 breakthrough is quite unique and dangerous. An abstract thrust which would lead to complications for black. As usual the e4 breakthrough is often refrained but made possible by white... Black should take extra precautions. } 6. Nxe4 fxe4 7. Bxe4 O-O { The f file is quite dangerous, ready to be exploit by black's rook on the 8th rank it is! } 8. d4 d5 9. Bc2 Nc6) 5... O-O 6. Nge2 d6 { e5 is quite a beautiful idea in the near future. But in the meantime transposing to a Stonewall Dutch is preferably better in here. } 7. O-O c6 { With plans to make amend with d5! In tje near future. I do believe that black's position is roughly preferable. } 8. b4 { Expands on the queenside. A better sideline in here but I doubt you'll even see this. Probably a well prepared opponent I guess... } (8. d4 { Now we are back to our d4 c4 system. The mainline Dutch it is! White's center remains well fortified. Black needs to break this up with e5! } 8... e5 9. d5 { White expands and extends his center pawn to d5. Black needs to counter this with a5! Shifting his counterplay on the queenside. } 9... a5 10. b3 Qc7 11. e4 Na6 12. Be3 Bd7) (8. b3 { White ignores the center and decided to play b3 with clear intentions of playing Bb2 fianchetto. Black should proceed with e5! } 8... e5 9. Bb2 Na6 10. d3 Qe8 11. Qd2 Qg6 12. Ba3 Bd7) 8... e5 9. d4 Be6 10. d5 cxd5 11. Nxd5 Nbd7 12. Bb2 Nb6 *
+
+
+[Event "Dutch Defence - New Amsterdam System: Theory N - Other Systems - Try the Dutch Against the 'Reti' Opening!"]
+[Site "https://lichess.org/study/q0Qj7dlX/JPeirfML"]
+[Date "????.??.??"]
+[White "Chapter #14: Other Systems"]
+[Black "Try the Dutch Against the 'Reti' Opening!"]
+[Result "*"]
+[Annotator "https://lichess.org/@/ShreksGonGiveItToYa"]
+[Variant "Standard"]
+[ECO "A04"]
+[Opening "Zukertort Opening: Dutch Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Chapter #14: Other Systems - Try the Dutch Against the 'Reti' Opening!"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/hcvfbtwe"]
+[Orientation "black"]
+
+1. Nf3 { Against the Reti System. Pawn to f5 is also a playable system. There's not much to cover in here since yet again, white would usually transpose this back to the c4 d4 system. But well, we will cover the sideline attempts in here. } 1... f5 2. c4 { Transposing back to the d4 c4 sideline system. We would be back to the mainline Dutch in no time! } (2. e4 { e4 is an interesting gambit but transposes back to the Staunton Gambit. } 2... fxe4 3. Ng5 Nf6 4. d3 e5 { Can't just keep grabbing pawns in here. We have to develop our pieces aswell! Taking the pawn would only feed and fuel white's furious initiative. Besides white's knight is also misplaced on g5 so, black is the one who's doing better in here. } 5. Be2 Bc5 6. O-O O-O) 2... Nf6 3. g3 e6 4. Bg2 { This position was covered in the English Opening section and the mainline Dutch system. I would keep this more of a inclusive and brief introduction. } 4... Be7 5. O-O O-O 6. b3 { I've noticed that majority of the Reti System players refrain from playing d4 but b3! Like Hikaru Nakamura. The queen's bishop fianchetto is also dangerous since it provokes black's dark squares on the Kingside. } 6... c6 { Transposing to the Stonewall Dutch is tje way to go in here. A safe and solid system to meet the Queen's fianchetto system. } 7. Bb2 d5 8. e3 Bd6 9. Qc2 Qe7 10. d4 (10. Ne5 { White's knight usually find outpost on e5. But not to worry! Knight on f6 would also find counterplay on the e4 square. } 10... b6 { Can't let the light square bishop be stuck down to the eighth-rank do we? We have to do something about it! } 11. d4 Bb7 12. f4 Nbd7 13. Nc3 Ne4) 10... b6 { Can't just let our light square bishop be stuck down at the eighth-rank do we? We have to do something about it! } 11. Nc3 Nbd7 *
+
+
+[Event "Classical Dutch: Simon William's Killer Dutch: The Dutch"]
+[Site "https://lichess.org/study/4loYRBhD/LM3B1U06"]
+[Date "2022.11.30"]
+[White "Middlegame Guide: Do's and Don'ts #1"]
+[Result "*"]
+[Annotator "https://lichess.org/@/piefaceispurple"]
+[Variant "Standard"]
+[ECO "A80"]
+[Opening "Dutch Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Middlegame Guide: Do's and Don'ts #1"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/XDhgAhpy"]
+[UTCDate "2022.11.30"]
+[UTCTime "09:37:27"]
+[Orientation "black"]
+
+1. d4 { Credit to @Piefaceispurple! His original study can be found in here https://lichess.org/study/4loYRBhD } 1... f5 { The Dutch is one of the most (if not the most) aggressive response to 1.e4 (or 1.c4 and 1.Nf3). In this study we will be following almost (if not all) of GM Simon Williams' (AKA GingerGM) Classical Dutch or as he calls it the Killer Dutch.
+This study will be organized into 3 sections. Theory, Quizzes, and Master Games. } *
+
+
+[Event "Classical Dutch: Simon William's Killer Dutch: The Rules of The Dutch"]
+[Site "https://lichess.org/study/4loYRBhD/EPmywNqD"]
+[Date "2022.11.30"]
+[White "Middlegame Guide: Do's and Don'ts #2"]
+[Result "*"]
+[Annotator "https://lichess.org/@/piefaceispurple"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Middlegame Guide: Do's and Don'ts #2"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/C9mQLUqQ"]
+[UTCDate "2022.11.30"]
+[UTCTime "09:37:27"]
+[Orientation "black"]
+
+{ Simon Williams has Important Rules to successfully play The Dutch.
+1. Prevent White from pushing e4.
+2. If White pushes to e4 you MUST push to e5.
+3. If White pushes to e4 and you can't push e5 you MUST push to f5.
+4. If White pushes to d5 push to e5
+5. If White does not Fianchetto the Light Squared Bishop you should Fianchetto your Light Squared Bishop
+
+In the Following Chapters whenever these rules pop up I will mention it. } *
+
+
+[Event "Classical Dutch: Simon William's Killer Dutch: Dutch Main Line"]
+[Site "https://lichess.org/study/4loYRBhD/LDnP8Ei0"]
+[Date "2022.11.30"]
+[White "Middlegame Guide: Do's and Don'ts #3"]
+[Result "*"]
+[Annotator "https://lichess.org/@/piefaceispurple"]
+[Variant "Standard"]
+[ECO "A96"]
+[Opening "Dutch Defense: Classical Variation, Huisl Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Middlegame Guide: Do's and Don'ts #3"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/nX51aAk9"]
+[UTCDate "2022.11.30"]
+[UTCTime "09:37:27"]
+[Orientation "black"]
+
+1. d4 f5 { Obviously The Dutch. } 2. Nf3 e6 3. g3 Nf6 { This is as Simon Williams says Stage 1 of your opening. Pushing e6 and planting the knight on f6. } 4. Bg2 Be7 5. O-O O-O 6. c4 d6 { This is Stage 2. Placing the Bishop on g2, castling and d6. The main idea of d6 is to latter push e5. } 7. Nc3 { Nc3 by white prepares e4. Our rules state we must prevent e4 so. } 7... Ne4 { [%cal G5245,R1828,R310] } { This move is critical and does a couple things. First, it prevents white from pushing e4. Secondly, it opens up the DSB. White has two options now take of e4 or place the Queen on c2. We will look at both in the next chapters. } *
+
+
+[Event "Classical Dutch: Simon William's Killer Dutch: Dutch Main Line: Qc2"]
+[Site "https://lichess.org/study/4loYRBhD/vnU2AJTs"]
+[Date "2022.11.30"]
+[White "Middlegame Guide: Do's and Don'ts #4"]
+[Result "*"]
+[Annotator "https://lichess.org/@/piefaceispurple"]
+[Variant "From Position"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Middlegame Guide: Do's and Don'ts #4"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/qPtNFzqg"]
+[FEN "rnbq1rk1/ppp1b1pp/3pp3/5p2/2PPn3/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2022.11.30"]
+[UTCTime "09:37:27"]
+[Orientation "black"]
+
+{ Qc2 is the most natural move forcing Black to make a decision about the Knight. } 1. Qc2 Nxc3 { TAKE THE KNIGHT. It continues to prevent White from pushing e4. White now has a decision Queen takes (More natural) or Pawn takes. } 2. Qxc3 { Here Black has two moves Bf6 or a5. Williams Suggests a5 but you can experiment with Bf6 if you like. } (2. bxc3 { Here White has the idea of pushing e4. Following our rules first can we stop it. NO, so we must than plan to play e5. } 2... Nc6 { Thus, Nc6 must be played. } 3. e4 (3. d5 Na5 { Targeting Whites weak structure. } 4. Qa4 { Protecting and Attacking. } 4... b6 5. dxe6 Bxe6 6. Nd4 { Here is where some fun begins. Sacrifice the Rook on a8. } 6... Bxc4 7. Nc6 Qd7 8. Nxe7+ Qxe7 9. Bxa8 Rxa8 { [%csl R23,R14,R21,G43,G50,G41,G48,B18,B8,R2][%cal G2635,G357,G3226] } { Black is objectively better here. The light squares around the king are weak. We have a solid pawn structure. Whites Pawn Structure is split. We have a great square for our Knight in the future. And Blacks Bishop doesn't have any productive spots on the board. }) 3... e5 { As stated we must meet e4 with e5. } 4. dxe5 (4. Re1 f4) 4... dxe5 { If White does not take the pawn of f5 push to f4. } 5. exf5 (5. Rb1 f4 6. Rb5 Qd6 7. Rd1 Qf6 8. gxf4 exf4 9. e5 Qh6) (5. Rd1 Qe8 6. Rd5 Be6 7. exf5 Bxf5 8. Qb2 Be4 9. Qe2 Bxd5 10. cxd5 Nd8 11. Qxe5 Bc5 12. Qxe8 Rxe8 13. Bf4 { This is not ideal but playable }) 5... Bxf5 6. Qb3 Be4 { Targeting Whites Light Squared Bishop. } 7. Nh4 Bxg2 8. Nxg2 b6 9. c5+ Kh8 { From Here go Attack the King } 10. Ba3 Na5 11. Qa4 Qd3) 2... a5 3. b3 Bf6 { Building up for e5. and preventing White from pushing to d5 } 4. Bb2 Nc6 { Even more building for e5. Now } 5. Qd3 e5 { And that lovely e5 break. If White knows what he is doing play will follow. } 6. dxe5 dxe5 7. Qd5+ Kh8 8. Qxd8 Rxd8 9. Rfd1 { White's main ideas are, planting The knight on c5 and trading off your knight who is protecting the rook. Thus } 9... Re8 { Just move the rook out of the way. We know have some terrific central pawns. } (9... e4 10. Rxd8+ Bxd8 { You can play like this but the position is rather cramped. }) 10. Ne1 { If White continues with this central idea. } 10... a4 11. Bxc6 bxc6 { Here White has two main plans. f4 or Nd3. } 12. Nd3 (12. f4 exf4 { And now you are very happy. } 13. Bxf6 gxf6 14. gxf4 Rxe2 15. Rd8+ Kg7 16. bxa4 c5 { [%cal G5849,G497] }) 12... e4 13. Bxf6 (13. Nc5 Bxb2 14. Rab1 a3 { And now you are super happy. }) 13... exd3 { And now you are getting in and winning material. } 14. Bb2 dxe2 15. Re1 f4 16. gxf4 Bh3 { [%csl R14,R23,R21,R7,R5,R9,G12][%cal G235,G5659,G593,G6020] } { Now Black is looking very pleasant. Looking to come to f1 to cause some promotion threats. some wonderful files for the rooks. White has some very weak white squares. A bishop with no purpose and life. And the ever growing threat of promotion. } *
+
+
+[Event "Classical Dutch: Simon William's Killer Dutch: Dutch Main Line: Nxe4"]
+[Site "https://lichess.org/study/4loYRBhD/p0UydMEW"]
+[Date "2022.11.30"]
+[White "Middlegame Guide: Do's and Don'ts #5"]
+[Result "*"]
+[Annotator "https://lichess.org/@/piefaceispurple"]
+[Variant "From Position"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Middlegame Guide: Do's and Don'ts #5"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/SiKRsbCv"]
+[FEN "rnbq1rk1/ppp1b1pp/3pp3/5p2/2PPn3/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2022.11.30"]
+[UTCTime "09:37:27"]
+[Orientation "black"]
+
+{ Taking on e4 leads to very strange and dynamic positions. } 1. Nxe4 fxe4 { White has two real options here. Nd2 the main line or rather interesting Ne1. } 2. Nd2 { We must than play d5. protecting e4. } (2. Ne1 d5 3. f3 Nc6 4. fxe4 Rxf1+ 5. Kxf1 dxc4 6. Be3 b5 7. Nf3 Qe8 { [%cal G6039,G5659,G593,G5849] } { To prevent these ideas white must play } 8. d5 Nb4 9. a3 Na6 { To prevent this white must play } 10. b4 { And the rather strange } 10... Kh8 { Preparing for an all out attack on whites king. }) 2... d5 3. f3 Nc6 4. fxe4 Rxf1+ { Here White has a couple options. } 5. Nxf1 (5. Kxf1 { The point of this move is to keep Whites Knight in a good spot and possible jump it to f3. } 5... dxc4 { If white continues with the plan. } 6. Nf3 b5 7. Be3 { Protecting the pawn. } 7... Qe8 { To prevent all the ideas on screen white must play. } 8. d5 Nb4 9. a3 Na6 { Now the critical move by white. } 10. b4 { And here simon suggests } 10... Kh8 { It is rather slow. However, it gets the king safe and allows for black to start a vicious attack. }) 5... dxc4 { [%csl G26,G50,G49,G48,R9,R8] } { Look at that 4 v 2 } 6. Be3 { Protecting the pawn. } 6... Bd7 { [%cal G5133,G3324,G4933,G262,G331,B5160,B6039] } { This an interesting move that Simon recommends planning to play for promotion and possibly coming to the kingside to help in the attack. } *
+
+
+[Event "BCF-chT 0102 (4NCL)"]
+[Site "Birmingham"]
+[Date "2002.03.23"]
+[Round "7.1"]
+[White "Arkell, Keith C"]
+[Black "Williams, Simon Kim"]
+[Result "1-0"]
+[WhiteElo "2463"]
+[WhiteTeam "Thistle White Rose"]
+[BlackElo "2375"]
+[BlackTeam "Midland Monarchs"]
+[Annotator "Fatty"]
+[Variant "Standard"]
+[ECO "A40"]
+[Opening "Horwitz Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Arkell, Keith C - Williams, Simon Kim"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/v15CyKJa"]
+[Orientation "black"]
+
+1. d4 e6 { Simon Williams love playing e6, delaying the move f5 right away. Point in here is Simon wants to tempt white playing the move e4! Which in this case would have effectively transpose to the French Defence. He also wants to avoid this pesky Bg4 move order. An effective "Anti-Dutch". Even I lost to this! The Hopton Attack! } 2. Nf3 (2. e4 { This would effectively transpose to the French Defence. Simon Williams happen to be an expert on the French Defence. His field on the French Defence has always been phenomenal. He had a DVD on the French Defence. It was recorded a long time ago but I do believe it's still effective. I also happen to have a French Defence course in here. Heres the link for Simon Williams French Defence DVD: https://gingergm.com/library/killer-french. (25.50 £)                                               My course for the French Defence: https://lichess.org/study/GZi874Eu (0.00 £) } 2... d5 3. e5 c5 4. c3 Nc6 { Aight, thats enough. You definitely need to add the French Defence in your repertoire. }) 2... f5 3. g3 Nf6 4. Bg2 { White delays expanding on the center via c4. Very clever indeed. Keeping the tension on the center. See what black is going to do. Even the tempting d5!? Might seem clever but the Stonewall Dutch is pretty much what Simon Williams have been avoiding. } 4... Be7 5. O-O O-O 6. Nbd2 Nc6 7. a3 a5! { White is planning to expand via b4! Then most probably; c4!, Qc2! Would have been a real douche-nozzle (Annoying). But yet again this is a clever idea. } 8. b3 Qe8 { Theres no pulling back the genie from the bottle! Black decided to play Qe8 hoping to find some attacking chances on the kingside. Simon Williams have a lot of notable games via kingside attack on the Dutch. Something like Qh5, Ng4, f4! Very dangerous for white if he doesn't do anything and continue his escapade via queenside expansion. } (8... d5 { The Stonewall Dutch is quite an idea in here. But I wouldn't really wanna recommend it since it leaves a huge hole on the e5 square. Might be on the future I could build a promising friendship on the Stonewall Dutch. But as of now my opinion against it remains the same. } 9. c4 Ne4 10. Bb2 Bd7 11. Rc1 g6) 9. Bb2 Qh5 10. e3 d6 11. Ne1 { White is hoping to exchange queens in here. Effectively extinguishing Simon William's wrath on the kingside. This furious attack however was short live since black wasn't able to do much in here. } 11... Qh6?! { Refusing to give in. Black is ready to launch a furious and devastating attack on the kingside. Even if white gets a reasonable counter attack. Would most probably extinguish the attack. Simon Williams doesn't care. Regardless if inferior, if theres a will theres a way. To triumph without risk is to triumph without glory! } (11... Qxd1 { For instance exchanging queens is pretty much very fine for black. Black can equalize and move on for a promising endgame. } 12. Rxd1 Bd7) 12. Nd3 e5?! { Reasonable response, Simon Williams was indoctrinated with ideas via e5. But I think its safe to say that opening up the position while being pretty much under-developed, is not really recommended. } (12... Bd7 { Black could have been played Bd7 but its really hard to justify such position if black plays an early queen maneuver via Qe8-Qh5. } 13. c4 Nd8 14. Re1 Bc6) 13. dxe5 dxe5 14. Nxe5 Nxe5 15. Bxe5 Rd8 { Black sacrificed a pawn for arguably no or even little compensation. The knight on f3 has been eliminated but white could once again defend via Nf3 for future kingside attack. I don't see any reasons to compensate for such pawn sacrifice. } 16. Bxf6?? { This might seem like a good move. Reasonable enough exchanging pieces pretty much makes the game less complicated. But in here white's position is filled with dark square weaknesses. Exchanging dark square bishop for knight would give black the initiative. } (16. Qe2 { Qe2 was a better move. Black would of course pursue the attack but white could defend. White is up a pawn. Black's position is hopeless. } 16... Ng4 17. Nf3 Nxe5 18. Nxe5 c6 19. Nf3 Qf6) 16... Bxf6 17. Ra2 Bc3 18. Qe2 Be6 19. Nb1 Qf6? { Black's last nail to the coffin, down two pawns and thats it. No amount of positional advantage could justify such another cold sacrifice. } 20. Bxb7 Rab8 21. Ba6 a4 22. Bc4 axb3 23. cxb3 Rxb3 24. Bxb3 Bxb3 25. Nxc3 Qxc3 26. Qb2 Qd3 27. Raa1 f4 28. Rab1 Ba4 29. exf4 Qf3 30. Rfc1 { 1-0 White wins. } 1-0
+
+
+[Event "French Team Championship (2011), Mulhouse FRA, rd 1, May-26"]
+[Site "https://lichess.org/study/qpXB0qgS/p5k0n7gl"]
+[Date "????.??.??"]
+[White "Wojtaszek, R."]
+[Black "Williams, S."]
+[Result "0-1"]
+[Annotator "https://lichess.org/@/Shreksify"]
+[Variant "Standard"]
+[ECO "A96"]
+[Opening "Dutch Defense: Classical Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Wojtaszek, R. - Williams, S."]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/1LZBmnYN"]
+[Orientation "black"]
+
+{ Wojtaaszek R will be facing off against The GingerGM in this head-to-head competition!
+
+After all was said and done, and for the second time, it was determined that the might of the Classical Dutch was too formidable for the World Champion, a player who had once held the position of World No. 2. and a world championship challenger to Viswanathan Anand! } 1. d4 f5 2. Nf3 e6 3. g3 { Boris Gelfand didn't immediately commit with c4. There may be some ideas via b3 Bg2 to counter black's immediate threat on the kingside. } 3... Nf6 4. Bg2 Be7 5. O-O O-O 6. c4 d6 { The most influential and widespread school of thought within Classical Dutch. Nobody is talking about the Stonewall or the Leningrad style; we're just talking about the traditional Dutch one.
+Nevertheless, you also need to be adaptive, which is something that should go without saying.
+We will dedicate a large section of the more in-depth course to teaching you how to manage this circumstance since it is highly possible that you may find yourself in this predicament at some point in the future. } 7. Qc2 { White's plan of attack in this predicament was sneaky. There are ideas that can be accessible via b4, and the queen on c2 might be helpful in facilitating this move. Because of black's magnificent and devastating attack on the kingside, white has a chance of losing the game and being mated. However, if White has the option of playing e4, the Queen is not in a very advantageous position there. But if e4 is played, you need to go for e5! } 7... a5 { Simon's mind has been racing with a number of ideas ever since he made the movements Nc6 and then Nb4, one after the other. These concepts are a reaction to the moves, which came up as a result of those actions. The manoeuvres have had this effect on Simon's mind, motivating him to think in this particular way. However, since this is the condition that is most likely to take place, the most important thing to think about is what would take happen if white moved their piece to the square a3 because this is the scenario that is most likely to take place. A notion that is not only very novel but also unique anywhere else in the whole planet. } 8. Nc3 { White is now ready to play e4! } 8... Nc6 { You meet e4 with e5! } 9. b3 e5 10. dxe5 dxe5 11. Rd1 Qe8 { Another manoeuvre that you need to become proficient at doing. The queen travels to square h5, where she promptly begins an attack on White's kingside of the board. } 12. Nb5 { Black is ready to sacrifice a pawn, a rook, or whatever it may be for glory's sake! To triumph without risk is to triumph without glory! } 12... Qh5 { There she goes! } 13. Nxc7 f4 { [%csl R13,R6,R22,R15][%cal B5823,B5234,G346] } { Everything is geared around taking down White's King. Even if White may be able to resist with the most optimal play, believe me you wouldn't wanna be in a place where you are in constant bombardment of "How to defend?" being on the receiving end of this type of onslaught is in no way a pleasant experience. } 14. Nxa8 Bc5 { Increasing the pressure against f2. } 15. Rd5?? { White wants to simplify even if it means giving back or slightly being worse. The pressure is too much to handle. Not even for Wojaszek R. } 15... Nb4 { Now Black is just better. } 16. Rxe5 Nxc2 17. Rxh5 Nxh5 { [%csl R0,R22,R56] } 18. Rb1 fxg3 19. hxg3 Nxg3! 20. Rb2 Bf5 { Although Williams had the upper hand because to his command of a strategic line with his rooks and queen, he ultimately lost, much as Botvinnik did when he attacked Capablanca's black king with devastating effect. Alekseev avoided mate, but he gradually gave up hope for a positive outcome. } 0-1
+
+
+[Event "European Club Cup (2012), Eilat ISR, rd 4, Oct-14"]
+[Site "https://lichess.org/study/qpXB0qgS/TKtN1AFz"]
+[Date "????.??.??"]
+[White "Gelfand, B"]
+[Black "Williams, S."]
+[Result "0-1"]
+[Annotator "https://lichess.org/@/Shreksify"]
+[Variant "Standard"]
+[ECO "A96"]
+[Opening "Dutch Defense: Classical Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Gelfand, B - Williams, S."]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/j8ViqTcl"]
+[Orientation "black"]
+
+{ Boris Gelfand competes against the GingerGM in the match for honourable mention. Simon WIlliams may appear to be a "Patzer" against Boris Gelfand who happened to be in the top 3. for decades and years. However Simon WIlliams is not a patzer. He is a romantic "Coffee Chess" player who just happens to be born at a wrong place and a wrong time. Perhaps somewhere in the 1800s Simon could have been a Chess World Champion. But with that being said this match would have never occured. Boris had recently been knocked out of the World Championship by Viswanathan Anand earlier in the same year, in the round that was immediately before the final round. In point of truth, the game for the World Championship that included these two amazing players has been a very close fight; in actual fact, it went to tiebreaks after the Classical section of the tournament finished in a draw at 6-6. With the white pieces each individual made such a devastating and a very admirable game. But enough with that.
+Lets go Simon! } 1. d4 f5 2. c4 e6 3. g3 Nf6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d6 7. b4 { Boris expands on the queenside. Happens to be unorthodox but hey ideas remains the same. IF black is going to expand on the kingside why not expand on the queenside immediately to counter black's attacking chances? } 7... a5 { Simon knows the consequences if he let Boris expand on the queenside. The devastating attack on the kingside wouldn't really that much of a big problem for Boris if he has a great attacking chances on the queenside. } 8. b5 Ne4 9. Qc2 Bf6 10. Bb2 a4 11. Nfd2 d5 { The Stonewall Dutch, as much as I dislike the Stonewall Dutch I think in here its basically fine since b4 has been played. But nevertheless I'm gonna base this on Simon's perspective because I know that I would have played something else. } 12. Na3 c6 13. Rab1 Bd7 14. Rfc1 { Again, white is expanding on the queenside. White brings his rook on c1 hoping to find some attacking chances. } 14... Be8 15. Nf3 f4 { There goes it, with white's pieces fixated on the queenside. Simon found a devastating sacrifice which cracks open white's kingside. Thus white's king safety is threatened and compromised! } 16. Qd1 fxg3 17. hxg3 Bg6 18. bxc6 Nxc6 19. Nb5 Bg5 20. Ba3 Rf7 21. Nxg5 Qxg5 22. Bxe4 dxe4 23. Qe1 e3 24. f3 Bxb1 25. Rxb1 Rf6 { Black is aiming for something like Rg6, but for instance even Rh6 followed by Qb5! Is fine. Threatening checkmate. } 26. Kg2 Rh6 27. g4 Ne7 28. Bxe7 Qxe7 29. Qg3 Rd8 30. Qe5 Qh4 31. Qg3 { White was abkle to defend, but can he endure black's pressure? } 31... Qe7 32. Qe5 Rg6 33. c5?? { A grave error, now Rg5 and white is toast! } 33... Rg5 34. Qxe3 h5 35. Nd6 hxg4 36. f4 Rh5 37. Qg3 Qf6 38. Qxg4 Rh6 39. f5 exf5 40. Nxf5 Rg6 41. Ne7+ Qxe7 42. Qxg6 Qxe2+ 43. Kh3 Rd5 { 0-1 Black wins. } 0-1
+
+
+[Event "Kvika Reykjavik Open 2022"]
+[Site "Reykjavik ISL"]
+[Date "2022.04.09"]
+[Round "5.6"]
+[White "Sadhwani, Raunak"]
+[Black "Williams, Simon K"]
+[Result "0-1"]
+[WhiteElo "2628"]
+[BlackElo "2464"]
+[Annotator "Shahid"]
+[Variant "Standard"]
+[ECO "A90"]
+[Opening "Dutch Defense: Stonewall Variation, Modern Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Sadhwani, Raunak - Williams, Simon K"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/JsZbF3YD"]
+[Orientation "black"]
+
+1. d4 e6 2. c4 f5 { Here's a game between the 16-year-old Indian prodigy Raunak Sedwani and the recklessly aggressive Simon Williams, called the Ginger GM, from a reykjavik Open. Time to put it on your pipe and smoke it since Simon Williams once again played such a "Romantic" sacrifices even if it means risky or at such disadvantageous. But the Dutch is therefore adventurous. } 3. g3 Nf6 4. Bg2 d5! { A few times with black, I do believe that the Stonewall is a bad opening. But eitherways my opinion against it remains dubious. But as for GingerGM's opening choice I believe it's a fantastic decision. First of all his opponent could have might aswell as say prepared against the Killer Dutch. Second since Simon William doesn't really like the Stonewall Dutch as been gestured in his previous courses. So either ways this opening choice was unexpected. I like how it protects your centre like a stone wall and might provide an opening to strike the king's side in the future.Unfortunately, this move severely weakens the e4 square, rendering a piece unable to defend it. } 5. Nf3 { Black remaining solid with his position. Black can play c6 as what've been seen in the Stonewall Dutch. My biggest concern here is what if white were to exploit the e5 square via something like Bf4! } 5... c6 6. O-O Bd6 7. b3 Qe7 8. a4 a5 9. Ba3! { Perhaps white wants to weaken black's pressure on the e5 square. Logical and clearly fair. I would have done the same given the circumstance for white. } 9... Bxa3 10. Nxa3 O-O 11. Nc2 Nbd7 12. Nce1 b6 { There goes it, Nd3 and white's pressure is too much on the e5 square. } 13. Nd3! Bb7 14. Rc1 c5! 15. e3 Rac8 16. Re1 Ne4 { Simon found a fantastic outpost on the e4 square. } 17. h4! { I guess white doesn't want black to play Ng5 or whatever. } 17... Rfd8 18. Qe2 Ndf6 19. Nde5 Rc7 20. Qb2 Qe8 21. Rc2 h6 22. Rec1 { Couple of maneuvers ahead, white is looking for insecurities. Ready to exploit and take advantage of. } 22... g5! { Blades of glory! There goes the GingerGM! Put that on your pipe and smoke it! We are going in! Shove Garry the g pawn and harry the h pawn on white's kingside! } 23. cxd5 Bxd5 { If black doesn't do anything in here white would be able to reinforce his pieces on the queenside, exchange pawns, and then there you go black would suffer the inevitable domination. } 24. Nc4 cxd4 25. exd4 Rb7?! { Simon was concerned on the b6 pawn. It's quite rare considering that Simon usually gives up a pawn, a knight, even a rook or maybe a queen for a beautiful kingside attack as what've been seen in the previous games. However it is logical for black to defend the pawn since what if the attack fails? Better safe than sorry. } (25... gxh4! { g takes pawn perhaps was a better option. Black gets a very dangerous and venomous attack on the kingside. } 26. Nxh4 { Black's pieces would sworm in on the kingside leaving white uneasy. } 26... f4!) 26. Nce5 { White can now penetrate via Rc7, it would have been difficult for black to maintain surviving. But nevertheless, the kingside attack fuels black's hope and initiative. } 26... f4 27. g4 h5? 28. Nxg5 hxg4!? { Not much any option either, although black has a better option it's still difficult to decide a position where white gets a guranteed advantage. Left out for defending. } 29. Rc7 f3 { Hoping to get some attacking chances. } 30. Ngf7 fxg2 31. Nxd8?? { It's a free rook! White wins! Um, sorry to tell you this white but "Put that on your pipe and smoke it!" Rxc7 Rxc7 Ng5! You are toast! } 31... Rxc7 32. Rxc7 Ng5! 33. f3 gxf3 34. hxg5 Qh5 { 0-1 Black wins. } 0-1
+
+
+[Event "Kvika Reykjavik Open"]
+[Site "Reykjavik ISL"]
+[Date "2022.04.10"]
+[Round "6.5"]
+[White "Max Warmerdam"]
+[Black "Simon K Williams"]
+[Result "1-0"]
+[WhiteElo "2599"]
+[BlackElo "2464"]
+[Annotator "https://lichess.org/@/Shreksify"]
+[Variant "Standard"]
+[ECO "A84"]
+[Opening "Dutch Defense: Classical Variation"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Max Warmerdam - Simon K Williams"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/8zVArLuC"]
+[Orientation "black"]
+
+1. d4 { In here, this was the round six of the Reykjavik Open. Simon was upset with the tournament pairing since he got double black pairings. Meaning to say from his past games he played black from most of the time. In here Simon once again played the Stonewall Dutch with reasons that it's forcibly intact. However, this is the major turning point why I don't recommend the Stonewall Dutch. } 1... e6 2. c4 f5 3. g3 Nf6 4. Nf3 d5 { The stonewall Dutch on the board! Simon's reasoning is that he wanted to surprise his opponent. His previous success on the Stonewall Dutch gave him a slight glimpse of hope and therefore he is continuing the Stonewall streak. } 5. Bf4! { His opponent instantaneously played Bf4. Funny enough Simon's story is that he had a little chat with Magnus Carlsen and his friends post game. Magnus Carlsen himself said that he no longer plays the Stonewall Dutch due to this strong system via Bf4! Point in here is that white is pretty much holding unto the e5 square. } 5... Be7 { If black plays something like Bd6 white would pretty much ignore this. Black cannot even exchange dark square bishop since white would get a strong attack on the kingside since the g file has been opened. } (5... Bd6 { For instance white would just ignore this. If black gets tempted to exchanged then white would get a strong initiative on the kingside. It would have been unpleasant getting attacked! } 6. Nc3 O-O 7. Rc1 dxc4 8. e3) (5... Bb4+ { Bb4+ is what top engines recommend against the affective Anti-Stonewall via Bf4! } 6. Nbd2 O-O 7. Rc1 Nc6 8. Bg2 h6 9. O-O g5 10. Be5 Nxe5 11. dxe5 Ne4!) 6. Qc2 (6. Bg2 { A similar scenario happened with Epishin, V against Piskov, Y. One of the early games I've found. I guess this isn't a novelty but sure is rare. } 6... O-O 7. O-O Ne4 8. Nc3 c6 9. Qb3 { Sticks up the queen on b7, the light square bishop can no longer leave. } 9... Kh8 10. Rad1 Nd7 11. Ne5 Qb6 12. Qc2 Nxe5 13. Bxe5 Ng5 14. Bf4 Qa6 15. b3 Bd7 16. Na4 b6 17. Nb2 Nf7 18. Nd3 Bf6 19. Ne5 Bxe5 20. dxe5 Rfd8 { Black had a pretty fair and outstanding game in here. } 21. Bf3 Qa3 22. Bc1 Qc5 23. Be3 Qa3 24. Bc1 Qc5 25. Be3 Qa3 { ½-½ Epishin,V (2430)-Piskov,Y (2420) URS-ch otbor 1987 }) 6... c6 7. Nc3 O-O 8. e3 Na6 9. Rc1 Ne4! { Desperate to find counterplay on the queenside. Black decided to play Ne4 which is all natural. Ideas such as g5 is a strong threat from black. White has to counter this via h4! } 10. h4! { Prevents g5! } 10... Bd7?! { Perhaps d takes c pawn is frankly alright. } 11. Be2 b5?! (11... Be8 12. cxd5 Nb4 13. Qb3 Nxc3 14. bxc3 Nxd5 15. Be5 Qb6 { It's hard to justify such maneuver when you are completely getting pressurized. } 16. Ng5 Bd7 { 1.12/10 }) 12. c5 Nc7 13. Ne5 Ne8 14. a4 a6 15. Nxe4 dxe4 16. Qb3 Qc8 { Not a single hope of attacking white's kingside. } 17. Ra1 Nf6 18. axb5 cxb5 19. O-O Bc6 { White just has too much pressure on black's position. Plus the pass c pawn is going to march forward. Very difficult position for Simon to handle. } 20. Ra3 Nd5 21. Rfa1?! { White let black take white's dark square bishop considering that its primary the piece that keeps black's position cramped! } 21... Nxf4 22. exf4 Bd5 { There goes the light square bishop! } 23. Qc3 Bf6 24. b4 Bxe5 25. dxe5 Rd8 26. Rd1 Qc6 27. Rd4 Rd7 28. Ra5 Rad8? 29. Qa1! { Simon let his opponent have the a6 pawn. If Ra8 or even something liek Ra7 then simply Bxb5! } 29... Bc4 30. Rxa6? { Despite being up a pawn, white has back-rank problems. The d file is compromised. but the c pawn is a big problem in here. White would take the e6 pawn and now the e and c pawn is going to march forward. } 30... Qxa6 31. Qxa6 Rxd4 32. Bxc4 bxc4 33. Qxe6+ Kh8 34. Kg2 Rd2?! { Last try is c3, but still losing though. } (34... c3 { Keeps black afloat for a bit. But theres no denying that black would eventually face the inevitable defeat. } 35. Qb3 e3 36. Qxc3 Rd3 37. Qc1 Rd2 38. c6 Rxf2+ 39. Kh3 Rdd2 40. Qh1 h6 41. c7 Rc2 42. e6) 35. c6 e3 36. c7 e2 37. cxd8=Q+ Rxd8 38. Qb6 Rc8 39. Qe3 c3 40. e6 c2 41. e7 Re8 42. Kf3 h6 43. Kxe2 Rxe7 { Trying to pull up a trick don't you think? } 44. Kd2 { If Rc7 then Kc1, no hope. } 1-0
+
+
+[Event "BCF-ch 84th"]
+[Site "Hove"]
+[Date "1997.08.14"]
+[Round "10"]
+[White "Bates, Richard"]
+[Black "Williams, Simon Kim"]
+[Result "0-1"]
+[WhiteElo "2345"]
+[BlackElo "2310"]
+[Annotator "https://lichess.org/@/Shreksify"]
+[Variant "Standard"]
+[ECO "A40"]
+[Opening "Horwitz Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "Bates, Richard - Williams, Simon Kim"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/znIzxqZW"]
+[Orientation "black"]
+
+1. d4 { [%eval 0.0] } 1... e6 { [%eval 0.2] } 2. Nf3 { [%eval 0.29] } 2... f5 { [%eval 0.72] } 3. h3 { [%eval 0.54] } 3... Nf6 { [%eval 0.54] } 4. g4! { This is one of those instances where white is going to keep black uncomfortable. Throughout the pace of opening the move h3 is known to be the Korchnoi Attack. It is quite uncomfortable since white usually gets a direct attack. However I do believe that black can make amends just as what Simon did in here. } { [%eval 0.0] } 4... b6?! { Inaccuracy. d5 was best. } { [%eval 0.55] } (4... d5 { Another move order is the Stonewall Dutch via d5 but once again this is the Classical Dutch. The Stonewall Dutch is fine if you wanna play it but I wouldn't recommend it. } 5. Rg1 Ne4 6. gxf5 exf5 7. Bf4 Bd6 8. Bxd6 Qxd6 9. Rxg7) 5. gxf5 { [%eval 0.57] } 5... exf5 { [%eval 0.43] } 6. d5 { White in here plays d5 to make sure that the light square bishop find no prospect being fianchettoed and facing a wall. } { [%eval -0.08] } (6. Bf4 { Simon had a similar position before but this time a different move order. Instead of d5 Bf4 was played. Quite logical and useful aswell. } 6... Bb7 7. e3 Nc6 8. Rg1 Qe7 9. a3 O-O-O 10. Nc3 Ne4 { Black takes advantage of the e4 square. } 11. Nd5 Qf7 12. Nxc7 g5 13. Nxg5 Nxg5 14. Bxg5 Kxc7 15. Bxd8+ Nxd8 16. Bg2 Rg8 { Black exchanges rook for a bishop and knight. To keep the game quite imbalanced. } 17. Kf1 Qg6 18. f3 Ba6+ 19. Ke1 Qg3+ 20. Kd2 Qf2+ 21. Kc3 Qxe3+ { 0-1 Colijn,S (2322)-Williams,S (2468) Titled Tuesday intern op 4th June blitz 2019 (9) }) 6... Bb7 { [%eval 0.0] } 7. c4 { [%eval -0.13] } 7... Ne4 { [%eval -0.38] } 8. Bf4 { [%eval -0.1] } 8... Qf6 { Simon now ties white's queen on the b3 square. Just so you know defend the b2 pawn or otherwise lose! } { [%eval -0.38] } 9. Qb3 { [%eval -0.8] } 9... c6 { Black must now attempt to break up white's over extended pawns to find a prospect for the light square bishop. } { [%eval -0.61] } 10. Nc3 { [%eval -0.52] } 10... cxd5 { [%eval -0.93] } 11. Nxd5 { [%eval -0.54] } 11... Bxd5 { [%eval -0.43] } 12. cxd5 { [%eval -0.95] } 12... Na6 { [%eval -1.01] } 13. a3 { [%eval -0.94] } 13... Bd6 { [%eval -1.0] } 14. Bxd6 { [%eval -0.95] } 14... Qxd6 { [%eval -0.71] } 15. Qc4 { [%eval -0.99] } 15... b5 { [%eval -1.04] } 16. Qd4 { [%eval -1.05] } 16... O-O { [%eval -0.58] } 17. Rg1?! { White's king is pretty much in danger in here considering that he can no longer castle both on the kingside and the queenside. The risk and danger happens to be too much for anyone to handle. } { Inaccuracy. b4 was best. } { [%eval -1.39] } (17. b4 Nc7 18. Bg2 Rac8 19. O-O Nxd5 20. Rad1 Nec3 21. Rd2 Qf6 22. Ne5 Nb6 23. f4 Qh4) 17... g6 { [%eval -1.34] } 18. h4?! { Inaccuracy. Qe5 was best. } { [%eval -2.21] } 18... Rac8 { [%eval -2.14] } 19. e3 { [%eval -2.21] } 19... Rc5?? { Rc2 was a better move, stacking up rooks via Rfc8! White is pretty much just getting smacked from there. } { Blunder. Rc2 was best. } { [%eval -0.33] } (19... Rc2 { White is just getting smacked in here. } 20. h5) 20. Rd1 { [%eval -0.52] } 20... Nc7 { [%eval -0.66] } 21. Qe5 { [%eval -0.14] } 21... Rxd5 { [%eval -0.11] } 22. Rxd5 { [%eval -0.56] } 22... Nxd5 { [%eval -0.36] } 23. Bxb5?? { Final nail to the coffin. Allows Qc5 and it's over. } { Blunder. Qxd6 was best. } { [%eval -4.19] } (23. Qxd6 { Queen takes queen is fine since this pretty much extinguish black's furious counterplay on the queenside via the c file. } 23... Nxd6 24. h5 Ne7 25. hxg6 hxg6 26. Ne5 Kg7 27. Nxd7 Rc8 28. Ne5 Rc1+ 29. Kd2 Ra1) 23... Qc5 { [%eval -4.63] } 24. Bd3 { [%eval -5.57] } 24... Qc1+ { [%eval -5.35] } 25. Ke2 { [%eval -5.65] } 25... Ndc3+ { [%eval -5.81] } 26. Qxc3 { [%eval -5.84] } 26... Nxc3+ { [%eval -5.69] } 27. bxc3 { [%eval -5.78] } 27... Qxc3 { [%eval -5.79] } 28. Nd4 { [%eval -6.27] } 28... f4 { 0-1 Black wins. } { [%eval -6.29] } 0-1
+
+
+[Event "BCF-chT 9899 (4NCL)"]
+[Site "England"]
+[Date "1999.05.02"]
+[Round "10.1"]
+[White "McDonald, Neil R"]
+[Black "Williams, Simon Kim"]
+[Result "0-1"]
+[WhiteElo "2454"]
+[WhiteTeam "Invicta Kts"]
+[BlackElo "2371"]
+[BlackTeam "Richmond"]
+[Annotator "https://lichess.org/@/Shreksify"]
+[Variant "Standard"]
+[ECO "A40"]
+[Opening "Horwitz Defense"]
+[StudyName "The Dutch Defence: Complete Repertoire"]
+[ChapterName "McDonald, Neil R - Williams, Simon Kim"]
+[ChapterURL "https://lichess.org/study/OZVR1FmQ/6p5rssCx"]
+[Orientation "black"]
+
+1. d4 e6 2. Nf3 f5 3. d5 { "Now what could the white pawn possibly be up to, ?" "D5xe6 is unpleasant, you must do something about it, ." "You didn't think of playing Ng8-f6, did you, ?" } 3... Bd6! { Another idea, in here black does not want to play Nf6 since d takes e pawn would result into a queen exchange after d takes e pawn. Simon Williams is a romantic player. Not up for an early queen exchange! } 4. Nc3 Nf6 { "Take a look at the white king. Notice anything?" "Here you have to take a close look at 0-0. Theres nothing on it right?" Very well, perhaps c6 is obvious in here. Trying to break up the center. } 5. g3 O-O 6. Bg2 c6 7. dxe6 dxe6 8. O-O { White is slightly better. } 8... e5! { In the usual Dutch Defence keep in mind that e5 is quite an idea in here. The center is free so why not expand? Any risk or problems? For once yes e4! But black can manage. } 9. e4! Na6 10. Qe2 Nc5 11. exf5 $16 Bxf5 12. Ng5 Kh8 13. Nce4 Ncxe4 14. Nxe4 Bxe4 15. Bxe4 Bc5 16. Bg5 { "Watch out for the white knight" "The idea here is Ne4xd6, which is good for your opponent." "Bf5xe4 is a very logical choice." } 16... Qb6 17. Bxf6 Rxf6 18. Kg2 Raf8 19. f3 Qxb2 20. Rab1 Qxa2 { And now ...Qf7 would win. } 21. Rxb7 { Watch out! White may try and penetrate on the 7th rank! Black should find enough counter play to distract such maneuver or idea. } 21... a5 22. Rd1 { White has compensation. } 22... Bd4 23. f4 Qe6 24. f5 Qc8 25. Rdb1 a4 { [#] } 26. c3 Bxc3 27. Ra7 (27. Qg4 { keeps the balance. } 27... Rg8 28. Ra7) 27... Bd4 $17 28. Rxa4 { [#] } 28... g6! { With idea of Rf2+! Goodbye queen! } 29. g4 gxf5 30. Bxf5 Rxf5 31. gxf5 Qxf5 32. Rf1? Qg6+ $19 { With the position opened for white's king to get smacked upon. White should eventually resign such dreadful position. } 33. Kh3 Qh6+ 34. Kg2 Qg6+ 35. Kh3 Rg8 { ( -> ...Qh6+) } 36. Kh4 Qg5+ { 0-1 Black wins. } 0-1
+
+

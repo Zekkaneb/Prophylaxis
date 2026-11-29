@@ -215,19 +215,20 @@
   border-radius: 5px;
 }
 
-/* Chess.com marks a queued premove in red: the square the piece leaves and the
-   square it is going to, with the destination the stronger of the two. */
+/* A queued premove wears the player's own accent, not a fixed red: the square
+   the piece leaves and the square it is going to, with the destination the
+   stronger of the two. Same accent-ink glyph contrast everywhere else uses. */
 .board-premove__square--from {
-  border: 2px solid rgba(255, 82, 82, 0.9);
-  background: rgba(255, 82, 82, 0.18);
+  border: 2px solid color-mix(in srgb, var(--accent) 80%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .board-premove__square--to {
-  border: 2px solid rgba(255, 82, 82, 0.95);
-  background: rgba(255, 82, 82, 0.34);
+  border: 2px solid color-mix(in srgb, var(--accent) 95%, transparent);
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 .board-premove__square--pick {
-  border: 2px solid rgba(255, 82, 82, 0.6);
-  background: rgba(255, 82, 82, 0.1);
+  border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }

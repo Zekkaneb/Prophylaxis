@@ -29,6 +29,7 @@ export function PvpSection({
   hostCode,
   joinCode,
   onExit,
+  onReview,
 }: {
   /** Colour chosen in the New Game split; the host sits White in a room. */
   preferredColor?: ColorChoice;
@@ -44,6 +45,8 @@ export function PvpSection({
   joinCode?: string;
   /** Called when a search is abandoned, so the hub can take the screen back. */
   onExit?: () => void;
+  /** Sends a finished online game to the Review tab. */
+  onReview?: (gameId: string) => void;
 } = {}) {
   /* Only the control is kept: holding the room *object* would freeze its
      presence state at the moment the game started, and a rejoin would then
@@ -70,6 +73,7 @@ export function PvpSection({
       <PvpOnlineRoom
         room={room}
         control={onlineMatch.control}
+        onReview={onReview}
         onExit={() => {
           room.leave();
           setOnlineMatch(null);

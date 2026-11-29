@@ -8,14 +8,15 @@
  * per difficulty band is downloaded (~350 KB each), endgame-tagged rows are
  * kept, ratings are converted back to the Lichess scale the tiers are written
  * against, and every module is filled by its theme tags. When a tier's exact
- * band is thin the band is widened, and a module that still has nothing borrows
- * the tier's leftovers — so every module is trainable without the CSV.
+ * band is thin the band is widened, and a module that still has nothing widens
+ * to its own fallback tags — never to unrelated endgames, so a module named for
+ * a topic only ever holds that topic.
  *
  * The syllabus itself lives in `syllabus.ts`.
  */
 
 import type { EndgamePuzzle } from '../components/EndgameTrainer';
-import { SYLLABUS, type ModuleDef, type SparringSetup } from './syllabus';
+import { SYLLABUS, type ModuleDef, type ModuleMaterial, type SparringSetup } from './syllabus';
 
 export type { ModuleMode, SparringSetup } from './syllabus';
 export { TIER_COUNT } from './syllabus';
@@ -236,6 +237,55 @@ export function loadLocalPool(): Promise<EndgamePuzzle[]> {
 /*                                 Assembly                                   */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * The force a puzzle's solver actually has, read from its FEN.
+ *
+ * Lichess puzzles start with the opponent's move, so the side to move in the
+ * FEN is the defender; the solver is the other colour. Only the solver's own
+ * pieces are counted: the defender's material belongs to the position, not to
+ * the topic, and requiring a bare king would leave these modules empty (no
+ * puzzle in the pool is a queen against a lone king — that is a study, not a
+ * game).
+ */
+function hasMaterial(puzzle: EndgamePuzzle, need: ModuleMaterial): boolean {
+  const fen = puzzle.fen.split(' ')[0] ?? '';
+  const solver = puzzle.fen.split(' ')[1] === 'w' ? 'b' : 'w';
+  const counts = new Map<string, number>();
+  for (const char of fen) {
+    if (!/[a-zA-Z]/.test(char)) continue;
+    counts.set(char, (counts.get(char) ?? 0) + 1);
+  }
+  const own = (piece: 'q' | 'r'): number =>
+    counts.get(solver === 'w' ? piece.toUpperCase() : piece) ?? 0;
+
+  switch (need) {
+    case 'two-rooks':
+      return own('r') >= 2;
+    case 'queen-and-rook':
+      return own('q') >= 1 && own('r') >= 1;
+    case 'queen-or-rook':
+      return own('q') >= 1 || own('r') >= 1;
+    case 'queen':
+      return own('q') >= 1;
+    case 'rook':
+      return own('r') >= 1;
+    default:
+      return true;
+  }
+}
+
+/** True when a puzzle genuinely belongs to the module's topic. */
+function matchesModule(
+  puzzle: EndgamePuzzle,
+  def: ModuleDef,
+  themes: readonly string[],
+): boolean {
+  if (def.material && !hasMaterial(puzzle, def.material)) return false;
+  if (themes.length === 0) return true;
+  const tags = puzzle.themes ?? [];
+  return tags.some((tag) => themes.includes(tag));
+}
+
 function makeModule(
   def: ModuleDef,
   tier: number,
@@ -269,9 +319,17 @@ function mergePublished(published: PublishedTier[]): CurriculumTier[] {
       slug: tierDef.slug,
       name: tierDef.name,
       rating: { min: tierDef.min, max: tierDef.max },
-      modules: tierDef.modules.map((def) =>
-        makeModule(def, tierDef.tier, byId.get(def.id) ?? []),
-      ),
+      modules: tierDef.modules.map((def) => {
+        const raw = byId.get(def.id) ?? [];
+        /* The export is curated by module, but the position filter is still
+           applied: a rook-and-pawn ending filed under the ladder would look
+           right on paper and teach the wrong lesson. */
+        const material = def.material;
+        const puzzles = material
+          ? raw.filter((puzzle) => hasMaterial(puzzle, material))
+          : raw;
+        return makeModule(def, tierDef.tier, puzzles);
+      }),
     };
   });
 }
@@ -299,30 +357,28 @@ function buildFromPool(pool: EndgamePuzzle[]): CurriculumTier[] {
   return SYLLABUS.map((tierDef) => {
     const band = puzzlesInBand(pool, tierDef.min, tierDef.max);
     const used = new Set<string>();
-    const take = (themes: string[], limit: number): EndgamePuzzle[] => {
+    const take = (def: ModuleDef, themes: readonly string[], limit: number): EndgamePuzzle[] => {
       const picked: EndgamePuzzle[] = [];
       for (const puzzle of band) {
         if (picked.length >= limit) break;
         if (used.has(puzzle.puzzle_id)) continue;
-        const tags = puzzle.themes ?? [];
-        if (themes.length > 0 && !tags.some((tag) => themes.includes(tag))) continue;
+        if (!matchesModule(puzzle, def, themes)) continue;
         used.add(puzzle.puzzle_id);
         picked.push(puzzle);
       }
       return picked;
     };
 
-    const modules = tierDef.modules.map((def) =>
-      makeModule(def, tierDef.tier, take(def.themes, MODULE_LIMIT)),
-    );
-
-    /* No module is left empty when the band has anything at all: borrow the
-       closest unused endgames so a theme gap never disables a lesson. */
-    for (const module of modules) {
-      if (module.puzzles.length >= MIN_MODULE_PUZZLES) continue;
-      const filler = take([], MIN_MODULE_PUZZLES - module.puzzles.length);
-      module.puzzles = [...module.puzzles, ...filler];
-    }
+    const modules = tierDef.modules.map((def) => {
+      const picked = take(def, def.themes, MODULE_LIMIT);
+      /* A thin topic widens to its own fallback tags — never to unrelated
+         endgames: a module whose puzzles do not match its name teaches the
+         wrong thing, which is worse than a shorter list. */
+      if (picked.length < MIN_MODULE_PUZZLES && def.fallback?.length) {
+        picked.push(...take(def, def.fallback, MODULE_LIMIT - picked.length));
+      }
+      return makeModule(def, tierDef.tier, picked);
+    });
 
     return {
       tier: tierDef.tier,

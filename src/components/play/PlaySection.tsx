@@ -21,6 +21,7 @@ import { OpponentAvatar } from './OpponentAvatar';
 import { PracticeSetupView, type PracticeStartOptions } from './PracticeSetupView';
 import { PracticeFeedback, PracticeStrip } from './PracticePanel';
 import { PvpSection } from './PvpSection';
+import { SavedGamesView } from './SavedGamesView';
 import { TitleUnlockModal } from './TitleUnlockModal';
 import EmptyBoardArt from '../EmptyBoardArt';
 import './play.css';
@@ -46,7 +47,26 @@ export type PlayView =
   | 'pvp'
   | 'friends'
   | 'history'
+  | 'saved'
   | 'review';
+
+/** The two-player lobby's starting state, as chosen outside the section. */
+export interface PvpSetup {
+  color: ColorChoice;
+  timeControlId: string;
+  autoCreate?: boolean;
+  matchmaking?: boolean;
+  hostCode?: string;
+  joinCode?: string;
+}
+
+/** A view asked for from outside, e.g. Friends from the rail or a challenge. */
+export interface PlayRequest {
+  view: PlayView;
+  nonce: number;
+  /** A lobby to open with it: accepting a friend's challenge lands in its room. */
+  pvp?: PvpSetup;
+}
 
 /**
  * The playing views share one live-game owner, so switching between them (and
@@ -60,24 +80,25 @@ export interface PlaySectionProps {
    * Without it "Review game" keeps its local replay view.
    */
   onReviewGame?: (gameId: string) => void;
+  /**
+   * A view requested from outside the section (the rail's Friends button). The
+   * nonce makes every request distinct, so asking twice for the same view still
+   * switches back to it.
+   */
+  openView?: PlayRequest | null;
 }
 
-export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
+export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
   const [view, setView] = useState<PlayView>('new');
+  /* Which of the three setup panes the Vs. tabs are showing. */
+  const [hubTab, setHubTab] = useState<'online' | 'bot' | 'friend'>('online');
   const [reviewId, setReviewId] = useState<string | null>(null);
   /* Set when a practice game is over and the player asks for a new one: the
      finished board stays mounted behind its end card until then. */
   const [practiceSetup, setPracticeSetup] = useState(false);
   /* What the New Game split chose for the two-player lobby: a colour and a
      clock. The lobby owns the room itself, so only these two travel. */
-  const [pvpSetup, setPvpSetup] = useState<{
-    color: ColorChoice;
-    timeControlId: string;
-    autoCreate?: boolean;
-    matchmaking?: boolean;
-    hostCode?: string;
-    joinCode?: string;
-  } | null>(null);
+  const [pvpSetup, setPvpSetup] = useState<PvpSetup | null>(null);
   /* One shared Stockfish worker serves both the human game and bot matches. */
   const engine = useStockfish();
   const game = usePlayGame(engine);
@@ -98,6 +119,16 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
   useEffect(() => {
     setMatchVisible(view === 'match');
   }, [setMatchVisible, view]);
+
+  /* The rail's Friends button asks for this view from outside the section. */
+  useEffect(() => {
+    if (!openView) return;
+    /* A challenge carries the room it invites you into; plain view requests
+       leave the previous lobby setup alone. */
+    if (openView.pvp) setPvpSetup(openView.pvp);
+    setView(openView.view);
+    window.scrollTo({ top: 0 });
+  }, [openView]);
 
 
   const liveSession = game.session?.status === 'playing' ? game.session : null;
@@ -123,6 +154,13 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
     window.scrollTo({ top: 0 });
   };
 
+  /* The Vs. tabs all land on the same setup screen, on a different pane. */
+  const openHub = (tab: 'online' | 'bot' | 'friend') => {
+    setHubTab(tab);
+    setView('new');
+    window.scrollTo({ top: 0 });
+  };
+
   const liveClock =
     liveSession && !liveSession.config.untimed
       ? formatClock(liveSession.playerColor === 'w' ? game.clock.whiteMs : game.clock.blackMs)
@@ -131,26 +169,58 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
   return (
     <div className="play">
       <div className="play-topbar">
+        {/* One strip, in the order a player meets the room: the two ways to
+            get a game, the opening rep, the spectating, then what has already
+            happened. Friends lives in the rail, so it is not repeated here. */}
         <div className="play-tabs" role="tablist" aria-label="Playing views">
           <button
             type="button"
             role="tab"
-            aria-selected={view === 'new' || view === 'pvp'}
-            className={`play-tabs__tab${view === 'new' || view === 'pvp' ? ' is-active' : ''}`}
-            onClick={() => setView('new')}
+            aria-selected={
+              view === 'pvp' || (view === 'new' && hubTab === 'online')
+            }
+            className={`play-tabs__tab${
+              view === 'pvp' || (view === 'new' && hubTab === 'online') ? ' is-active' : ''
+            }`}
+            onClick={() => openHub('online')}
           >
-            Play
+            Vs. Online
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={view === 'current'}
-            className={`play-tabs__tab${view === 'current' ? ' is-active' : ''}`}
-            onClick={() => setView('current')}
+            aria-selected={view === 'new' && hubTab === 'bot'}
+            className={`play-tabs__tab${
+              view === 'new' && hubTab === 'bot' ? ' is-active' : ''
+            }`}
+            onClick={() => openHub('bot')}
           >
-            Active Games
-            {hasUnfinished ? (
-              <span className="play-tabs__dot" aria-label="Game in progress" />
+            Vs. Bots
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'new' && hubTab === 'friend'}
+            className={`play-tabs__tab${
+              view === 'new' && hubTab === 'friend' ? ' is-active' : ''
+            }`}
+            onClick={() => openHub('friend')}
+          >
+            Vs. Friends
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'practice'}
+            className={`play-tabs__tab${view === 'practice' ? ' is-active' : ''}`}
+            onClick={() => {
+              setView('practice');
+              window.scrollTo({ top: 0 });
+            }}
+          >
+            Vs. Opening
+            {game.session?.practice ? (
+              <span className="play-tabs__dot" aria-label="Practice game in progress" />
             ) : null}
           </button>
           <button
@@ -168,28 +238,13 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
           <button
             type="button"
             role="tab"
-            aria-selected={view === 'friends'}
-            className={`play-tabs__tab${view === 'friends' ? ' is-active' : ''}`}
-            onClick={() => {
-              setView('friends');
-              window.scrollTo({ top: 0 });
-            }}
+            aria-selected={view === 'current'}
+            className={`play-tabs__tab${view === 'current' ? ' is-active' : ''}`}
+            onClick={() => setView('current')}
           >
-            Friends
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'practice'}
-            className={`play-tabs__tab${view === 'practice' ? ' is-active' : ''}`}
-            onClick={() => {
-              setView('practice');
-              window.scrollTo({ top: 0 });
-            }}
-          >
-            Opening Preparation
-            {game.session?.practice ? (
-              <span className="play-tabs__dot" aria-label="Practice game in progress" />
+            Active Games
+            {hasUnfinished ? (
+              <span className="play-tabs__dot" aria-label="Game in progress" />
             ) : null}
           </button>
           <button
@@ -200,6 +255,18 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
             onClick={() => setView('history')}
           >
             History
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'saved'}
+            className={`play-tabs__tab${view === 'saved' ? ' is-active' : ''}`}
+            onClick={() => {
+              setView('saved');
+              window.scrollTo({ top: 0 });
+            }}
+          >
+            Saved Games
           </button>
         </div>
 
@@ -222,6 +289,7 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
 
       {view === 'new' ? (
         <NewGameView
+          tab={hubTab}
           hasLiveGame={hasLiveGame}
           resumable={game.resumable}
           resumeError={game.resumeError}
@@ -380,6 +448,7 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
               setView('bots');
             }}
             onSpeed={match.setSpeed}
+            onReview={onReviewGame ?? openReview}
             onNewMatch={() => {
               match.stop();
               setView('bots');
@@ -414,6 +483,7 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
           matchmaking={pvpSetup?.matchmaking ?? false}
           hostCode={pvpSetup?.hostCode}
           joinCode={pvpSetup?.joinCode}
+          onReview={onReviewGame ?? openReview}
           onExit={() => {
             setPvpSetup(null);
             setView('new');
@@ -425,6 +495,10 @@ export function PlaySection({ onReviewGame }: PlaySectionProps = {}) {
 
       {view === 'history' ? (
         <HistoryView onStartGame={() => setView('new')} onOpenGame={openReview} />
+      ) : null}
+
+      {view === 'saved' ? (
+        <SavedGamesView onOpenGame={openReview} onReviewGame={onReviewGame} />
       ) : null}
 
       <TitleUnlockModal />

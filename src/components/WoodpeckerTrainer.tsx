@@ -4,6 +4,7 @@ import { BoardSlot, useBoardHandle } from '../board/PersistentBoard';
 import type { Puzzle, WoodpeckerCycleResult, WoodpeckerSet } from '../db';
 import { PUZZLE_TIERS, getTier } from '../puzzles/puzzleTiers';
 import EmptyBoardArt from './EmptyBoardArt';
+import { playTone } from '../play/audio/soundManager.ts';
 import {
   clearWoodpeckerSession,
   completeCycle,
@@ -36,6 +37,15 @@ interface PuzzleTimeline {
 }
 
 const UCI_RE = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
+
+/**
+ * Tries a puzzle gets in a review before the line is played for the player.
+ *
+ * A cycle is a test — one wrong move skips the puzzle. A review is practice: it
+ * exists to teach the ones that were missed, so it lets them try again, and only
+ * shows the answer after the third miss.
+ */
+const REVIEW_TRIES = 3;
 
 function buildTimeline(puzzle: Puzzle): PuzzleTimeline {
   const game = new Chess(puzzle.fen);
@@ -164,6 +174,10 @@ export default function WoodpeckerTrainer() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /* Set while replaying one old cycle's missed puzzles. The synthetic set below
+     is never written back: a review is a practice session, not a new cycle. */
+  const [review, setReview] = useState<{ cycle: number; missed: number } | null>(null);
+  const [reviewMisses, setReviewMisses] = useState(0);
 
   // The set form accepts typed values, so they are kept as strings and
   // validated together instead of fighting the browser on every keystroke.
@@ -217,7 +231,7 @@ export default function WoodpeckerTrainer() {
   /* ------------------- Refresh-safe session snapshot ------------------ */
 
   useEffect(() => {
-    if (phase !== 'solving' || !activeSet) return;
+    if (phase !== 'solving' || !activeSet || review) return;
     saveWoodpeckerSession({
       activeSetId: activeSet.set_id,
       currentIndex: puzzleIndex,
@@ -226,7 +240,7 @@ export default function WoodpeckerTrainer() {
       cycle: activeSet.current_cycle,
       outcomes,
     });
-  }, [activeSet, correctCount, elapsed, outcomes, phase, puzzleIndex]);
+  }, [activeSet, correctCount, elapsed, outcomes, phase, puzzleIndex, review]);
 
   /* ---------------------------- Activation ---------------------------- */
 
@@ -301,6 +315,7 @@ export default function WoodpeckerTrainer() {
     setTimeline(null);
     setFeedback(null);
     setMoveIndex(1);
+    setReviewMisses(0);
     finishedRef.current = false;
 
     getPuzzle(puzzleId)
@@ -349,7 +364,7 @@ export default function WoodpeckerTrainer() {
   /* ----------------------------- Cycle end ---------------------------- */
 
   const finishCycle = useCallback(
-    async (finalCorrect: number) => {
+    async (finalCorrect: number, missedIds: readonly string[]) => {
       // The clock can expire while a solve is mid-flight; both paths call this,
       // so only the first one may close the cycle.
       if (!activeSet || finishingRef.current) return;
@@ -357,8 +372,32 @@ export default function WoodpeckerTrainer() {
       setLocked(true);
       setPaused(true);
 
+      /* The cycle is over, whatever the score: close it with the arpeggio. */
+      playTone('achievement');
+
+      /* A review ends without touching the set: it is a redo of work already
+         recorded, and writing it back would invent a cycle that never ran. */
+      if (review) {
+        setSummary({
+          set: activeSet,
+          result: {
+            cycle_num: review.cycle,
+            total_time_seconds: Math.max(0, Math.round(elapsedRef.current)),
+            correct_count: finalCorrect,
+            total_count: activeSet.puzzle_ids.length,
+          },
+        });
+        setPhase('summary');
+        return;
+      }
+
       try {
-        const completed = await completeCycle(activeSet, finalCorrect, elapsedRef.current);
+        const completed = await completeCycle(
+          activeSet,
+          finalCorrect,
+          elapsedRef.current,
+          missedIds,
+        );
         setActiveSet(completed.set);
         setSummary(completed);
         setSets((previous) =>
@@ -387,7 +426,7 @@ export default function WoodpeckerTrainer() {
         setPaused(false);
       }
     },
-    [activeSet],
+    [activeSet, review],
   );
 
   /* --------------------------- Cycle time limit ------------------------ */
@@ -401,8 +440,11 @@ export default function WoodpeckerTrainer() {
     // exactly as a normal finish would, so history stays comparable.
     timeUpRef.current = true;
     setFeedback({ tone: 'bad', text: 'Time limit reached — cycle saved.' });
-    void finishCycle(correctRef.current);
-  }, [activeSet, elapsed, finishCycle, paused, phase]);
+    const missedIds = activeSet.puzzle_ids.filter(
+      (_id, position) => outcomes[position] === 'missed',
+    );
+    void finishCycle(correctRef.current, missedIds);
+  }, [activeSet, elapsed, finishCycle, outcomes, paused, phase]);
 
   /**
    * Both exits from a puzzle go through here: solved, or skipped after a wrong
@@ -414,6 +456,10 @@ export default function WoodpeckerTrainer() {
       if (!activeSet || finishedRef.current) return;
       finishedRef.current = true;
       setLocked(true);
+      /* The answer cue: a bright pair when the puzzle lands, the dull falling
+         pair when it does not. Volume and mute come from the same settings as
+         the board sounds. */
+      playTone(outcome === 'solved' ? 'correct' : 'wrong');
 
       const nextCorrect = correctRef.current + (outcome === 'solved' ? 1 : 0);
       correctRef.current = nextCorrect;
@@ -436,7 +482,12 @@ export default function WoodpeckerTrainer() {
       await wait(outcome === 'solved' ? 420 : 780);
 
       if (nextIndex >= activeSet.puzzle_ids.length) {
-        await finishCycle(nextCorrect);
+        /* Which ones were missed, in the set's order: that is what a review
+           needs, and it cannot be recovered from the counts alone. */
+        const missedIds = activeSet.puzzle_ids.filter(
+          (_id, position) => nextOutcomes[position] === 'missed',
+        );
+        await finishCycle(nextCorrect, missedIds);
         return;
       }
       finishedRef.current = false;
@@ -491,14 +542,51 @@ export default function WoodpeckerTrainer() {
         return;
       }
 
+      /* In a review the puzzle comes back until it is found: three misses, then
+         the line is played for them. A normal cycle still skips on the first. */
+      if (review) {
+        const tries = reviewMisses + 1;
+        setReviewMisses(tries);
+        if (tries < REVIEW_TRIES) {
+          const left = REVIEW_TRIES - tries;
+          playTone('wrong');
+          setFeedback({
+            tone: 'bad',
+            text: `Not the move — ${left} ${left === 1 ? 'try' : 'tries'} left.`,
+          });
+          boardRef.current?.reset(timeline.fens[moveIndex]);
+          return;
+        }
+        setLocked(true);
+        setFeedback({ tone: 'bad', text: 'Three misses — here is the line.' });
+        void (async () => {
+          await boardRef.current?.playMoves(timeline.moves.slice(moveIndex), {
+            intervalMs: 420,
+          });
+          if (finishedRef.current) return;
+          await advanceFromPuzzle('missed', 'Solution shown — next puzzle…', 'bad');
+        })();
+        return;
+      }
+
       /* One wrong move ends the puzzle: it is marked missed and skipped. */
       void advanceFromPuzzle('missed', 'Not the move — skipped. Next puzzle…', 'bad');
     },
-    [advanceFromPuzzle, handlePuzzleSolved, locked, moveIndex, phase, timeline],
+    [
+      advanceFromPuzzle,
+      handlePuzzleSolved,
+      locked,
+      moveIndex,
+      phase,
+      review,
+      reviewMisses,
+      timeline,
+    ],
   );
 
   const handleIllegalMove = useCallback(() => {
     if (phase !== 'solving' || locked) return;
+    playTone('wrong');
     setFeedback({ tone: 'bad', text: 'Illegal move — pieces snap back.' });
     if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
     feedbackTimer.current = setTimeout(() => setFeedback(null), 1400);
@@ -525,6 +613,7 @@ export default function WoodpeckerTrainer() {
     setError(null);
     setNotice(null);
     try {
+      setReview(null);
       const created = await createWoodpeckerSet(tier, parsedPoolSize, {
         cycles: parsedCycles,
         timeLimitSeconds: Math.round(parsedMinutes * 60),
@@ -543,7 +632,34 @@ export default function WoodpeckerTrainer() {
     }
   };
 
+  /**
+   * A review of one finished cycle: the exact puzzles that were skipped, replayed
+   * on their own, three tries each before the line is shown.
+   *
+   * The set handed to the session is a throwaway copy — same tier and puzzles,
+   * different id — so nothing about the review can be mistaken for a new cycle
+   * in the set's history.
+   */
+  const startReview = (set: WoodpeckerSet, cycle: WoodpeckerCycleResult) => {
+    const missed = cycle.missed_ids ?? [];
+    if (missed.length === 0) return;
+    const reviewSet: WoodpeckerSet = {
+      ...set,
+      set_id: `${set.set_id}#review-${cycle.cycle_num}`,
+      tier_name: `${set.tier_name} · review`,
+      puzzle_ids: missed,
+      current_cycle: cycle.cycle_num,
+      history: [],
+      cycle_target: undefined,
+      time_limit_seconds: undefined,
+    };
+    setReview({ cycle: cycle.cycle_num, missed: missed.length });
+    setReviewMisses(0);
+    activateSet(reviewSet, 0, 0, 0);
+  };
+
   const resumeSet = (set: WoodpeckerSet) => {
+    setReview(null);
     const session = readWoodpeckerSession();
     const resumable =
       session.activeSetId === set.set_id && session.cycle === set.current_cycle
@@ -577,6 +693,8 @@ export default function WoodpeckerTrainer() {
     setPaused(true);
     setPhase('dashboard');
     setSummary(null);
+    setReview(null);
+    setReviewMisses(0);
     void listWoodpeckerSets()
       .then(setSets)
       .catch((cause: unknown) => setError(String(cause)));
@@ -838,6 +956,16 @@ export default function WoodpeckerTrainer() {
                       >
                         {entry.history.length > 0 ? `Cycle ${entry.current_cycle}` : 'Start'}
                       </button>
+                      {last?.missed_ids?.length ? (
+                        <button
+                          type="button"
+                          className="button button--ghost button--small"
+                          onClick={() => startReview(entry, last)}
+                          title={`Redo the ${last.missed_ids.length} puzzles missed in cycle ${last.cycle_num}`}
+                        >
+                          Review {last.missed_ids.length} missed
+                        </button>
+                      ) : null}
                       <button
                         type="button"
                         className="button button--ghost button--small"
@@ -888,6 +1016,48 @@ export default function WoodpeckerTrainer() {
       ? acc - accuracy(prior.correct_count, prior.total_count)
       : 0;
 
+    /* A review is a redo of old puzzles: same results screen shape, none of the
+       programme furniture, and nothing written back to the set. */
+    if (review) {
+      return (
+        <section className="wp-results">
+          <div className="wp-results__hero">
+            <p className="wp-eyebrow">Review · cycle {review.cycle}</p>
+            <p className="wp-results__score">
+              {acc}
+              <span>%</span>
+            </p>
+            <p className="wp-results__sub">
+              {result.correct_count} of {result.total_count} solved on the redo ·{' '}
+              {skipped} still missed · {formatTime(result.total_time_seconds)}
+            </p>
+            <ol className="wp-dots" aria-label="Puzzle outcomes">
+              {outcomes.map((outcome, index) => (
+                <li
+                  key={`${index}-${outcome}`}
+                  className={`wp-dot is-${outcome}`}
+                  title={`Puzzle ${index + 1}: ${outcome}`}
+                >
+                  {index + 1}
+                </li>
+              ))}
+            </ol>
+            <div className="wp-results__actions">
+              <button type="button" className="button" onClick={startCycle}>
+                Review again
+              </button>
+              <button type="button" className="button button--ghost" onClick={backToDashboard}>
+                Back to sets
+              </button>
+            </div>
+            <p className="wp-muted">
+              A review does not change the set: the cycle history stays as it was.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
     return (
       <section className="wp-results">
         <div className="wp-results__hero">
@@ -932,6 +1102,15 @@ export default function WoodpeckerTrainer() {
                 ? `Replay cycle ${summary.set.current_cycle}`
                 : `Start cycle ${summary.set.current_cycle}`}
             </button>
+            {result.missed_ids?.length ? (
+              <button
+                type="button"
+                className="button button--ghost"
+                onClick={() => startReview(summary.set, result)}
+              >
+                Redo {result.missed_ids.length} missed
+              </button>
+            ) : null}
             <button type="button" className="button button--ghost" onClick={backToDashboard}>
               Back to sets
             </button>
@@ -1135,6 +1314,11 @@ export default function WoodpeckerTrainer() {
               <span aria-hidden="true">↻</span>
               Every cycle replays the same puzzles, in the same order.
             </li>
+            <li>
+              <span aria-hidden="true">⟲</span>
+              Review an old cycle to redo the puzzles you missed — three misses and
+              the line is played for you.
+            </li>
           </ul>
         </div>
 
@@ -1148,6 +1332,7 @@ export default function WoodpeckerTrainer() {
                   <th>Time</th>
                   <th>Clean</th>
                   <th>Acc.</th>
+                  <th aria-label="Review" />
                 </tr>
               </thead>
               <tbody>
@@ -1162,6 +1347,18 @@ export default function WoodpeckerTrainer() {
                         {entry.correct_count}/{entry.total_count}
                       </td>
                       <td>{accuracy(entry.correct_count, entry.total_count)}%</td>
+                      <td>
+                        {entry.missed_ids?.length ? (
+                          <button
+                            type="button"
+                            className="wp-history__redo"
+                            onClick={() => startReview(activeSet, entry)}
+                            title={`Redo the ${entry.missed_ids.length} missed puzzles`}
+                          >
+                            Redo {entry.missed_ids.length}
+                          </button>
+                        ) : null}
+                      </td>
                     </tr>
                   ))}
               </tbody>

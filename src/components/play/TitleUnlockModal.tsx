@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { TITLE_UNLOCK_EVENT, type TitleUnlockDetail } from '../../play/titleStore.ts';
 import { titleSpec } from '../../play/titles.ts';
+import { playTone } from '../../play/audio/soundManager.ts';
 import { usePlayerProfile } from '../../profile/usePlayerProfile.ts';
 import { playerDisplayName } from '../../profile/playerProfile.ts';
 import { PlayerNameplate } from '../PlayerNameplate';
@@ -22,6 +23,8 @@ export function TitleUnlockModal() {
     const onUnlock = (event: Event) => {
       const detail = (event as CustomEvent<TitleUnlockDetail>).detail;
       if (!detail || !Array.isArray(detail.titles) || detail.titles.length === 0) return;
+      /* A new title is the loudest thing the app can tell a player. */
+      playTone('achievement');
       setQueue((current) => [...current, detail]);
     };
     window.addEventListener(TITLE_UNLOCK_EVENT, onUnlock);

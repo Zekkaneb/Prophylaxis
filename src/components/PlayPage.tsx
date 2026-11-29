@@ -1,4 +1,4 @@
-import PlaySection from './play/PlaySection';
+import PlaySection, { type PlayRequest } from './play/PlaySection';
 import { PERSONALITY_OPPONENTS } from '../play/opponents.ts';
 
 /**
@@ -9,9 +9,12 @@ import { PERSONALITY_OPPONENTS } from '../play/opponents.ts';
  */
 export default function PlayPage({
   onReviewGame,
+  openView,
 }: {
   /** Sends a finished game to the Review tab, where it is analysed on open. */
   onReviewGame?: (gameId: string) => void;
+  /** A view asked for from outside, e.g. Friends from the rail or a challenge. */
+  openView?: PlayRequest | null;
 } = {}) {
   return (
     <section className="page page--play" aria-label="Play">
@@ -27,7 +30,7 @@ export default function PlayPage({
           </p>
         </div>
       </header>
-      <PlaySection onReviewGame={onReviewGame} />
+      <PlaySection onReviewGame={onReviewGame} openView={openView} />
     </section>
   );
 }

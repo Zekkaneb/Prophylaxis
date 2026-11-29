@@ -906,22 +906,23 @@
 
 /* --------------------------------- confetti ------------------------------- */
 
-/* Drawn over the board, never in the flow: a burst for the end of a line or a
-   passed chapter, so the celebration cannot move a single square. */
+/* Pinned to the window, not the board: a burst for the end of a line or a
+   passed chapter that is thrown from the board's centre but fills the screen.
+   It never enters the flow, so the celebration cannot move a single square, and
+   the board's own scroll column cannot clip it. */
 .study__confetti {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 3;
+  z-index: 40;
   overflow: hidden;
-  border-radius: 12px;
   pointer-events: none;
 }
 
 /* The flash of light the pieces come out of; it fades before they land. */
 .study__confetti-glow {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: var(--oy, 50%);
+  left: var(--ox, 50%);
   width: 34%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
@@ -954,8 +955,8 @@
 
 .study__confetti i {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: var(--oy, 50%);
+  left: var(--ox, 50%);
   width: var(--w);
   height: var(--h);
   border-radius: var(--radius);

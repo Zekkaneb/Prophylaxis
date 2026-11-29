@@ -1,0 +1,413 @@
+[Event "The Reti Opening: Historical background"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A04"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Historical background"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/Kl0qrAv7"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "18:31:40"]
+[Orientation "white"]
+
+1. Nf3 { According to Réti the opening was introduced into master play in the early part of 1923.[1] Réti used the opening most famously to defeat José Raúl Capablanca, the reigning World Chess Champion, in a game at the 1924 New York tournament.[2] Alexander Alekhine played the Réti in the 1920s, but at that time almost any game that began with Nf3 and c4 by White was considered to be the Réti. Réti popularized these moves against all defenses in the spirit of hypermodernism, and as the opening developed it gained structure and a clearer distinction between it and other openings.
+Hans Kmoch called the system of attack employed by Réti in the game Réti–Rubinstein, Carlsbad 1923,[3] "the Réti Opening" or "the Réti System". Savielly Tartakower called the opening the "Réti–Zukertort Opening", and said of 1.Nf3: "An opening of the past, which became, towards 1923, the opening of the future."[4] } *
+
+
+[Event "The Reti Opening: Introduction"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A15"]
+[Opening "English Opening: Anglo-Indian Defense, King's Knight Variation"]
+[StudyName "The Reti Opening"]
+[ChapterName "Introduction"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/2nrvTKJ7"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "18:32:49"]
+[Orientation "white"]
+
+1. Nf3 { The Réti Opening is a hypermodern chess opening whose traditional or classic method begins with the moves:
+1. Nf3 d5
+2. c4
+White plans to bring the d5-pawn under attack from the flank, or entice it to advance to d4 and undermine it later. White will couple this plan with a kingside fianchetto (g3 and Bg2) to create pressure on the light squares in the center.
+The opening is named after Richard Réti (1889–1929), an untitled Grandmaster from Czechoslovakia. The opening is in the spirit of the hypermodernism movement that Réti championed, with the center being dominated from the wings rather than by direct occupation.
+1.Nf3 develops the knight to a good square, prepares for quick castling, and prevents Black from occupying the center by 1...e5. White maintains flexibility by not committing to a particular central pawn structure, while waiting to see what Black will do. But the Réti should not be thought of as a single opening sequence, and certainly not a single opening move, but rather as an opening complex with many variations sharing common themes.
+In the Encyclopaedia of Chess Openings (ECO), Réti Opening is classified as codes A04–A09. } 1... Nf6 2. c4 (2. g3 d5 (2... e6 3. Bg2 d5 4. O-O Be7 5. c4)) *
+
+
+[Event "Zurich CC Rapid 2014"]
+[Site "https://lichess.org/8nDz67kQ"]
+[Date "2014.02.04"]
+[Round "4.2"]
+[White "Caruana, F. (2781)"]
+[Black "Carlsen, M. (2872)"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "Unknown"]
+[Annotator "lichess.org"]
+[Variant "Standard"]
+[ECO "A11"]
+[Opening "Réti Opening: Anglo-Slav Variation, with g3"]
+[StudyName "The Reti Opening"]
+[ChapterName "Caruana, F. (2781) - Carlsen, M. (2872)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/JmzIbirW"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. g3 d5 { A08 King's Indian Attack } 3. Bg2 c6 4. O-O Bf5 5. d3 e6 6. c4 Nbd7 7. cxd5 cxd5 8. Be3 Bc5 9. Bxc5 Nxc5 10. Nc3 O-O 11. Qd2 h6 12. Rfc1 Rc8 13. b4 Ncd7 14. a4 Qe7 15. Nb5 a6 16. Nbd4 Bg6 17. Nb3 e5 18. Nh4 Bh7 19. Bh3 d4 20. Nf3 Rxc1+ 21. Rxc1 Nb6 22. a5 Nbd5 23. Rc5 Rd8 24. Na1 e4 { (0.00 → 0.71) Inaccuracy. Best move was Bg6. } (24... Bg6 25. Nc2 Bh5 26. Bg2 Qd6 27. Na3 Qe7 28. Nc2) 25. Nxd4 exd3 26. exd3 Bxd3 27. Qxd3 Nxb4 28. Qc3 Ne4 29. Nf5 Qf8 30. Qxb4 Nxc5 31. Nc2 Nd3 32. Qc3 g6 33. Nfd4 Nc5 34. Bg2 Qd6 35. h4 h5 36. Qe3 Qf6 37. Nf3 Qf5 38. Nfd4 Qf6 39. Kh2 Kg7 { (0.62 → 1.43) Inaccuracy. Best move was Qd6. } (39... Qd6 40. Bf3 Qf6 41. Kg2 Rd7 42. Ne2 Qe7 43. Bd5 Qxe3 44. Nxe3 Kg7 45. Nf4 Kf6 46. Kf3 Ke5 47. Nc4+) 40. Qc3 Nd7 41. f4 b5 42. Nb4 Nb8 { (1.48 → 4.40) Mistake. Best move was Kh7. } (42... Kh7 43. Qc7 Nf8 44. Nf3 Kg7 45. Nxa6 Ne6 46. Qb6 Rd3 47. Nc5 Nxc5 48. Qxc5 Qb2 49. Ne5 Rd2 50. Qc6) 43. Nd5 b4 { (4.21 → Mate in 5) Checkmate is now unavoidable. Best move was Rxd5. } (43... Rxd5 44. Bxd5 Nd7 45. Kg2 Kh6 46. Nxb5 axb5 47. Qc8 Qa1 48. Qxd7 Qxa5 49. Bxf7 Qc3 50. Qxb5 Qc2+ 51. Kh3) 44. Nf5+ { White wins. } 1-0
+
+
+[Event "The Reti Opening: Main line E4 Trap 1"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Main line E4 Trap 1"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/uSWl72IM"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "18:14:59"]
+[Orientation "white"]
+
+1. Nf3 Nf6 { [%cal Gf3e5,Gf3d4] } (1... d5 2. b3 d4 3. Bb2 Nc6 4. e3 d3 5. Bxd3 e5 6. Nxe5 Nxe5 7. Bxe5 Qd5 8. Bxc7 Qxg2 9. Rf1 Nf6 10. Nc3) 2. g3 b6 (2... d5 3. Bg2 c5 4. O-O Nc6 5. d4 cxd4 6. Nxd4 e5 7. Nxc6 bxc6 8. c4 Be6 9. Qa4) 3. Bg2 e6 (3... Bb7 { [%csl Ge5,Gd4,Ge4,Gd5][%cal Gf3d5,Gb7e4,Gf3e5,Gf3d4,Gf6d5,Gf6e4] } 4. O-O e6 5. d3 { [%cal Gf6e4,Gb7e4,Gg2e4] } 5... Be7 6. Nbd2 { [%cal Gd2e4,Gg2e4,Gf6e4,Gb7e4] } 6... d5 { [%cal Gb7e4,Gf6e4,Gd3e4,Gg2e4] } 7. e4 dxe4 8. dxe4 Nxe4 9. Ne5 { [%csl Ge4][%cal Gf3b7,Ge5f7,Ge5d7] } 9... f5 10. Bxe4 fxe4 11. Qh5+ g6 12. Nxg6 hxg6 13. Qxh8+) 4. O-O Bb7 5. d3 d5 6. Nbd2 Be7 7. e4 dxe4 8. dxe4 Bxe4 9. Nxe4 Nxe4 10. Nd4 f5 11. Nxe6 Qxd1 12. Rxd1 Na6 13. Nxg7+ Kf7 14. Nxf5 { [%cal Gg2a8] } *
+
+
+[Event "The Reti Opening: Main line E4 Trap 2"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Main line E4 Trap 2"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/4hhwRBNL"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "18:59:15"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. g3 b6 3. Bg2 Bb7 4. O-O e6 5. d3 Be7 6. Nbd2 d5 7. e4 dxe4 8. dxe4 Bxe4 9. Nxe4 Nxe4 10. Nd4 { [%csl Ge4][%cal Gf3a8] } 10... f5 11. Nxe6 Qxd1 12. Rxd1 Kf7 13. Nxc7 Nc6 14. Nxa8 *
+
+
+[Event "The Reti Opening: Main line E4 Trap 3"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Main line E4 Trap 3"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/kIKQM6eM"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:02:21"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. g3 b6 3. Bg2 Bb7 4. O-O e6 5. d3 d5 6. Nbd2 Be7 7. e4 dxe4 8. dxe4 Nxe4 9. Ne5 Nc5 { [%cal Gc5b7] } 10. Bxb7 Nxb7 11. Qf3 { [%cal Gf3f7,Gf3b7,Ge5f7,Ge5d7] } 11... O-O 12. Qxb7 *
+
+
+[Event "The Reti Opening: Main line E4 Trap 4"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Main line E4 Trap 4"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/r63QIv6E"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:06:24"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. g3 b6 3. Bg2 Bb7 4. O-O e6 5. d3 d5 6. Nbd2 Be7 7. e4 dxe4 8. dxe4 Nxe4 9. Ne5 Bf6 10. Nxe4 Bxe5 11. Nf6+ Bxf6 12. Qxd8+ Kxd8 13. Bxb7 c6 14. Bxa8 *
+
+
+[Event "The Reti Opening: Main line E4 Trap 5"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Main line E4 Trap 5"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/TB6pOzGB"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:08:46"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. g3 b6 3. Bg2 Bb7 4. O-O e6 5. d3 d5 6. Nbd2 Be7 7. e4 dxe4 8. dxe4 Nxe4 9. Ne5 Qd4 { [%cal Gd4e5] } 10. Nxe4 Qxe5 11. Nf6+ Qxf6 12. Bxb7 O-O 13. Bxa8 *
+
+
+[Event "The Reti Opening: Reti Transposing to the Nimzo-Larsen Attack : Classical Variation)"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A06"]
+[Opening "Nimzo-Larsen Attack: Classical Variation"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Transposing to the Nimzo-Larsen Attack : Classical Variation)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/mvgfJmwm"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "21:05:26"]
+[Orientation "white"]
+
+1. Nf3 d5 2. b3 b6 3. e3 Bb7 4. Bb2 e6 5. c4 Nf6 (5... dxc4) 6. d4 { [%csl Gb3,Gc4,Gd4,Ge3][%cal Gd4e5,Gf3e5] } 6... Bd6 (6... Ne4 7. Nbd2 Bb4 8. a3 Bd6 9. cxd5 exd5 10. Bb5+ c6 11. Bd3 f5 12. Ne5 O-O 13. Ndf3 c5 14. O-O Nd7 15. Qe2 Rc8 16. a4 f4 17. Nxd7 Qxd7 18. exf4 Bxf4 19. g3 Qg4 20. dxc5 bxc5 21. Ne5 Qxe2 22. Bxe2 Bd2 23. Bd3 Bb4 24. Bxe4 dxe4) 7. Bd3 O-O 8. O-O { [%csl Re5,Re4][%cal Gf3e5,Gd4e5,Gb2e5,Gb1d2,Gd2e4,Bf6e4,Bd6e5,Bd5e4,Bb7e4] } 8... Nbd7 9. Nc3 a6 10. Qc2 c5 11. cxd5 exd5 12. Rad1 Qe7 13. Bf5 Rfd8 14. Rfe1 Ne4 15. Nxe4 dxe4 16. Nd2 cxd4 17. exd4 Rac8 18. Qb1 Bb4 19. Bxe4 Bxe4 20. Rxe4 Qg5 21. Nf3 Qd5 22. h3 h6 23. Ne5 Nf6 24. Re2 b5 25. Rd3 Bd6 26. Rf3 Re8 27. Ree3 Bxe5 28. dxe5 Nh7 29. Rg3 Rc7 30. Rd3 Qb7 31. f4 Qc8 32. Kh2 b4 33. Rd6 Rc2 34. e6 f6 35. Rd7 g5 36. Qd1 Nf8 37. fxg5 { Mamedyarov, Shakhriyar - Matlakov, Maksim, 1-0, FIDE World Cup, 2013, https://lichess.org/cKhMVrTF } *
+
+
+[Event "The Reti Opening: Reti transposing to Queen's Gambit Declined : The Three Knights Variation"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D38"]
+[Opening "Queen's Gambit Declined: Ragozin Defense"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti transposing to Queen's Gambit Declined : The Three Knights Variation"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/UqCTke4X"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:16:53"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. c4 e6 3. Nc3 d5 4. d4 Bb4 (4... dxc4) 5. cxd5 (5. Qa4+ Nc6 6. e3 Bxc3+ 7. bxc3 O-O 8. Bd3 dxc4) 5... exd5 6. Bg5 h6 7. Bh4 Nbd7 8. e3 g5 9. Bg3 Ne4 10. Nd2 Nxg3 11. fxg3 Nb6 12. Bd3 Qe7 13. Qf3 Be6 14. a3 Bxc3 15. bxc3 O-O-O 16. a4 Bd7 17. a5 Na4 18. a6 Rhe8 19. Kf2 Kb8 20. Rhe1 Nxc3 21. axb7 Qb4 22. Kg1 Qb2 23. Nf1 f5 24. Ra5 Ba4 25. Rc5 Rf8 26. h3 Rf6 27. Nh2 Rdf8 28. Qf1 Ne4 29. Re2 Qa3 30. Bxe4 fxe4 31. Qe1 c6 32. Ra5 Qb3 33. Qa1 Qd1+ 34. Qxd1 Bxd1 35. Re1 Bh5 36. g4 Be8 37. Rea1 Rf2 38. Rxa7 Rb2 39. Nf1 Kc7 40. Ra8 Kxb7 41. R1a7+ Kb6 42. Re7 Rbf2 43. Rb8+ Ka6 44. Ng3 Bg6 45. Rxf8 Rxf8 46. Re6 Be8 47. Rxh6 Kb5 48. Rh7 Kc4 49. Ra7 Bg6 50. Ra6 Rf6 51. Ra3 Kb4 52. Ra1 Kc3 53. Rf1 Re6 54. Rf8 Kd2 55. Nf1+ Kd3 56. Kf2 Re7 57. Rg8 Re6 58. Ke1 Rf6 59. Rg7 Re6 60. Ra7 Re8 61. Ra3+ Kc2 62. Ra6 Rc8 63. Ke2 Be8 64. Ra5 Kc3 65. Ng3 Rb8 66. Rc5+ Kb2 67. Nh5 Bxh5 68. gxh5 Rh8 69. g4 Rh6 70. Kf2 Re6 71. Kg3 Rf6 72. h4 Rf3+ 73. Kg2 gxh4 74. h6 Rxe3 75. h7 h3+ 76. Kh2 Re2+ 77. Kxh3 Re1 78. Kg2 Re2+ 79. Kg3 Re3+ 80. Kh4 Re1 81. Kg5 Rh1 82. Kg6 Rh4 83. Rxc6 e3 84. Re6 Rxg4+ 85. Kh5 Rg1 86. Rxe3 Rh1+ 87. Kg6 Rg1+ 88. Kf7 Rh1 89. Kg8 Rg1+ 90. Kh8 Rg4 91. Re5 Rxd4 92. Kg7 Rg4+ 93. Kh6 { Carlsen, M. - Aronian, L., 1-0, 2nd Norway Chess 2014, https://lichess.org/ULAgpMaX } *
+
+
+[Event "The Reti Opening: Reti transposing to the King Indian Attack"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A07"]
+[Opening "King's Indian Attack, with Bf5"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti transposing to the King Indian Attack"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/jEBrtbb4"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:37:30"]
+[Orientation "white"]
+
+1. Nf3 d5 2. g3 c6 3. Bg2 Nf6 4. O-O Bf5 (4... Bg4 5. d4 e6 6. h3 Bh5 7. c4 Nbd7 8. cxd5 cxd5 9. Nc3 Be7 10. Nh4 (10. Qb3 Bxf3 11. Bxf3 Qb6 12. e4 dxe4 13. Nxe4 O-O 14. Nxf6+ Bxf6 15. Be3 Rab8 16. d5 Qxb3 17. axb3 a6 18. dxe6 fxe6 19. Rad1 Ne5 20. Be4 Nc6 21. Rd7 Bxb2 22. Rfd1 e5 23. Bc5 Rfe8 24. b4 Bd4 25. Bd5+ Kh8 26. Rxb7 Rxb7 27. Bxc6 Rbb8 28. Bxe8 Rxe8 29. Bxd4 Rd8 30. Kf1 h6 31. Ke2 exd4 32. Kd3 Kh7 33. Rd2 g5 34. Kc4 Rf8 35. Kxd4 h5 36. Kc5 Rc8+ 37. Kb6 Rb8+ 38. Ka5 Rb5+ 39. Ka4 Rf5 40. Rd7+ Kg8 41. Rd6 Kf7 42. Rxa6 Rxf2 43. b5 Ke7 44. Rg6 Rh2 45. b6 Kd7 46. Kb5 h4 47. Rxg5 hxg3 48. Rxg3 Kc8 49. Rb3 Kb7 50. Kc5 Rd2 51. h4 Rh2 52. Rb4 Rd2 53. Rd4 Rc2+ 54. Kd6 Kxb6 55. h5 Rh2 56. Rd5 Rh1 57. Kd7 Kb7 58. Rb5+ Ka6 59. Kc6 Rh2 60. Rg5 Rc2+ 61. Kd7 Kb7 62. h6 Rh2 63. Rg6 Rd2+ 64. Ke8 Kc7 65. Rg7+ Kc8 66. h7 Rd8+ 67. Kf7 Rd7+ 68. Kg6 Rd6+ 69. Kh5 { Yu Yangyi - Pourramezanali, A., 1-0, FIDE World Cup 2017, https://lichess.org/kea5iZAy }) 10... O-O 11. g4 Bg6 12. Nxg6 hxg6) 5. d3 h6 { [%cal Ge2e4,Gf5h7] } 6. Nbd2 e6 7. Qe1 Be7 8. e4 Bh7 9. Ne5 { [%cal Gf2f4] } 9... O-O *
+
+
+[Event "Tata Steel-A 75th"]
+[Site "https://lichess.org/n0jfW5WW"]
+[Date "2013.01.20"]
+[Round "8"]
+[White "Carlsen, Magnus (%2861)"]
+[Black "Karjakin, Sergey (%2780)"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "Unknown"]
+[Annotator "lichess.org"]
+[Variant "Standard"]
+[ECO "A07"]
+[Opening "King's Indian Attack: Yugoslav Variation"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti - The Yugoslav Attack - Carlsen, Magnus (%2861) - Karjakin, Sergey (%2780)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/Zg9E4mw3"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. g3 d5 3. Bg2 c6 4. O-O Bg4 { A07 King's Indian Attack: Yugoslav Variation } 5. c4 e6 6. d3 Nbd7 7. cxd5 exd5 8. Qc2 Be7 9. Nc3 Bxf3 10. Bxf3 d4 11. Ne4 O-O 12. Nxf6+ Nxf6 13. Bd2 a5 14. a3 Nd5 15. Rab1 Qd7 16. Rfc1 Rfe8 17. Qc4 Nc7 18. h4 a4 19. Bb4 Nb5 20. Kg2 h6 21. Bc5 g6 22. Qb4 Bf6 23. Qd2 Kg7 24. Rc4 Ra6 25. Qd1 b6 26. Bb4 c5 27. Bd2 Nc7 28. Rcc1 Nd5 29. Qh1 Be7 30. Kg1 Rd8 31. Rc2 Qe6 32. Qg2 Ra7 33. Re1 Rad7 34. Kh2 Rc8 35. Qh3 Qxh3+ 36. Kxh3 h5 37. Rb1 Ra8 38. Kg2 Ra6 39. b3 axb3 40. Rxb3 Bf6 41. Rc4 Rd6 42. Kf1 Kf8 43. a4 Nc3 { (0.28 → 0.83) Inaccuracy. Best move was Kg7. } (43... Kg7 44. Bxd5 Rxd5 45. a5 bxa5 46. Ra4 Rd7 47. Rb5 Be7 48. Bc1 Rda7 49. Ba3 Rc7 50. Raxa5 Rxa5 51. Rxa5) 44. Bf4 Re6 45. e3 Nxa4 46. Bd5 Re7 47. Bd6 { (1.29 → 0.16) Mistake. Best move was Bc6. } (47. Bc6 Nc3 48. exd4 Bxd4 49. Rbxc3 Bxc3 50. Rxc3 Ra1+ 51. Kg2 Ree1 52. Be3 Rab1 53. d4 cxd4 54. Bxd4 Red1) 47... b5 { (0.16 → 0.90) Inaccuracy. Best move was Nc3. } (47... Nc3 48. Bc6 Ra1+ 49. Kg2 dxe3 50. fxe3 Ra2+ 51. Kf3 Nd1 52. Bxe7+ Bxe7 53. Rxb6 Rf2+ 54. Ke4 Re2 55. Ba4) 48. Bxe7+ Bxe7 49. Rxb5 Nb6 50. e4 Nxc4 51. Rb8+ Kg7 52. Bxc4 Ra7 53. f4 Bd6 54. Re8 Rb7 55. Ra8 Be7 56. Kg2 Rb1 57. e5 Re1 58. Kf2 Rb1 59. Re8 Bf8 60. Rc8 Be7 61. Ra8 Rb2+ 62. Kf3 Rb1 63. Bd5 Re1 64. Kf2 Rd1 65. Re8 Bf8 66. Bc4 Rb1 67. g4 { (0.85 → 0.00) Inaccuracy. Best move was Rc8. } (67. Rc8 Be7 68. Rc7 Kf8 69. Ra7 Rb2+ 70. Kf3 Rb1 71. Ra8+ Kg7 72. Ke4 Rg1 73. Re8 Bf8 74. Rb8 Be7) 67... hxg4 68. h5 Rh1 { (0.00 → 1.01) Mistake. Best move was gxh5. } (68... gxh5 69. f5 h4 70. f6+ Kg6 71. Rxf8 Kf5 72. Rh8 Rb2+ 73. Kg1 Rb1+ 74. Kf2) 69. hxg6 fxg6 70. Re6 Kh6 71. Bd5 Rh2+ { (1.02 → 2.04) Mistake. Best move was Ra1. } (71... Ra1 72. Be4 Kh5 73. Kg3 Rg1+ 74. Kh2 Rb1 75. Rf6 Kh4 76. Rxf8 g3+ 77. Kg2 Rb2+ 78. Kf1 Rb1+ 79. Ke2) 72. Kg3 Rh3+ 73. Kxg4 Rxd3 74. f5 { (1.95 → 1.35) Inaccuracy. Best move was Be4. } (74. Be4 Re3 75. Rxg6+ Kh7 76. Bf5 Kh8 77. Rc6 d3 78. Rc8 Kg8 79. Be6+ Kg7 80. Rc7+ Kh8 81. Rd7 Re4) 74... Re3 75. Rxg6+ Kh7 76. Bg8+ Kh8 77. Kf4 Rc3 { (1.51 → 2.57) Mistake. Best move was Bh6+. } (77... Bh6+ 78. Rxh6+ Kxg8 79. Rc6 Re2 80. e6 d3 81. Rxc5 d2 82. Rd5 Kg7 83. Rd7+ Kf8 84. Kg5 Rf2 85. Kf6) 78. f6 d3 79. Ke3 c4 80. Be6 Kh7 81. Bf5 Rc2 { (3.70 → 4.31) Inaccuracy. Best move was d2+. } (81... d2+ 82. Kxd2 Ra3 83. Rg3+ Kh8 84. Rg1 Bh6+ 85. Kc2 Rf3 86. Be6 Rf4 87. Kc3 Kh7 88. Bg8+ Kh8 89. Bxc4) 82. Rg2+ Kh6 83. Rxc2 dxc2 84. Bxc2 Kg5 85. Kd4 Ba3 86. Kxc4 Bb2 87. Kd5 Kf4 88. f7 Ba3 89. e6 Kg5 90. Kc6 Kf6 91. Kd7 Kg7 { (52.35 → Mate in 7) Checkmate is now unavoidable. Best move was Bf8. } (91... Bf8 92. Bb3 Bc5 93. Ke8 Ke5 94. f8=Q Bxf8 95. Kxf8 Kd4 96. Ba4 Kc3 97. e7 Kd2 98. e8=Q Kd3 99. Qg6+) 92. e7 { White wins. } 1-0
+
+
+[Event "The Reti Opening: Reti Gambit Accepted"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A09"]
+[Opening "Réti Opening: Réti Accepted"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Gambit Accepted"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/QtMbed6M"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:51:52"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 dxc4 (2... d4 3. e3 dxe3 4. fxe3 e6 5. d4 c5 6. Nc3 Nf6 7. Be2 Be7 8. b3 cxd4 9. exd4 O-O 10. O-O Nc6 11. a3 b6 12. b4) 3. e3 Nf6 (3... b5 4. a4 b4 (4... c6 5. axb5 cxb5 6. Nc3 Bb7 (6... Nc6) (6... Bd7 7. Ne5 Nc6 8. Nxd7 Qxd7 9. Nxb5 Nf6 (9... Ne5 10. f4 Nd3+ 11. Bxd3 cxd3 12. Qf3 Rb8 13. Nxa7 Nf6 14. b4 Rxb4 15. Qa8+ Qd8 16. Nc6 Qxa8 17. Rxa8+ Kd7) 10. Bxc4)) 5. Bxc4 e6 6. d4 (6. b3 Nf6 7. O-O (7. d4 Bb7 8. Nbd2 Be7 9. Bb2 O-O 10. O-O c5 11. dxc5 Bxc5 12. Qe2 Nbd7 13. Rac1 Rc8)) 6... Bb7 7. b3 Nf6 8. O-O Be7 9. Bb2 O-O 10. Nbd2 c5 11. Rc1 Nbd7 12. Qe2 Rc8 13. Ba6 Bxa6 14. Qxa6 cxd4 15. Bxd4 Nc5 16. Qb5 Qd5) 4. Bxc4 (4. Na3 c3 (4... e6 5. Nxc4 Be7 (5... a6 6. b3 Be7 7. Bb2 b6 8. Nce5 Bb7 9. Ng5 O-O 10. Bc4 Nd5 11. h4 Bxg5 12. hxg5 Qxg5 13. Qf3 f5 14. O-O-O b5 15. Rh5 Qxh5 16. Qxh5 bxc4 17. bxc4 { Nogueiras Santiago, Jesus - David, Vincent, 1-0, Cappelle op 19th, 2003, https://lichess.org/DAJFD0SR }) (5... c5 6. Be2 Be7 7. b3 b6 8. d4 Bb7 9. Bb2 Nbd7 10. dxc5 Nxc5) 6. d4 (6. Be2 O-O 7. O-O b6 8. d4 (8. b3 c5 9. Bb2 Nbd7 10. d3)) 6... b6 7. Be2 Bb7 8. O-O O-O 9. b3 Nbd7 10. Bb2 c5 { [%csl Re5][%cal Gf3e5,Gc4e5,Gd4e5,Gb2e5,Gf1e1,Ge1e5] } 11. dxc5 Nxc5 12. Qd4 Qxd4 13. Nxd4 Rac8 14. Rfd1 Ba6 15. Kf1 Na4 16. bxa4 Bxc4 17. Rdc1 Ne4 18. Bxc4 Nd2+ 19. Ke2 Nxc4 20. Bc3 Rfd8 21. Rab1 Bf6 22. Nb5 a6 23. Bxf6 gxf6 24. Nd4 Rd5 25. Rc2 { Nizamov, Ildar - Panchenko, Alexander N, 1/2-1/2, Tatarstan-ch op, 2007, https://lichess.org/zdfLsGTL })) 4... e6 *
+
+
+[Event "The Reti Opening: Reti Transposed to Queen Gambit Refused( Chigorin Defense , Lazard Gambit)"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "D07"]
+[Opening "Queen's Gambit Declined: Chigorin Defense, Lazard Gambit"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Transposed to Queen Gambit Refused( Chigorin Defense , Lazard Gambit)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/mVsMt2Rk"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "19:55:12"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 Nc6 (2... Nf6) (2... e6 3. d4 Nf6) 3. d4 (3. cxd5 Qxd5 4. Nc3 Qa5) 3... e5 4. Nxe5 (4. dxe5 Nge7 5. cxd5) 4... Nxe5 5. dxe5 Ne7 6. cxd5 Qxd5 7. Qxd5 Nxd5 *
+
+
+[Event "The Reti Opening: Reti Gambit declined ( English opening : Agincourt Defense)"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A13"]
+[Opening "English Opening: Agincourt Defense"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Gambit declined ( English opening : Agincourt Defense)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/Ni8pB92n"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "20:01:25"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 e6 3. d4 Nf6 4. g3 Bb4+ 5. Nbd2 (5. Bd2 Be7 6. Bg2 Nbd7 7. O-O c5 8. cxd5 Nxd5 9. e4 N5b6 10. Bc3) 5... dxc4 6. a3 Bxd2+ 7. Bxd2 a6 8. Bg2 b5 *
+
+
+[Event "The Reti Opening: Reti Advance Variation (Reversed Blumenfeld Gambit)"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A09"]
+[Opening "Réti Opening: Reversed Blumenfeld Gambit"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Advance Variation (Reversed Blumenfeld Gambit)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/1LMif9i7"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "20:02:50"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 d4 3. e3 c5 4. b4 Nf6 5. b5 { [%cal Gb5c6,Gb8c6] } 5... Nbd7 6. exd4 cxd4 7. Nxd4 Nc5 8. Bb2 e5 9. Nb3 Bf5 10. Nxc5 Bxc5 11. Be2 Qd6 12. O-O O-O 13. d3 *
+
+
+[Event "The Reti Opening: Reti Advance Variation"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A09"]
+[Opening "Réti Opening: Advance Variation"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Advance Variation"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/hm1mOPaJ"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "20:08:26"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 d4 3. e3 dxe3 (3... c5 4. b4 b6 5. bxc5 bxc5 6. Ne5 f6 (6... Nc6) (6... Bb7 7. Qa4+ Nd7 8. exd4 cxd4 9. c5 Qc7 10. f4 f6 11. Nxd7 Bc6 12. Bb5 Bxb5 13. Qxb5 (13. Nxf6+ Nxf6 14. Qxb5+ Nd7 15. c6 Nf6 16. O-O Rb8 (16... Rc8 17. Na3 Qxc6 18. Re1 d3 19. Bb2 Qxb5 20. Nxb5 Rc2 21. Bc3 e6))) 7. Qh5+ g6) 4. fxe3 { [%cal Gd2d4,Gc4d4] } 4... e6 5. d4 { [%csl Gb5,Gc5,Gd5,Ge5,Gf4][%cal Gf3e5] } 5... c5 6. Nc3 Nf6 7. Bd3 { [%csl Ge4][%cal Gf6e4] } 7... Bd6 *
+
+
+[Event "The Reti Opening: Reti Super Advance Variation"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A09"]
+[Opening "Réti Opening: Advance Variation"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Super Advance Variation"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/EkZFf06Z"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "20:11:15"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 d4 3. e3 d3 4. Qb3 Nf6 5. Bxd3 Nc6 { [%cal Gb3d3,Gd8d3] } 6. Bc2 e5 { [%cal Ge5d4,Gc6d4] } 7. O-O Bd6 { [%csl Ga5][%cal Gc2h7,Gd2d4,Gf1e1,Gb1d2,Gd2f1,Gf1g3,Gc1d2,Gd2a5] } 8. d4 { [%cal Gc1d2,Gd2a5,Gc6a5,Ga5b3,Gb1c3,Gc3e4] } *
+
+
+[Event "The Reti Opening: Reti Other Advance Variation"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A09"]
+[Opening "Réti Opening: Advance Variation"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Other Advance Variation"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/mv6oJu9R"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "20:13:17"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 d4 3. e3 Nc6 4. exd4 Nxd4 5. Nxd4 Qxd4 6. Be2 Nf6 7. Nc3 e5 8. d3 Bc5 9. O-O (9. Be3 Qd6 10. O-O Bxe3 11. fxe3 O-O) 9... O-O 10. Be3 Qd6 11. Nb5 Qe7 12. Bxc5 Qxc5 13. d4 exd4 14. Qxd4 Qxd4 15. Nxd4 *
+
+
+[Event "The Reti Opening: Other Normal variation"]
+[Date "2018.09.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A09"]
+[Opening "Réti Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Other Normal variation"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/taRICAxf"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.13"]
+[UTCTime "20:06:09"]
+[Orientation "white"]
+
+1. Nf3 d5 2. c4 c6 3. cxd5 cxd5 4. Nc3 e6 5. d4 Nc6 6. Bf4 Nf6 7. e3 Bd6 *
+
+
+[Event "GBR-ch 100th"]
+[Site "https://lichess.org/2r2vJcIn"]
+[Date "2013.08.01"]
+[Round "4"]
+[White "Ghasi, Ameet K (2459)"]
+[Black "Meszaros, Gyula (2255)"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "Normal"]
+[Annotator "lichess.org"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "Zukertort Opening"]
+[StudyName "The Reti Opening"]
+[ChapterName "Ghasi, Ameet K (2459) - Meszaros, Gyula (2255)"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/BYm0YTTr"]
+[Orientation "white"]
+
+1. Nf3 Nf6 { A04 Réti Opening } 2. g3 b6 3. Bg2 Bb7 4. O-O e6 5. d3 d5 6. Nbd2 Be7 7. e4 dxe4 8. dxe4 Nxe4 9. Ne5 Nd6 10. Bxb7 Nxb7 11. Qf3 Qd5 12. Qxf7+ Kd8 13. Qxg7 Rf8 14. c4 Qa5 15. Nb3 Qa4 16. Nd4 Nc5 17. b4 { Black resigns. } { [%cal Gd4c6,Ge5c6,Gc6d8,Gc6a4] } 1-0
+
+
+[Event "Phillips&Drew"]
+[Site "https://lichess.org/eprlxej5"]
+[Date "1982.??.??"]
+[White "Seirawan, Yasser (2575)"]
+[Black "Karpov, Anatoly (2720)"]
+[Result "1-0"]
+[TimeControl "-"]
+[Termination "Normal"]
+[Annotator "lichess.org"]
+[Variant "Standard"]
+[ECO "D53"]
+[Opening "Queen's Gambit Declined"]
+[StudyName "The Reti Opening"]
+[ChapterName "Seirawan, Yasser (2575) - Karpov, Anatoly (2720) ( Transposin Into the English )"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/up1RCmkG"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. c4 e6 3. Nc3 d5 4. d4 { D37 Queen's Gambit Declined: Three Knights Variation } (4. e3) 4... Be7 5. Bg5 h6 6. Bh4 O-O 7. Rc1 b6 8. cxd5 Nxd5 9. Nxd5 exd5 10. Bxe7 Qxe7 11. g3 Re8 12. Rc3 { (0.29 → -0.34) Inaccuracy. Best move was Bg2. } (12. Bg2 c5 13. Ne5 Bb7 14. O-O cxd4 15. Nf3 d3 16. Qxd3 Na6 17. Nd4 Nc5 18. Qf5 Rac8) 12... Na6 13. Qa4 c5 { (-0.16 → 2.18) Mistake. Best move was Bb7. } (13... Bb7 14. e3 Qe4 15. Qd1 c5 16. Bd3 Qe6 17. O-O c4 18. Be2 Nb4 19. Qb1 b5 20. b3) 14. Re3 Be6 15. Qxa6 cxd4 16. Rb3 Bf5 { (1.79 → 2.54) Inaccuracy. Best move was Qc5. } (16... Qc5 17. Qd3 Qa5+ 18. Qd2 Qxa2 19. Nxd4 Qa1+ 20. Qd1 Qa5+ 21. Rc3 Rac8 22. f4 Rxc3 23. bxc3) 17. Bg2 Bc2 18. Nxd4 Bxb3 19. Nxb3 Rac8 20. Bf3 Rc2 21. O-O Rxb2 22. Rd1 Rd8 { (2.22 → 2.96) Inaccuracy. Best move was Rxe2. } (22... Rxe2 23. Bxe2) 23. Nd4 Rd7 24. Nc6 Qe8 25. Nxa7 Rc7 26. a4 Qa8 { (3.06 → 4.07) Mistake. Best move was Rc5. } (26... Rc5 27. Nb5) 27. Rxd5 Qxa7 { (3.66 → 11.88) Blunder. Best move was Rb1+. } (27... Rb1+ 28. Kg2 Rcc1 29. Rb5 Rg1+ 30. Kh3 Qd8 31. Rxb1 Rxb1 32. Qb7 Rd1 33. Nc8 Qd7+ 34. Qxd7) 28. Rd8+ Kh7 29. Qd3+ f5 30. Qxf5+ g6 31. Qe6 { Black resigns. } 1-0
+
+
+[Event "The Reti Opening: Reti Transposing to the Tartakower-Indian"]
+[Date "2018.09.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A54"]
+[Opening "Old Indian Defense: Tartakower-Indian"]
+[StudyName "The Reti Opening"]
+[ChapterName "Reti Transposing to the Tartakower-Indian"]
+[ChapterURL "https://lichess.org/study/pgfDEvmk/PMKnfq6C"]
+[Annotator "https://lichess.org/@/kazamaza"]
+[UTCDate "2018.09.18"]
+[UTCTime "11:35:11"]
+[Orientation "white"]
+
+1. Nf3 Nf6 2. c4 d6 3. d4 Bg4 4. Nc3 g6 5. h3 Bxf3 6. exf3 Bg7 7. Be2 O-O 8. O-O d5 9. Qb3 { [%cal Gb3b7] } 9... Nc6 { [%cal Bc6d4] } 10. Rd1 dxc4 11. Qxb7 Nxd4 12. Bxc4 e6 13. Bg5 Qd6 14. Qa6 h6 15. Qxd6 cxd6 16. Rxd4 hxg5 17. Rxd6 Rfc8 18. Ba6 Ne8 { [%cal Be8d6,Ga6c8,Bd6c8] } *
+
+

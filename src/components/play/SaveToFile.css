@@ -1,0 +1,137 @@
+/* --------------------------------------------------------------------------
+   Save to file
+
+   A button with a small popover: the files you can choose, then a field to name
+   a new event. It has to sit happily in a review list row and in a tools bar, so
+   it brings its own tokens rather than borrowing a room's.
+   -------------------------------------------------------------------------- */
+
+.save-to-file {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.save-to-file__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 30;
+  width: min(288px, 74vw);
+  padding: 8px;
+  border: 1px solid var(--border, var(--line));
+  border-radius: 12px;
+  background: var(--surface, var(--panel));
+  box-shadow: 0 18px 44px rgb(0 0 0 / 32%);
+}
+
+.save-to-file__menu--left {
+  left: 0;
+}
+
+.save-to-file__menu--right {
+  right: 0;
+  left: auto;
+}
+
+.save-to-file__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 208px;
+  margin: 0 0 8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.save-to-file__list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.save-to-file__list button:hover:not(:disabled) {
+  background: var(--surface-1, var(--panel-2));
+  color: var(--accent-strong, var(--accent));
+}
+
+.save-to-file__list button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.save-to-file__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.save-to-file__count {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.save-to-file__note {
+  margin: 0 0 8px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.save-to-file__new {
+  display: flex;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.save-to-file__new input {
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-1, transparent);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.save-to-file__new button {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-dark, transparent);
+  color: var(--accent-strong, var(--accent));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-to-file__new button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.save-to-file__status {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}

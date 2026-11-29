@@ -3,10 +3,10 @@ import {
   ACCENTS,
   BOARD_PALETTES,
   COLOR_MODE_LABEL,
+  COLOR_MODES,
   useAppearance,
   type AccentId,
   type BoardPaletteId,
-  type ColorMode,
 } from '../theme/ThemeProvider';
 import { PIECE_SETS, type PieceSetId } from '../theme/pieceSets';
 import { savePremovesEnabled, usePremovesEnabled } from '../play/premovePrefs.ts';
@@ -25,7 +25,7 @@ interface SettingsDrawerProps {
 const PALETTE_IDS = Object.keys(BOARD_PALETTES) as BoardPaletteId[];
 const PIECE_IDS = Object.keys(PIECE_SETS) as PieceSetId[];
 const ACCENT_IDS = Object.keys(ACCENTS) as AccentId[];
-const MODE_IDS: ColorMode[] = ['dark', 'light', 'system'];
+const MODE_IDS = COLOR_MODES;
 
 
 export default function SettingsDrawer({
@@ -136,7 +136,8 @@ export default function SettingsDrawer({
               <div>
                 <h3>Theme</h3>
                 <p className="settings__hint">
-                  Paper for daylight, slate for night. Auto follows your system.
+                  Paper for daylight, slate for night, obsidian for OLED, sepia for long
+                  reading sessions. Auto follows your system.
                 </p>
               </div>
               <span className="settings__value">

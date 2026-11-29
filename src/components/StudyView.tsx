@@ -16,6 +16,7 @@ import {
 } from './ChessBoardWrapper';
 import { BoardSlot, useBoardHandle } from '../board/PersistentBoard';
 import { playSound } from '../services/soundService';
+import { playTone } from '../play/audio/soundManager.ts';
 import { nagToSymbol } from '../pgn/index.ts';
 import {
   chapterLearned,
@@ -377,8 +378,14 @@ function StudyView({
      banner, which grew by a line on every mistake and took that space from the
      board column, so the board resized under the user's hand. */
   const [flash, setFlash] = useState<{ text: string; at: number } | null>(null);
-  /* A short burst when a line is read to its end, or the chapter is passed. */
-  const [confetti, setConfetti] = useState<{ count: number } | null>(null);
+  /* A short burst when a line is read to its end, or the chapter is passed.
+     The origin is the board's centre, captured once at the burst: the layer is
+     fixed to the window, so the pieces can travel across the room instead of
+     being clipped by the board column. */
+  const [confetti, setConfetti] = useState<{
+    count: number;
+    origin: { x: number; y: number };
+  } | null>(null);
   const showFlash = useCallback((text: string) => setFlash({ text, at: Date.now() }), []);
 
   /* A glance, not a banner: the toast clears itself, and a repeated message
@@ -589,12 +596,14 @@ function StudyView({
     if (!confetti) return [];
     return Array.from({ length: confetti.count }, (_, index) => {
       const angle = (Math.PI * 2 * index) / confetti.count + (index % 5) * 0.13;
-      const spread = 92 + ((index * 41) % 96);
+      /* The same pieces, thrown further: the widths and heights below are the
+         old ones, only the flight distance grew to cross the window. */
+      const spread = 250 + ((index * 41) % 250);
       const shape = index % 3;
       return {
         dx: Math.round(Math.cos(angle) * spread),
-        dy: Math.round(Math.sin(angle) * spread * 0.55 - 40),
-        fall: Math.round(80 + ((index * 29) % 70)),
+        dy: Math.round(Math.sin(angle) * spread * 0.62 - 90),
+        fall: Math.round(180 + ((index * 29) % 180)),
         drift: ((index * 53) % 41) - 20,
         rot: ((index * 47) % 360) + 180,
         delay: (index % 9) * 22,
@@ -616,7 +625,14 @@ function StudyView({
   const celebrate = useCallback((size: 'line' | 'chapter') => {
     /* Motion is the point of this, so it is skipped when it is unwelcome. */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setConfetti({ count: size === 'chapter' ? 64 : 36 });
+    playTone(size === 'chapter' ? 'achievement' : 'correct');
+    const box = hostRef.current?.getBoundingClientRect();
+    setConfetti({
+      count: size === 'chapter' ? 64 : 36,
+      origin: box
+        ? { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+        : { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+    });
   }, []);
 
   const backToReading = useCallback(() => {
@@ -853,6 +869,7 @@ function StudyView({
           return;
         }
         playSound('illegal');
+        playTone('wrong');
         quizMistakeRef.current += 1;
         setQuizMistakes(quizMistakeRef.current);
         boardRef.current?.reset(fix.fen);
@@ -870,6 +887,7 @@ function StudyView({
         setQuizMistakes(0);
         setQuizHint(null);
         setQuizMessage('Correct.');
+        playTone('correct');
         setQuizMove((index) => index + 1);
         return;
       }
@@ -878,6 +896,7 @@ function StudyView({
          back and let them try again. The miss is remembered for the correction
          pass at the end of the drill. */
       playSound('illegal');
+      playTone('wrong');
       const fixKey = `${quizSegment}:${quizMove}`;
       if (!quizFixKeys.current.has(fixKey)) {
         quizFixKeys.current.add(fixKey);
@@ -1502,6 +1521,12 @@ function StudyView({
               <span
                 className={`study__confetti${confetti.count > 40 ? ' is-big' : ''}`}
                 aria-hidden="true"
+                style={
+                  {
+                    '--ox': `${confetti.origin.x}px`,
+                    '--oy': `${confetti.origin.y}px`,
+                  } as CSSProperties
+                }
               >
                 <span className="study__confetti-glow" />
                 {confettiPieces.map((piece, index) => (

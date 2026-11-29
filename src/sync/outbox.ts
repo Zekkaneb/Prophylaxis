@@ -35,6 +35,7 @@ export const SYNCED_TABLES = [
   'prefs',
   'user_ratings',
   'user_titles',
+  'game_files',
 ] as const;
 export type SyncedTable = (typeof SYNCED_TABLES)[number];
 

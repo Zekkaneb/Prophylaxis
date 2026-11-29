@@ -13,8 +13,10 @@ import { bonusTypeLabel, pvpTimeControlLabel, type PvpTimeControl } from '../../
 import { useLocalPvp } from '../../play/useLocalPvp.ts';
 import type { OnlineRoomApi, PvpSnapshot } from '../../play/pvpOnline.ts';
 import { clearPvpSession, savePvpSession } from '../../play/pvpSession.ts';
+import { savePlayedGame } from '../../play/gameStore.ts';
+import { buildPgn, STANDARD_START_FEN } from '../../play/pgn.ts';
+import type { ColorChoice, PlayColor, PlayedGameRecord } from '../../play/types.ts';
 import { PvpGameView } from './PvpGameView';
-import type { ColorChoice, PlayColor } from '../../play/types.ts';
 import { playerDisplayName } from '../../profile/playerProfile.ts';
 import { usePlayerProfile } from '../../profile/usePlayerProfile.ts';
 import { useTitleState } from '../../play/titleStore.ts';
@@ -382,10 +384,13 @@ export function PvpOnlineRoom({
   room,
   control,
   onExit,
+  onReview,
 }: {
   room: OnlineRoomApi;
   control: PvpTimeControl;
   onExit: () => void;
+  /** Sends the archived game to the Review tab. */
+  onReview?: (gameId: string) => void;
 }) {
   const profile = usePlayerProfile();
   const titles = useTitleState();
@@ -539,6 +544,70 @@ export function PvpOnlineRoom({
     if (game.state.status === 'finished') clearPvpSession();
   }, [game.state.status]);
 
+  /* An online game is archived like any other, so it can be looked over, filed
+     under an event and sent to Review afterwards. The key is the room plus the
+     start time, so a rejoin never writes a second copy of the same game. */
+  const archivedRef = useRef<string | null>(null);
+  const [savedGameId, setSavedGameId] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  useEffect(() => {
+    const state = game.state;
+    if (state.status !== 'finished' || !state.result) return;
+    const key = `${room.code ?? 'room'}:${state.startedAt}`;
+    if (archivedRef.current === key) return;
+    archivedRef.current = key;
+
+    const endedAt = state.endedAt ?? Date.now();
+    const selfName = playerDisplayName(profile) || 'Player';
+    const opponentName = room.opponent?.name ?? 'Opponent';
+    const selfElo = ownRating || profile.elo;
+    const opponentElo = room.opponent?.elo || 1200;
+    const white = ownerSide === 'w' ? selfName : opponentName;
+    const black = ownerSide === 'w' ? opponentName : selfName;
+    const pgn = buildPgn(
+      {
+        white,
+        black,
+        result: state.result,
+        date: endedAt,
+        timeControl: control.untimed
+          ? '-'
+          : `${control.initialSeconds}+${control.bonusSeconds}`,
+        whiteElo: ownerSide === 'w' ? selfElo : opponentElo,
+        blackElo: ownerSide === 'w' ? opponentElo : selfElo,
+        startingFen: STANDARD_START_FEN,
+        event: 'Online game',
+        site: 'Playing Lab',
+      },
+      state.sans,
+    );
+    const record: PlayedGameRecord = {
+      game_id: `pvp-${key}`,
+      opponent_id: opponentName.toLowerCase().replace(/\s+/g, '-'),
+      opponent_name: opponentName,
+      opponent_elo: opponentElo,
+      opponent_kind: 'general',
+      player_color: ownerSide,
+      result: state.result,
+      reason: state.reason ?? 'checkmate',
+      pgn,
+      sans: [...state.sans],
+      initial_seconds: control.initialSeconds,
+      increment_seconds: control.bonusSeconds,
+      started_at: state.startedAt,
+      ended_at: endedAt,
+      duration_seconds: Math.max(1, Math.round((endedAt - state.startedAt) / 1000)),
+      final_fen: state.fen,
+      starting_fen: STANDARD_START_FEN,
+      board_orientation: ownerSide === 'w' ? 'white' : 'black',
+      time_control_id: pvpTimeControlLabel(control),
+    };
+
+    void savePlayedGame(record)
+      .then(() => setSavedGameId(record.game_id))
+      .catch(() => setSaveError('This game could not be saved to your history.'));
+  }, [game.state, control, ownerSide, profile, room.code, room.opponent, ownRating]);
+
   /* Only the side that owns it may resign, and the other client is told. */
   useEffect(
     () =>
@@ -565,6 +634,9 @@ export function PvpOnlineRoom({
       }}
       opponent={room.opponent}
       ratingMove={ratingMove}
+      savedGameId={savedGameId}
+      saveError={saveError}
+      onReview={onReview}
       onResign={() => {
         gameRef.current.resign(ownerSide);
         room.sendResign(ownerSide);

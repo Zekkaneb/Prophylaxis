@@ -30,7 +30,17 @@ import './AccountMenu.css';
 
 type Mode = 'sign-in' | 'create' | 'profile' | 'player';
 
-export default function AccountMenu() {
+export interface AccountMenuProps {
+  /** `corner` floats over the top right; `rail` sits in the sidebar's actions. */
+  variant?: 'corner' | 'rail';
+  /** In the rail, the name only shows while the rail is open. */
+  collapsed?: boolean;
+}
+
+export default function AccountMenu({
+  variant = 'corner',
+  collapsed = false,
+}: AccountMenuProps = {}) {
   const sync = useSync();
   const profile = usePlayerProfile();
 
@@ -159,11 +169,14 @@ export default function AccountMenu() {
     setError(null);
     setNotice(null);
 
+    /* Built from the stored profile, not from the form alone: the flag and the
+       photo are not form fields (the picker saves on click), so listing fields
+       here would overwrite them with nothing on every save. */
     const next: PlayerProfile = {
+      ...profile,
       firstName: normalisePlayerName(firstName),
       lastName: normalisePlayerName(lastName),
       elo: latestRating(ratings),
-      ...(profile.avatar ? { avatar: profile.avatar } : {}),
     };
 
     /* Local first: the nameplate updates instantly, online or not. */
@@ -245,31 +258,60 @@ export default function AccountMenu() {
   const hasIdentity = Boolean(sync.email || displayName || profile.avatar);
 
   return (
-    <div className="account-corner">
-      <button
-        type="button"
-        className="account-trigger"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => (open ? close() : setOpen(true))}
-        title={
-          sync.email
-            ? `Signed in as ${sync.email}`
-            : 'Sign in, create an account, or edit your player card'
-        }
-      >
-        {hasIdentity ? (
-          <span className="account-trigger__avatar">
+    <div className={`account-corner${variant === 'rail' ? ' account-corner--rail' : ''}`}>
+      {variant === 'rail' ? (
+        /* In the rail it is one more action: same height, same rhythm, with the
+           face where the glyph would be. */
+        <button
+          type="button"
+          className={`nav-item sidenav__action account-rail${open ? ' is-open' : ''}`}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-label={nameLabel}
+          onClick={() => (open ? close() : setOpen(true))}
+          title={
+            sync.email
+              ? `Signed in as ${sync.email}`
+              : 'Sign in, create an account, or edit your player card'
+          }
+        >
+          <span className="account-rail__badge" aria-hidden="true">
             {profile.avatar || avatarUrl ? (
               <img src={profile.avatar ?? avatarUrl ?? ''} alt="" />
-            ) : (
+            ) : hasIdentity ? (
               playerInitials(profile)
+            ) : (
+              '♟'
             )}
           </span>
-        ) : null}
-        <span className="account-trigger__name">{nameLabel}</span>
-        <Flag code={profile.country} size="sm" className="account-trigger__flag" />
-      </button>
+          {collapsed ? null : <em>{nameLabel}</em>}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="account-trigger"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => (open ? close() : setOpen(true))}
+          title={
+            sync.email
+              ? `Signed in as ${sync.email}`
+              : 'Sign in, create an account, or edit your player card'
+          }
+        >
+          {hasIdentity ? (
+            <span className="account-trigger__avatar">
+              {profile.avatar || avatarUrl ? (
+                <img src={profile.avatar ?? avatarUrl ?? ''} alt="" />
+              ) : (
+                playerInitials(profile)
+              )}
+            </span>
+          ) : null}
+          <span className="account-trigger__name">{nameLabel}</span>
+          <Flag code={profile.country} size="sm" className="account-trigger__flag" />
+        </button>
+      )}
 
       {open && (
         <>

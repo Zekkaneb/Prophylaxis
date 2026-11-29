@@ -138,6 +138,9 @@ function PersistentBoard({ store }: { store: BoardStore }) {
   const handle = useBoardHandle();
   const clipRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
+  /* The window-filling layer: it carries the board's rect as custom properties
+     so the size controls can sit just outside the board's bottom edge. */
+  const layerRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
@@ -211,6 +214,14 @@ function PersistentBoard({ store }: { store: BoardStore }) {
         clip.style.height = `${height}px`;
       }
       frame.style.transform = `translate3d(${box.left - left}px, ${box.top - top}px, 0)`;
+
+      /* Published for the size controls, which live outside the board box: the
+         bottom and the right edge of the board as it actually sits on screen.
+         On the document root, because the strip floats above the page content
+         rather than inside the board's layer. */
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--board-bottom', `${Math.round(box.bottom)}px`);
+      rootStyle.setProperty('--board-right', `${Math.round(box.right)}px`);
       /* The slot owns the board's size (fitted to the window), so the layer is
          always exactly as big as the box the view reserved: no oversized board
          to pan, no second sizing rule to keep in sync. */
@@ -265,19 +276,21 @@ function PersistentBoard({ store }: { store: BoardStore }) {
   }, [props, slot]);
 
   return (
-    <div className="board-layer">
-      <div className="board-layer__clip" ref={clipRef} style={{ visibility: 'hidden' }}>
-        <div className="board-layer__board" ref={frameRef}>
-          <BoardGuard>
-            <ChessBoardWrapper ref={handle} {...props} />
-            {/* The board's own corner arrow: in the layer, with the board, so
-                it rides the frame's corner on every screen and can never be
-                buried under a view's wrapper. */}
-            <BoardScaleGrip />
-          </BoardGuard>
+    <>
+      <div className="board-layer" ref={layerRef}>
+        <div className="board-layer__clip" ref={clipRef} style={{ visibility: 'hidden' }}>
+          <div className="board-layer__board" ref={frameRef}>
+            <BoardGuard>
+              <ChessBoardWrapper ref={handle} {...props} />
+            </BoardGuard>
+          </div>
         </div>
       </div>
-    </div>
+      {/* Outside the board and outside its layer: the size strip floats under
+          the board's bottom edge, above the view's own panels, so no square is
+          ever a resize handle and no panel can bury the control. */}
+      <BoardScaleGrip visible={Boolean(slot)} />
+    </>
   );
 }
 

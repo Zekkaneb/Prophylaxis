@@ -4652,3 +4652,200 @@
   position: relative;
   z-index: 1;
 }
+
+/* ------------------------------ Saved Games -------------------------------
+   Event files: one card per collection, the games it holds underneath. The
+   layout follows the history list — a row per game, actions on the right —
+   because they are the same games, only grouped by event rather than by date.
+   -------------------------------------------------------------------------- */
+
+.saved-games {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.saved-games__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.saved-games__head h2 {
+  margin: 4px 0 0;
+  font-size: var(--type-xl);
+  letter-spacing: -0.01em;
+}
+
+.saved-games__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.saved-games__intro {
+  margin: 0;
+  max-width: 68ch;
+  font-size: var(--type-sm);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.saved-games__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 10px 12px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.saved-games__form .account-field {
+  margin: 0;
+}
+
+.saved-games__empty {
+  margin: 0;
+  font-size: var(--type-sm);
+  color: var(--muted);
+}
+
+.saved-games__files {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-file {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+}
+
+.saved-file__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 14px;
+}
+
+.saved-file__toggle {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.saved-file__name {
+  font-size: var(--type-md);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.saved-file__meta {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.saved-file__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.saved-file__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+
+.saved-file__empty {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.saved-file__games,
+.saved-add {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-soft);
+}
+
+.saved-game,
+.saved-add__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.saved-game__title,
+.saved-add__title {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: var(--weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-game__meta,
+.saved-add__meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.saved-game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.saved-file__add {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.saved-add__row .play-time {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .saved-games__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .saved-file__actions,
+  .saved-game__actions {
+    margin-left: 0;
+  }
+}

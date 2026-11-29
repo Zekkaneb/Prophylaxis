@@ -1,0 +1,293 @@
+[Event "Scandinavian Defense: Comprehensive Study: ✨Scandinavian: An introduction"]
+[Date "2018.04.26"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Icelandic-Palme Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "✨Scandinavian: An introduction"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/RkBix7uV"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2018.04.26"]
+[UTCTime "13:24:23"]
+[Orientation "black"]
+
+{ This is among the most comprehensive studies on the modern Scandinavian on lichess. While I have tried my best to cover the main lines, I might have missed an improvement or a tactical motif. So if you want to contribute to this study and help make it even better, please send me a message. } 1. e4 d5 2. exd5 Nf6 { After this move white has a number of options some of which lead to sharp tactical lines, while others lead to a more positional approach, while still others lead to symettric positions. } { [%cal Gg8f6] } (2... Qxd5 { This is the classical Scandinavian. In this study we will look at the modern Scandinavian. }) 3. c4 { This is the first approach to hold on to the pawn. This is every Scandinavian player's dream as it leads to sharp positions with advantage to the one who is better prepared. } { [%csl Ge7] } (3. Nc3 { Line B: Here White surrenders the pawn for standard development. The position is completely equal and White has lost her first player advantage. }) (3. Nf3 { Line C: This is another attempt aimed at fast development. Again Black has completely equalized here. White plans to capture the center, with d4 and c4. But Black has no difficulty as will be seen in the lines. } { [%cal Gd2d4,Gc2c4] }) (3. d4 { Line D: This is the fourth main option which leads to an Alekhine type set up, where White challenges the Knight and intends to capture the center. }) (3. Bb5+ { Line E: This is another line, which is one of the challenging lines for Black. If Black does not respond properly here - it will lead to a difficult position to defend with a pawn down.
+While there are many other sidelines - many of them transpose back to one of these 5 lines. }) 3... e6 { This is the first way to gambit the pawn and will lead eventually to the Icelandic Gambit, Line A. } (3... c6 { This is the second way to Gambit the Pawn and will lead to the Scandinavian Gambit Line F. }) *
+
+
+[Event "British Chess Championship"]
+[Date "2000"]
+[White "Rudd J"]
+[Black "Simons M"]
+[Result "0-1"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Icelandic-Palme Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Line A: Icelandic Gambit ✨ Rudd J v. Simons M✨"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/qa6oaKK2"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[Orientation "black"]
+
+{ Here we look at a game Rudd v. Simons played in the British Championship. This was the game I came across in the British Chess Magazine about the year 2000, which made my study this line in detail. In this chapter I will cover the Icelandic Gambit which is the most exciting line in this study. } 1. e4 d5 2. exd5 Nf6 3. c4 e6 { This move is the pawn sacrifice which helps Black maintain the initiative. } { [%csl Gd4][%cal Gd2d4] } 4. dxe6 Bxe6 { [%csl Rd4] } 5. d4 { Leading to the sharp Icelandic Gambit.
+I have given many lines here. Though they are pentiful, the main aim for Black is to fight for the center and d4 square. But sacrificing a pawn, Black maintains positional pressure on d4, thus creating problems in the development. } (5. Nf3 { All the lines below Black plays for the d4 square and eventually capturing on d3 winning back material while retaining the initiative. } { [%csl Gd4] } 5... Nc6 (5... c5 6. Be2 Nc6 7. O-O Qd7 8. a3 O-O-O 9. b4 Nd4 10. Nxd4 Qxd4 11. Qb3 Bd6 12. Bb2 Qh4 13. g3 Qh3 14. bxc5 Bxc5 15. Bf3 Bb6 16. Bg2 Qh5 17. d4 Bh3 18. c5 Bxg2 19. Kxg2 Ba5 20. Nc3) (5... Qe7) 6. d4 (6. Be2 Bc5 7. O-O Qd7 8. a3 (8. Nc3 O-O-O 9. Na4 Bd4 10. d3 Rhe8 11. Bf4 Bf5 { [%csl Gd3][%cal Gf5d3] } 12. Re1 Ng4 13. Bg3 { [%cal Gg4f2] } 13... Nge5 14. Nxd4 Nxd4 15. Nc3 Bxd3 16. Bg4 Nxg4 17. Qxd3 Ne2+ 18. Qxe2 Rxe2 19. Rxe2 Re8 20. Rxe8+ Qxe8 21. Nb5 Qe2 22. b3 f5) (8. d4) 8... a5 9. Nc3 O-O 10. d3 Rfe8 11. Bg5 Ng4 12. Ne4 Bd4 13. h3 Nge5 14. Nxd4 Nxd4 15. Nc5 Qd6 16. Nxe6 Rxe6 17. Re1 Rae8 18. Be3 Nxe2+ 19. Rxe2 Qxd3 20. Rd2 Qg6 21. Rc1 f5 22. Rd8 c6) 6... Bb4+ 7. Bd2 (7. Nc3 Ne4 8. Bd2 Nxd2 9. Qxd2 Qe7 10. Qd3 O-O-O 11. O-O-O Rhe8 12. d5 Bxc3 13. Qxc3 (13. bxc3 Qa3+ 14. Kb1 Na5 { [%cal Ga5c4] }) 13... Nb4 14. Qe5 Nxa2+ 15. Kb1 Nb4 16. Be2 Bxd5 17. Qxe7 Rxe7 18. Rhe1 Be4+ 19. Kc1 Na2#) 7... Qe7 (7... Bxd2+ 8. Qxd2 Qe7 9. Qe3 (9. d5 Bg4+ 10. Be2 Bxf3 11. gxf3 Ne5 12. Kf1) 9... Ng4 10. Qe2 O-O-O 11. d5 Rhe8 12. Nc3 Bxd5 13. O-O-O Bxf3 14. Qxf3 Rxd1+ 15. Nxd1 Qg5+ 16. Kb1 Rd8)) (5. Nc3 Bc5 6. Nf3 Nc6 7. Be2 Qe7) 5... Bb4+ 6. Bd2 (6. Nc3 Ne4 7. Qd3 Bf5 8. Nf3 O-O) 6... Bxd2+ 7. Qxd2 (7. Nxd2 Qxd4) 7... Qe7 { [%csl Gc4,Ge1][%cal Ge6c4,Ge7e1] } 8. Qe2 (8. Qe3 { Is this only way to maintain the pawn. } 8... Nc6 { Inviting d5. Many weak players will fall for this. } 9. Nf3 (9. d5 { [%csl Ge1,Ge3,Rc2] } 9... Nb4 { [%csl Gc2][%cal Gb4c2] } (9... Ng4 10. Qc3 Bxd5+ 11. Ne2 Be6 12. Qxg7 O-O-O) 10. Na3 Ng4 { [%cal Gc6b4,Gf6g4] } 11. Qe2 O-O-O 12. dxe6 Nd3+ { and the rest should be easy for Black. } { [%csl Rf1,Rg1,Rh1,Ra1,Ba3] } 13. Kd2 Qb4+ 14. Kd1 Ngxf2+ 15. Kc2 Qxb2#) 9... O-O-O { Still inviting d5. } 10. Be2 (10. d5 Rhe8 11. dxe6 (11. dxc6 Ng4 12. cxb7+ Kb8 { with a winning attack. }) 11... Ng4 12. Qe2 Qb4+) 10... Rhe8 11. d5 (11. O-O Bg4 12. Nc3 Bxf3 13. Bxf3 Qb4) 11... Nb4 12. O-O Nc2 (12... Bxd5 13. cxd5 Qxe3 14. fxe3 Nc2 15. Nc3 Nxa1 16. Rxa1 Nxd5 17. Nxd5 Rxd5) 13. Qxa7) 8... Nc6 9. d5 { [%cal Gd5e6,Gd5c6] } (9. Nf3 O-O-O 10. d5 { [%csl Gd4][%cal Gc6d4] } (10. Nc3 Nxd4 11. Nxd4 Rxd4 12. Qe3 Qd7) 10... Rhe8 11. Kd1 (11. Nc3 Qc5 (11... Bxd5 12. cxd5 Qb4 13. dxc6 Qxb2 { [%cal Gb2c3,Gb2a1,Gb2e2] }) 12. O-O-O Bxd5 13. Qc2 Bxf3 14. Rxd8+ Rxd8 15. gxf3 Nd4 16. Qd1 Qg5+ 17. Kb1 Qf5+ 18. Bd3 Qxf3 19. Qxf3 Nxf3 20. Kc2 c6 21. h3 Kc7 22. a3 Nd7 23. Rd1 Nde5 24. Bf1 Nd4+ 25. Kc1 Nef3 26. b4 Ne6 27. Rd3 Rxd3 28. Bxd3 Nf4 29. Bxh7 g6 30. Bg8 Ne5 31. Kd2 { [%csl Gh6] } 31... Nxc4+ 32. Ke1 Ne5 33. Kd2 Nd5) (11. dxe6 Qb4+ 12. Nbd2 Rxe6 { [%cal Ge6e1] }) (11. dxc6 Qb4+ 12. Nbd2 Bxc4) 11... Nxd5 (11... Qc5 12. Qe3 Nxd5 13. cxd5 (13. Qxc5 Ndb4+ (13... Ne3+ 14. Ke2 Bxc4+ 15. Ke1 Nc2#) 14. Kc1) 13... Bxd5 14. Qxc5 Bb3+ 15. Kc1 Rd1#) 12. cxd5 Bxd5 13. Nfd2 (13. Qxe7 Bxf3+ { [%cal Gd8d1,Gf3d1] } (13... Bb3+ 14. Ke1 (14. Ke2 Rxe7+ 15. Ne5 Rxe5+ { [%csl Ge2][%cal Ge2e3,Ge2d3] } (15... Bd1+ 16. Ke3 (16. Ke1 Rxe5+ 17. Be2 Rxe2+ 18. Kf1 Rxb2) 16... Rxe5+) 16. Kf3 Bd1+ 17. Kf4 (17. Kg3 Rg5+ { [%cal Gg3h3,Gg3h4,Gg3f4] } 18. Kf4) 17... Rd4+ 18. Kg3 Rg4+ 19. Kh3 Rh5#) 14... Rxe7+ 15. Be2 Rd1#) 14. Ke1 (14. Kc1 Rd1+ 15. Kc2 Nd4+ (15... Rxe7 16. gxf3 Ree1 { [%cal Ge1f1,Gd1b1] } 17. Bg2 Rxh1 18. Bxh1 Rxh1) 16. Kc3 Rxe7 17. gxf3 Re6) 14... Rxe7+ 15. Be2 Bxe2) 13... Qf6 { [%csl Gb2] } 14. Qd3 Bxg2 15. Qg3 Bxh1 16. Nc3 Bf3+ 17. Kc1 Re1+ 18. Kc2 Nd4+ 19. Kd3 Nb3+ 20. Kc2 Nxa1# { A nice game and shows the exciting attacking possibilities from the Black side of the Scandinavian. }) 9... Nd4 { [%csl Ge2] } 10. Qe4 (10. Qe3 Nc2+ { [%cal Gc2e3,Gc2e1] }) (10. Qd2 Bf5+ 11. Be2 Nc2+ { [%cal Gc2e1,Gc2a1] }) 10... Nxe4 0-1
+
+
+[Event "Scandinavian Defense: Main Line 3. d4 Nxd5"]
+[Site "https://lichess.org/study/YJLi7FBp"]
+[Date "2018.04.26"]
+[Result "*"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Marshall Variation"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "💥Line D: Part A with 3. d4 and 4. ... Nb6 💥"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/97XOiy95"]
+[UTCDate "2018.04.26"]
+[UTCTime "13:33:40"]
+[Orientation "black"]
+
+1. e4 d5 2. exd5 Nf6 { [%csl Bd5][%cal Bf6d5] } 3. d4 { [%csl Bd5][%cal Bf6d5] } (3. c4) 3... Nxd5 { [%csl Gg1][%cal Gg1f3] } (3... Bg4 { This is another main-line known as the Portuguese variation.
+White typically has 4 OPTIONS: } 4. f3 { Makes it a little difficult for White to develop his Knight. } (4. Nf3 Nxd5 { will lead back to the mainlines } (4... Qxd5 5. Nc3 Qf5 6. Bd3 Bxf3 7. gxf3 (7. Bxf5 Bxd1 8. Nxd1 e6 9. Bd3 c5))) (4. Bb5+) (4. Be2 Bxe2 5. Qxe2 Qxd5 6. Nf3 e6 7. O-O Nc6 8. Rd1 O-O-O { McShane, Luke J - Vlassov, Nikolai, 0-1, Mallorca Trophy final, 2004, https://lichess.org/vy5kaffS }) 4... Bf5 5. g4 (5. c4 e6 6. dxe6 Nc6 7. exf7+ (7. d5) (7. Ne2) (7. Be3) 7... Kxf7 { [%csl Rh1,Rg1,Rf1,Rd1,Rc1,Rb1,Ra1] } 8. Be3 (8. Bd3 Bb4+ 9. Nc3 Re8+ 10. Ne2 Bxd3 11. Qxd3 Nxd4 12. Kf2 Nxe2 13. Qxd8 Bc5+ { A nice intermezzo!! } 14. Kf1 Raxd8 15. Nxe2 Rd1#) (8. d5 Nb4 9. Na3 Bc5 10. Be2 Re8 11. Kf1 Qe7 12. Bg5 h6 13. Bxf6 Qxf6 14. Qd2 Nd3 15. g4 (15. Bxd3 Qd4 16. Nh3 Qxd3+ 17. Qxd3 Bxd3#) 15... Bxg4 16. Bxd3 Bxf3)) (5. Bb5+) 5... Bg6 6. c4 e6 7. dxe6 fxe6 { Black's position looks a bit shaky to me with e6 being a target and a slightly exposed king. } (7... Bb4+)) 4. c4 { Where should the Knight go?
+f6, b6 or b4? } { [%csl Bf6,Bb6,Bb4,Rc4][%cal Bd5f6,Bd5b6,Bd5b4,Rb6c4] } (4. Nf3 Bf5 { I dont like this move since it does nothing to fight for the center } 5. Bd3 Bxd3 6. Qxd3 e6 7. c4 Nf6 8. Bg5 Be7 9. O-O Nbd7 10. Nc3 c6 { white has a better game } { [%csl Gd5] }) 4... Nb6 { This is another commonly played alternative } { [%csl Gc4,Gd4][%cal Gb8c6,Ge7e6,Gf8e7,Ge7f6] } (4... Nb4 { This is examined in detail the next chapter. } 5. a3 (5. Nf3) 5... N4c6 6. d5 Ne5 7. f4 Ng6 { And the Knight has moved 6 times in the first 7 moves!! } { [%cal Yg8f6,Yf6d5,Yd5b4,Yb4c6,Yc6e5,Ye5g6] }) (4... Nf6 { Also possible, but Nb6 is better. }) 5. Nf3 { Prevents e5 by black } (5. Nc3) 5... g6 (5... Bg4 6. Be2 e6 { [%cal Gb8c6,Gf8e7,Ge7f6] }) 6. Nc3 Bg7 7. Be2 O-O 8. O-O { Thus we have reached an important position in the Scandinavian with equal play for both sides. Black should continue Bg4, e6, Nc6 pressuring d4 and provoke d4-d5 } { [%csl Gd4][%cal Gc8g4,Gb8c6,Ge7e6] } *
+
+
+[Event "Scandinavian Defense: Comprehensive Study: 💥Line D: Part B 3. d4 Nxd5 4. c4 Nb4💥"]
+[Date "2014.06.21"]
+[White "Modern Scandinavian Gambit"]
+[Result "0-1"]
+[Annotator "Jani,Gunjan"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Kiel Variation"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "💥Line D: Part B 3. d4 Nxd5 4. c4 Nb4💥"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/uEIHG5Tr"]
+[Orientation "black"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 (3. c4 e6 4. dxe6 Bxe6 { [%cal Gd2d4,Gb1c3,Gg1f3,Gd2d3] } 5. b3 Qd4 { [%csl Ga1][%cal Gd4a1] } 6. Nc3 Ne4 7. Bb2 { [%csl Gc3] } (7. d3) (7. Nge2 { [%cal Ge2c3] }) (7. Nf3 { [%cal Gf3d4] } 7... Qxf2#)) (3. Nc3 c6) (3. Nf3 Bg4) 3... Nxd5 (3... Bg4 4. Nf3 Qxd5 5. Be2 Nc6 6. O-O O-O-O 7. c3 Qh5 8. h3 e5 9. Nbd2 Bd6 10. hxg4 Nxg4 11. Ne4) 4. c4 Nb4 (4... Nb6 5. Nc3 e5 6. Nf3 (6. d5 c6) 6... Bg4) 5. Qa4+ (5. a3 N4c6 6. d5 Ne5 { [%csl Ge5][%cal Gg8f6,Gf6d5,Gd5b4,Gb4c6,Gc6e5] } 7. Nc3 (7. Qe2 Ng6 { The Knight has moved 6 times and nothing is developed for Black. } { [%cal Gg8f6,Gf6d5,Gd5b4,Gb4c6,Gc6e5,Ge5g6] })) 5... N8c6 6. d5 (6. a3 { 0 } 6... Na6 { 0.03/14 0 } 7. Nf3 (7. b4 Qxd4) (7. d5 Nc5 8. Qd1 Ne5 9. b4) 7... e5 (7... Bd7 8. b4 Nxd4) 8. d5 Nc5 9. Qb5 (9. Qc2 e4 10. dxc6 exf3) 9... a6) 6... b5 { [%cal Gb5a4] } 7. Qb3 (7. Qxb5 { [%csl Gc6,Gb4][%cal Gb5c6,Gc6a8,Gb5a4] } 7... Bd7 (7... Nc2+ 8. Kd2 Bd7 (8... Nxa1 9. Qxc6+ Bd7 10. Qa6 e5 11. Nf3 (11. Bd3 Qg5+ 12. Kd1 Qxg2 13. Qb7 Rc8 14. Qxa7 Bg4+ 15. Be2 Qxh1) (11. Nc3) (11. Kd1 Qh4 { [%csl Gf2] } 12. g3 (12. Nh3 Qe4) 12... Qe4) 11... e4 12. Ne1 Bc5) 9. dxc6 Bf5+ { [%cal Gd2e1,Gd2e3,Gd2e2] } (9... Bxc6+ 10. Kxc2 Bxb5 11. cxb5) 10. Kc3 (10. Ke2 Qd3#) (10. Qd5 Nxa1 11. Bd3) 10... Qd4+ 11. Kb3 a6 (11... Qd1 { [%cal Gc2d4] } 12. Qxf5 (12. Nf3 Nd4+) (12. Be3) (12. Bd3 Nd4+) (12. Qe5 Rb8+ 13. Ka4 Nd4+) 12... Nxa1+ (12... Nd4+) 13. Kc3 Qxc1+) 12. Qxf5 Rb8+ 13. Ka4 Rb4+ 14. Ka5 Qb6#)) (7. Qd1 Bf5 (7... Ne5) 8. Na3 (8. dxc6 Nc2+ 9. Ke2 Nxa1) 8... Ne5 { [%csl Gc2,Bd3,Be4] } 9. Nf3 Nbd3+ 10. Bxd3 Nxd3+ 11. Kf1 bxc4 12. Qa4+ (12. Nxc4 Qxd5) 12... Qd7 13. Qxd7+ Bxd7 14. Nxc4 Bb5 15. b3 O-O-O 16. Ke2 Nxc1+ 17. Raxc1 Rxd5 { 0-1 White resigns. }) (7. cxb5 Nd4 8. b6+ (8. Na3 e5 9. dxe6 Bxe6) 8... Bd7 9. b7 Bxa4 10. bxa8=Q Qxa8) 7... Nd4 8. Qd1 (8. Qxb4 Nc2+) 8... Nbc2+ 9. Kd2 Nxa1 0-1
+
+
+[Event "Scandinavian Defense: Comprehensive Study: 💥Line D: Part C with main lines after 4. Nb6💥"]
+[Date "2017.08.02"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Marshall Variation"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "💥Line D: Part C with main lines after 4. Nb6💥"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/FvysIyHL"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2017.08.02"]
+[UTCTime "14:18:57"]
+[Orientation "black"]
+
+1. e4 d5 2. exd5 Nf6 { [%csl Bd5][%cal Bf6d5] } 3. d4 Nxd5 (3... Bg4 { This is another main alternative where Black is pushing for fast development. The main options are
+1. f3
+2. Nf3
+3. Be2
+4. Bb5+ } { [%cal Gf2f3,Rg1f3,Bf1e2,Ye2b5] } 4. f3 (4. Nf3 Qxd5 5. Be2 Nc6 6. c4 Qd7 { [%cal Ge8c8,Ge7e6] } 7. O-O e6 8. Be3 Be7) (4. Be2 Bxe2 5. Nxe2 Qxd5 6. O-O Nc6 7. c3 O-O-O) (4. Bb5+ c6 (4... Nbd7 5. Be2 Bxe2 6. Qxe2 Nxd5 7. c4 N5b6 { [%cal Gd7f6,Gc7c5,Ge7e6] }) 5. dxc6 Nxc6 6. Nf3 Qb6 7. Nc3 e6 8. h3 Bh5 9. O-O Bb4 10. Qd3 Bxf3 11. Qxf3 Bxc3 12. Bxc6+ Qxc6 13. Qxc6+ bxc6 14. bxc3) 4... Bf5 5. Bb5+ c6 6. dxc6 Nxc6 { [%csl Bc6,Bf6,Bf5,Gb5] }) 4. c4 Nb6 { This is another commonly played alternative } { [%csl Gc4,Gd4][%cal Gb8c6,Ge7e6,Gf8e7,Ge7f6] } (4... Nf6 { Also possible, but Nb6 is better. }) 5. Nf3 { Prevents e5 by black } (5. Be3 { would be an inaccuracy here... } 5... e5 6. d5 (6. dxe5 Qxd1+ 7. Kxd1 Be6 8. Nd2 Nc6 9. f4 O-O-O { And black set up is definitely better } { [%csl Gf1,Gg1,Gh1] }) 6... c6 7. Nc3 cxd5 8. cxd5 Bb4 9. Ne2 (9. Bd2 { Black has good compensation for the pawn } 9... Nxd5 (9... Bxc3 10. Bxc3 Qxd5 11. Qxd5 Nxd5 12. Bxe5 Nc6 13. Bg3 (13. Bxg7 Rg8 14. Rd1 Rxg7 15. Rxd5 Be6) 13... O-O 14. Nf3 Re8+ 15. Be2 Ncb4 16. Rc1 Bf5 { [%csl Gc2] }) 10. Nxd5) 9... Nxd5) (5. c5 { This is a very commonly played alternative and it is a good line to remember. } 5... N6d7 { Nice move to allows to play e5 immediately striking at the center. } 6. Nf3 { Looks like White has stopped e5, but Black can play it anyway as c5 is hanging. } 6... e5 7. dxe5 Bxc5 (7... Nc6 8. Bb5 { [%cal Gb5e8] } 8... Bxc5 { and here white lead in development gives her a good edge. }) 8. Bd3 Nc6 { Black has some problems developing the light squared bishop } { [%csl Gc8] } 9. Qe2 Qe7 10. Bf4) (5. Nc3 { This is another commonly played alternative. Here e5 is the best for black as other moves allow white intiative. } 5... e5 { This is in the spirit of the Scandinavian pawn for the initative! } (5... Nc6 6. d5) (5... e6 6. Be3 Be7 7. Nf3 { and light squared Bishop is locked in. }) 6. dxe5 (6. Nf3 exd4 7. Qxd4 (7. Nxd4 Be7 8. Be2 O-O 9. O-O Bd7 10. Be3 { Position is equal but I prefer white. }) 7... Nc6 8. Qxd8+ Nxd8 9. Nd4 Ne6) (6. d5 c6 7. Be3 (7. Nf3 cxd5 8. cxd5 Bb4 { [%csl Gd5] } 9. Bb5+ Bd7 10. O-O Bxc3 11. Bxd7+ Qxd7 12. bxc3 Qxd5 13. Nxe5 O-O) (7. a3 { This is an interesting idea preventing Bb4 } 7... cxd5 8. cxd5 { Now many moves are possible, including Bd6 blockading the pawn. I like the quiet development line with Be7 } 8... Be7 9. Nf3 (9. Bb5+ Bd7 { White maintains some pressure in this line. } 10. d6 Bf6 11. Nf3 O-O 12. O-O (12. Be3 Bxb5 13. Nxb5 { a sharp line ensues with black maintaining a slight edge } 13... Nc6 (13... Nc4 { [%csl Gb2,Ge3][%cal Gf6b2,Gc4e3] } 14. Nc7 (14. O-O Nc6 { Black would do well to exchange and transfer to winning ending when d6 pawn will be weak. } { [%cal Ga7a6,Gc4d6] } 15. Qd5 { This is very sharp position. } (15. Qd3 e4 16. Qxe4 Nxd6 17. Nxd6 Qxd6 18. Rad1 { this is completely equal }) 15... e4 16. Ng5 Nxe3 17. fxe3 Bxg5) 14... e4 15. Nd2 Nxb2 16. Qb1 Qxd6 17. Nxe4 (17. Nxa8 Nd3+ 18. Ke2 Bxa1 19. Nxe4) 17... Nd3+ 18. Ke2 Qxc7) 14. O-O)) 9... O-O 10. Nxe5 Bf6 11. Nf3 Bxc3+ 12. bxc3 Nxd5 { with a free game. }) 7... cxd5 8. c5 { [%csl Gd5] } (8. Bxb6 Qxb6 9. Nxd5 Bb4+) 8... d4 9. cxb6 dxe3 10. Qxd8+ Kxd8 11. O-O-O+ Bd7 12. Nf3 f6 13. bxa7 Rxa7 14. fxe3) (6. Qe2 Qxd4 (6... Be7 7. dxe5 Nc6 8. Be3 Be6 (8... Bf5 9. g4 Bg6 10. Rd1 Nb4 11. Bxb6 axb6 12. Rxd8+ Rxd8 13. Ne4 (13. Nf3 Nc2+ 14. Qxc2 Bxc2)) 9. Rd1 Qc8 10. c5 Nd7 { [%csl Ge5,Gc5] } 11. f4 O-O (11... Nxc5 12. Qf2 Nd7) 12. Nd5 (12. Nf3 Bxc5 { [%csl Ge3,Ge2,Gf3,Gf1,Gh1,Ge1] }) 12... Bxd5 13. Rxd5 Nb4 14. Rd1 c6 15. Qf2 Nd5) 7. Nf3 Qc5 8. Be3 Qa5 9. Bd2 Bb4 10. a3 Nc6 11. Rd1 Bxc3 12. Bxc3 Qa4 13. Ng5 O-O 14. Qd3 g6 15. Qg3 Nd4 16. Qh4) 6... Qxd1+ 7. Nxd1 Nc6 8. f4 (8. Nf3 Bg4 9. Be2 O-O-O 10. b3 Bb4+ 11. Kf1 Rhe8 { Black is doing very well here. }) 8... Be6 9. Ne3 Bc5 (9... O-O-O 10. Nf3 Bc5 11. Ng5 Nb4 12. a3 Nd3+ 13. Bxd3 Rxd3 14. Ke2) 10. b3 O-O-O { and all but one of the white pieces are on their original squares } { [%csl Gf1,Gg1,Gh1,Gc1,Ga1] }) 5... g6 6. Nc3 (6. Be3 Bg7 7. h3 O-O 8. Nc3 Nc6 9. Qd2 e5 { [%csl Yd4][%cal Bg7b2,Gd4d5] } 10. d5 Ne7 (10... Na5) 11. Na4 (11. g4)) 6... Bg7 7. Be2 O-O 8. O-O { Thus we have reached an important position in the Scandinavian with equal play for both sides. Black should continue Bg4, e6, Nc6 pressuring d4 and provoke d4-d5 } { [%csl Gd4][%cal Gc8g4,Gb8c6,Ge7e6] } *
+
+
+[Event "Scandinavian Defense: Comprehensive Study: 💥Line E: 3.Bb5+ Critical Continuations💥"]
+[Date "2018.05.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Modern Variation"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "💥Line E: 3.Bb5+ Critical Continuations💥"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/0hHcHQBK"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2018.05.01"]
+[UTCTime "10:24:14"]
+[Orientation "black"]
+
+1. e4 d5 2. exd5 Nf6 3. Bb5+ { How do you deal with the Bishop check? } 3... Bd7 (3... Nbd7 { [%csl Rc8] } 4. c4 { [%csl Yd5] } 4... a6 5. Ba4 b5 6. cxb5 Nxd5 7. Nc3 Bb7 8. Nf3 e6 9. bxa6 Rxa6 10. O-O Be7 11. Ne5 Nf6 { [%csl Gf1][%cal Gc3b5,Gf1e1,Gd2d4,Gd4d5] } 12. d4 { [%csl Rf6,Re7,Rd7,Rb7,Be5,Bc3,Ba4,Bc1] }) 4. Bc4 { [%anno "Cutefox14", cutefox14] This is more challenging. } (4. Bxd7+ Qxd7 5. c4 c6 6. dxc6 Nxc6 { [%anno "Cutefox14", cutefox14] Even though Black has given up a pawn, he has better development. } { [%csl Rd4,Gg1,Gc1,Gb1,Ga1,Gd1,Ge1,Gh1][%cal Be7e5,Be5d4,Yf8c5,Bc6d4,Bc5d4] } 7. Nf3 e5 8. O-O Bc5 { [%csl Gd2,Gd4] } 9. Nc3 O-O-O (9... O-O 10. d3 Rad8 { [%csl Gd3][%cal Gf8e8,Ga7a6,Gc3b5,Gc6b4,Gb4d3] })) 4... Bg4 5. f3 Bf5 6. Nc3 { [%csl Rd5][%cal Gc3d5,Bd8d5,Bf6d5] } (6. Bb5+ Nbd7 { [%csl Bf5] }) 6... Nbd7 { [%cal Bd7b6,Bb8d7] } 7. Nge2 Nb6 { [%csl Rd5,Rc4][%cal Bb6c4,Bb6d5] } 8. d3 (8. Bb5+ Bd7 9. Bxd7+ Qxd7 { [%anno "Cutefox14", cutefox14] And the pawn on d6 will fall. } { [%csl Rd5][%cal Gc3d5,Bf6d5,Bb6d5,Bd7d5] }) 8... Nfxd5 9. Nxd5 Nxd5 10. Ng3 Bg6 11. f4 { [%cal Gf4f5] } 11... e6 { [%csl Rf5][%cal Bf8b4,Be6f5] } 12. O-O Bc5+ 13. d4 Be7 *
+
+
+[Event "Scandinavian Defense: Comprehensive Study: 💥Line C:  3. Nf3 lines💥"]
+[Date "2018.04.28"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Modern Variation, Gipslis Variation"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "💥Line C:  3. Nf3 lines💥"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/RsgROTMp"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2018.04.28"]
+[UTCTime "16:58:36"]
+[Orientation "white"]
+
+1. e4 d5 2. exd5 Nf6 3. Nf3 Nxd5 4. d4 Bg4 5. c4 Nb6 6. Nc3 e6 7. Be2 Nc6 { [%csl Gd4] } (7... c5 8. dxc5 (8. d5 exd5 9. cxd5 Bd6 10. Nb5 O-O) 8... Bxc5) 8. O-O Be7 (8... Bxf3 9. Bxf3 Nxd4 (9... Qxd4 10. Bxc6+ (10. Nb5 Qd7) (10. Qxd4 Nxd4 11. Bxb7 Rb8 12. Ba6 (12. Be4 Nxc4)) 10... bxc6 (10... Qd7 11. Bxd7+ Nxd7) 11. Qxd4) 10. Bxb7 Rb8 11. Ba6 { [%csl Gc4][%cal Gb6c4] } 11... Be7 12. Nb5 Nxb5 13. Bxb5+ Kf8 (13... Nd7 14. Qd4)) 9. Be3 O-O *
+
+
+[Event "Scandinavian Defense: Comprehensive Study: Line F: 🐾🐾Scandinavian Gambit"]
+[Date "2018.05.04"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Panov Transfer"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Line F: 🐾🐾Scandinavian Gambit"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/OMjLfmJJ"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2018.05.04"]
+[UTCTime "11:46:13"]
+[Orientation "black"]
+
+1. e4 d5 2. exd5 Nf6 3. c4 c6 4. dxc6 Nxc6 5. Nf3 e5 6. d3 (6. Nc3 e4 7. Ng5 Bf5 8. Be2 h6 9. Nh3 g5 10. g4 Bg6 11. Qa4 Bd6 12. Nd5 O-O) 6... e4 7. dxe4 Qxd1+ 8. Kxd1 Nxe4 9. Be3 Bf5 10. Nh4 O-O-O+ 11. Kc1 Be6 12. Nc3 Nxc3 13. bxc3 b6 14. Nf3 Bc5 15. Bxc5 bxc5 { [%csl Rc4,Rc3,Rf1,Rh1][%cal Bc6a5,Ba5c4,Bd8d1] } *
+
+
+[Event "Scandinavian Defense: Comprehensive Study: 👉Anti-Scandinavian👈"]
+[Date "2018.04.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "👉Anti-Scandinavian👈"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/D55LZiw4"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2018.04.27"]
+[UTCTime "19:47:36"]
+[Orientation "white"]
+
+{ An introduction on How to Play as White against the Scandinavian. } 1. e4 d5 2. Nf3 dxe4 (2... Bg4 3. exd5 (3. h3 Bh5 4. exd5 Qxd5 5. Be2) 3... Qxd5 4. Nc3 (4. Be2 c6 (4... Nc6 5. Nc3 Qd7) 5. Nc3) 4... Bxf3 (4... Qe6+ 5. Qe2 Bxf3 6. Qxe6 fxe6 7. gxf3) 5. Nxd5 Bxd1 6. Nxc7+ Kd8 7. Nxa8 Bxc2 8. d4) 3. Ng5 Bf5 (3... Nf6 4. Bc4 Be6) (3... e5 4. Nxe4 f5 5. Ng3 Be6 { [%csl Ge6,Bg8,Yf8][%cal Re8g8,Gb8c6,Gb8d7,Yf8d6,Yd6c5,Bg8f6,Gd2d3,Gf1e2,Gb2b3,Gc1b2,Gb2e5] } 6. Nc3 Nf6 { [%csl Gf1,Ge2][%cal Gf1e2] } 7. Bb5+ (7. d3 Nc6 { [%cal Gf1b5] }) (7. b3 Bc5 (7... Bd6)) (7. Be2 { [%cal Ge1g1] } 7... Bc5 { [%cal Gc5f2] } 8. O-O O-O 9. Na4 Be7) 7... c6 8. Ba4 Bc5 { [%cal Gc5b6,Gb6c7] }) 4. Nc3 Nf6 5. Bc4 e6 6. Qe2 (6. f3 exf3 7. Qxf3 c6 8. Nxf7 Kxf7 9. Qxf5 Qd6 10. Ne4 Qd7 11. Ng5+) 6... Nc6 7. Ngxe4 { In the next chapter we examine some main lines - The anti Scandinavian is popularly knows as Zukertort Opening aka Tennison Gambit. } (7. f3) *
+
+
+[Event "Scandinavian Defense: Comprehensive Study: 💖Zuketort Opening: Tenision Gambit💖"]
+[Date "2018.04.28"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "💖Zuketort Opening: Tenision Gambit💖"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/xWNW53Ya"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[UTCDate "2018.04.28"]
+[UTCTime "17:10:16"]
+[Orientation "black"]
+
+1. e4 d5 2. Nf3 (2. exd5 Qxd5 3. Nc3 Qa5 4. Nf3 Bg4) 2... dxe4 (2... Bg4 3. exd5 (3. h3 Bh5 (3... Bxf3 4. Qxf3 dxe4 5. Qxe4 Nc6 6. Bb5 Qd7 (6... a6 7. Bxc6+ bxc6 8. Qxc6+ Qd7 9. Qxa8+)) 4. exd5 Qxd5 5. Nc3 Qa5 { [%cal Gd2d4,Gc1d2,Gf1c4] }) 3... Qxd5 4. Nc3 Qa5 { [%csl Bh5][%cal Ba5h5] }) 3. Ng5 Nf6 (3... Bf5 4. Nc3 (4. g4 Bg6 5. Bg2 Nf6 6. Nc3 Nc6 7. Ngxe4 e6 8. Nxf6+ Qxf6 9. d3 Bd6 10. Be3 { [%cal Gg2b7,Ge3b6] } 10... Ke7 11. h4 h6 12. Qd2) 4... Nf6 5. Bc4 e6 6. f3 exf3 7. Qxf3 { [%csl Gb7][%cal Gf3b7] } 7... c6 (7... Nc6 8. Nxf7 Nd4!? { best for white is Nxd8 } (8... Kxf7 9. Qxf5 Nd4 10. Qd3 Bc5 11. O-O? { and also } (11. Rf1 { [%cal Gf7e7,Gd8d6] } 11... Nc6 (11... Ke7 { [%csl Gf7][%cal Gf1f7,Gc4f7] } 12. Ne4 { [%cal Gc5b6,Ge4f5] } 12... Nxe4 (12... Rf8) 13. Qxe4 { [%csl Ge6][%cal Gc7c6,Gd8d6] } 13... Qd6 { [%csl Gd7][%cal Ge4h4,Gf1f8] } 14. Qh4+ Kd7 (14... Ke8 { [%csl Gd8,Ge5,Gc2][%cal Gh4d8,Gd6e5] } 15. Qe4 (15. Bb3 Qe5+ 16. Kf2 Qe2+ (16... Nf5+) 17. Kg1 Nf3+) (15. Qh5+ g6 { [%cal Gh5d1] } 16. Qd1 Qe5+ 17. Be2 Qxh2)) 15. Rf7+ Kc6 16. Qe4+ { [%csl Gc6] } 16... Kb6 17. c3 Nc6 18. d4) 12. Qxd8 (12. Qf5) 12... Raxd8) 11... b5! { [%csl Gc4,Gb4][%cal Gb2b4,Gb5c4,Gd3f5,Gf5c5] } (11... Nxc2+ { [%cal Gc2a1,Gd3h3] } 12. Kh1 Qxd3 13. Bxd3 Nxa1) 12. b4? (12. Bxb5 Nxb5+) (12. Kh1 bxc4) 12... bxc4 13. Qxc4 Bb6) 9. Nxd8 (9. Qxb7? Nxc2+ 10. Kd1 Kxf7 { won for black } { [%cal Gc2a1] }) 9... Nxf3+ 10. gxf3 Kxd8 11. d3 $10) 8. Nxf7 Kxf7 9. Qxf5) (3... e5 { [%csl Bg5][%cal Bd8g5,Bf8c5] } 4. Nxe4 f5 5. Ng3 Nf6 6. Bc4 Nc6 7. O-O { Black finds it diffucult to castle. } { [%csl Rg8][%cal Gc4g8] }) (3... Qd5 { [%csl Rg5][%cal Bd5e4,Bd5g5] } 4. d3 exd3 5. Nc3 Qe5+ 6. Be3 dxc2 7. Qd5 Qxd5 (7... Qf6 8. Bd3 c6 9. Qb3 h6 10. Nce4 Qg6 11. Nc5 { [%csl Rb7][%cal Gb3b7,Gc5b7,Gd3g6] } 11... Qf6 12. Nh7 Qe5 13. Nxf8 Kxf8 14. Bxc2 Nf6 15. Rd1 Nbd7 16. Nxd7+ Nxd7 17. O-O $16) 8. Nxd5 { [%csl Rf7,Rc7][%cal Gd5c7,Gg5f7,Be8d8] }) 4. Bc4 e6 5. Qe2 h6 (5... Nc6 6. Nxe4 Nd4 7. Nxf6+ Qxf6 8. Qe4 { [%cal Gc2c3,Gd2d4] }) 6. Nxe4 Nxe4 7. Qxe4 Nd7 8. d3 Nf6 9. Qf3 { [%csl Bb7][%cal Bc8b7,Gf3b7] } 9... Bd6 10. Nc3 O-O 11. g4 Nh7 (11... c6 12. g5 hxg5 13. Bxg5 { [%cal Gg1g7] }) 12. h4 (12. g5 Nxg5) 12... Qf6 13. Qe2 Bb4 14. Bd2 b5 *
+
+
+[Event "Rated Blitz tournament https://lichess.org/tournament/ZpXSF4Ow"]
+[Site "https://lichess.org/beJZadRP"]
+[Date "2017.12.12"]
+[Round "-"]
+[White "Edmort_Br"]
+[Black "chessdesi"]
+[Result "1-0"]
+[WhiteElo "1691"]
+[BlackElo "1764"]
+[TimeControl "180+0"]
+[Termination "Normal"]
+[Variant "Standard"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Sample G1: ✨Edmort_Br v. Chessdesi✨"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/39FjbQEs"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[Orientation "black"]
+
+1. e4 { [%clk 0:03:00] } 1... d5 { [%clk 0:03:00] } 2. Nf3 { [%clk 0:02:57] } 2... dxe4 { [%clk 0:02:58] } 3. Ng5 { [%clk 0:02:55] } 3... Nf6 { [%clk 0:02:57] } 4. Nc3 { [%clk 0:02:54] } 4... Bf5 { [%clk 0:02:57] } 5. Qe2 { [%clk 0:02:51] } 5... Nc6 { [%clk 0:02:55] } 6. Qb5 { [%clk 0:02:48] } 6... e6 { [%clk 0:02:35] } (6... Qd7 7. Qxb7 Rb8 8. Qa6 h6 9. Nh3 Nb4 (9... Nd4 10. Qxa7 Rd8 { Now b5 is protected by the Knight } { [%csl Rb5,Gd4,Bc2][%cal Rf1b5,Gd4b5,Bd4c2] } 11. Kd1 e5 12. Ne2 (12. Be2 Be7 { Nothing can move pretty much for White. } { [%csl Gf4][%cal Gh3f4,Gb2b3] } 13. b3 (13. Nf4) 13... O-O 14. Bb2 Nxc2 15. Kxc2 Qxd2+) 12... Nxc2 13. Kxc2 e3+ 14. Kd1 exd2) 10. Qxa7 Rc8 11. Bb5 c6 12. Qxd7+ Bxd7 13. Ba4) 7. Qxb7 { [%clk 0:02:42] } 7... Nb4 { [%clk 0:02:31] } 8. Bb5+ { [%clk 0:02:34] } 8... Ke7 { [%clk 0:02:22] } 9. Ba4 { [%clk 0:02:22] } 9... h6 { [%clk 0:02:10] } 10. Qxb4+ { 1-0 Black resigns. } { [%clk 0:02:12] } 1-0
+
+
+[Event "Rated Blitz tournament https://lichess.org/tournament/yfBOLeCs"]
+[Site "https://lichess.org/s1B5RD3R"]
+[Date "2017.09.23"]
+[Round "-"]
+[White "godzilla06"]
+[Black "chessdesi"]
+[Result "0-1"]
+[WhiteElo "1709"]
+[BlackElo "1729"]
+[TimeControl "300+0"]
+[Termination "Normal"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Icelandic-Palme Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Sample G2: 🦖Godzilla06 v. Chessdesi🧀"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/axEKOR4c"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[Orientation "black"]
+
+1. e4 { [%clk 0:05:00] } 1... d5 { [%clk 0:05:00] } 2. exd5 { [%clk 0:04:58] } 2... Nf6 { [%clk 0:04:59] } 3. c4 { [%clk 0:04:56] } 3... e6 { [%clk 0:04:58] } 4. dxe6 { [%clk 0:04:51] } 4... Bxe6 { [%clk 0:04:56] } 5. d4 { [%clk 0:04:48] } 5... Bb4+ { [%csl Gd5][%cal Gd4d5] [%clk 0:04:53] } 6. Nc3 { [%clk 0:04:46] } (6. Bd2 Bxd2+ 7. Nxd2 (7. Qxd2 Qe7 8. Be2 (8. Ne2) (8. d5 Bxd5+) (8. Na3) (8. Qe2 Nc6 9. d5 Nd4 10. Qd3 Bf5+ 11. Qe3 Nc2+) (8. Qe3 Ng4 9. Qa3 Nc6 10. Qxe7+ Kxe7 11. d5 Nb4 { [%csl Gc2,Ga1][%cal Gc2a1] }) 8... Bxc4) 7... Qxd4) 6... Ne4 { [%clk 0:04:52] } 7. Qa4+ { [%clk 0:04:25] } 7... Nc6 { [%clk 0:04:48] } 8. d5 { [%clk 0:04:10] } 8... Nxc3 { [%clk 0:04:20] } (8... Qf6 9. Nf3 (9. dxc6 Qxf2+ 10. Kd1 Nxc3+ 11. bxc3 O-O-O+ 12. Bd3 Rxd3+ 13. Bd2 Qxd2#) (9. Qc2 Nxc3 10. bxc3 Bxc3+ 11. Bd2 Bxd2+ 12. Kxd2 Qxa1 13. dxc6 O-O-O+ 14. Bd3 Bf5 15. cxb7+ Kb8) 9... Nxc3 10. bxc3 Bxc3+ (10... Qxc3+ 11. Bd2 Qxa1+ 12. Ke2 O-O-O 13. Qxb4 (13. Bxb4 Bxd5 14. cxd5 Rhe8+ 15. Kd3 Rxd5+) (13. dxc6 Bg4 14. Bxb4 Rhe8+ 15. Be7 Rxe7#) 13... Rhe8 (13... Nxb4 14. Bxb4 Bxd5 15. cxd5 Rhe8+ 16. Kd3 Rxd5+ 17. Kc2 Qxa2+ 18. Kc3 Qxf2 19. Bc4 Re3+ 20. Bd3 Rexd3+ 21. Kc4 Qa2#))) 9. bxc3 { [%clk 0:03:57] } 9... Bxc3+ { [%clk 0:04:18] } 10. Bd2 { [%clk 0:03:55] } 10... Bxa1 { [%clk 0:04:17] } (10... Bxd2+ 11. Kxd2 Qg5+ 12. Kd1) 11. dxc6 { [%clk 0:03:50] } 11... bxc6 { [%clk 0:04:14] } 12. Qxc6+ { [%clk 0:03:44] } 12... Bd7 { [%clk 0:04:12] } 13. Qe4+ { [%clk 0:03:38] } 13... Qe7 { [%clk 0:04:10] } 14. Qxe7+ { [%clk 0:03:27] } 14... Kxe7 { [%clk 0:04:09] } 15. Nf3 { [%clk 0:03:22] } 15... Rhe8 { [%clk 0:04:07] } 16. Bd3 { [%clk 0:03:09] } 16... Kf8+ { [%clk 0:04:05] } 17. Be3 { [%clk 0:03:09] } 17... Bc3+ { [%clk 0:04:00] } 18. Kd1 { [%clk 0:03:05] } 18... Rab8 { [%clk 0:03:57] } 19. Bd4 { [%clk 0:02:46] } 19... Ba4+ { [%clk 0:03:48] } 20. Bc2 { [%clk 0:02:32] } 20... Rb1# { 0-1 Black wins by checkmate. } { [%clk 0:03:10] } 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/AaULxs98"]
+[Date "2017.08.03"]
+[Round "-"]
+[White "romariorestrepo2017"]
+[Black "chessdesi"]
+[Result "0-1"]
+[WhiteElo "1890"]
+[BlackElo "1846"]
+[TimeControl "300+0"]
+[Termination "Normal"]
+[Annotator "lichess.org"]
+[Variant "Standard"]
+[ECO "B01"]
+[Opening "Scandinavian Defense: Marshall Variation"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Sample G3: ✨Romariorestrepo2017 v. Chessdesi✨"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/ImlTgWiw"]
+[Orientation "black"]
+
+{ Pretty accurate play considering Blitz game. White blunders are only toward the end. } 1. e4 { [%clk 0:05:00] } 1... d5 { [%clk 0:05:00] } 2. exd5 { [%clk 0:04:59] } 2... Nf6 { [%clk 0:04:59] } 3. d4 { [%clk 0:04:53] } 3... Nxd5 { B01 Scandinavian Defense: Marshall Variation } { [%clk 0:04:57] } 4. c4 { [%clk 0:04:51] } 4... Nb6 { [%clk 0:04:56] } 5. Nc3 { (0.76 → 0.22) Inaccuracy. Best move was Nf3. } { This is the most common move in this position and d5 is the most common follow up. } { [%clk 0:04:48] } (5. Nf3 c5) 5... e5 { [%clk 0:04:55] } 6. d5 { [%clk 0:04:44] } 6... c6 { [%clk 0:04:54] } 7. Nf3 { [%clk 0:04:33] } 7... Bb4 { [%clk 0:04:41] } 8. Nxe5 { (0.18 → -0.40) Inaccuracy. Best move was Qb3. } { [%clk 0:04:25] } (8. Qb3 Bxc3+ 9. Qxc3 O-O 10. d6 c5 11. Be3 Re8 12. O-O-O Nc6 13. Qa3 Nd7 14. Bxc5 Nxc5) 8... Bxc3+ { [%clk 0:04:39] } 9. bxc3 { [%clk 0:04:22] } 9... cxd5 { [%clk 0:04:37] } 10. cxd5 { (0.34 → -0.29) Inaccuracy. Best move was c5. } { [%clk 0:04:19] } (10. c5) 10... Qxd5 { (-0.29 → 0.79) Mistake. Best move was O-O. } { [%clk 0:04:34] } (10... O-O 11. Be3 Nxd5 12. Bc4 Be6 13. O-O Nxe3 14. fxe3 Qe7 15. Rb1 Nc6 16. Nxc6 bxc6 17. Bxe6) 11. Qxd5 { [%clk 0:04:17] } 11... Nxd5 { [%clk 0:04:33] } 12. Bb5+ { [%clk 0:04:12] } 12... Bd7 { [%clk 0:04:25] } 13. Nxd7 { [%clk 0:04:07] } 13... Nxd7 { [%clk 0:04:21] } 14. O-O { [%clk 0:04:03] } 14... a6 { (0.08 → 1.54) Mistake. Best move was O-O-O. } { [%clk 0:04:16] } (14... O-O-O 15. Re1 Rhe8 16. Rxe8 Rxe8 17. Bd2 Rd8 18. Bd3 Nc5 19. Bxh7 g6 20. Bg5 Rd7 21. c4) 15. Bxd7+ { (1.54 → -0.10) Mistake. Best move was Re1+. } { [%clk 0:03:59] } (15. Re1+ Kd8 16. Bc4 Nxc3 17. Bxf7 Rc8 18. Bd2 Rf8 19. Be6 Rc6 20. Bg4 Nf6 21. Bf3 Rc7) 15... Kxd7 { [%clk 0:04:14] } 16. Rd1 { [%csl Gc3,Ga2,Gc1] [%clk 0:03:58] } 16... Kc6 { [%clk 0:04:13] } 17. c4 { [%clk 0:03:51] } 17... Nb6 { [%clk 0:04:03] } 18. Bb2 { [%clk 0:03:40] } 18... f6 { [%clk 0:03:49] } 19. Rac1 { [%clk 0:03:38] } 19... Rad8 { [%clk 0:03:37] } 20. c5 { (-0.48 → -0.98) Inaccuracy. Best move was Re1. } { [%clk 0:03:33] } (20. Re1 Rhe8 21. Kf1 Rxe1+ 22. Kxe1 Na4 23. Ba3 Nc5 24. Rc3 Re8+ 25. Kd1 h5 26. Rh3 Re5) 20... Rxd1+ { [%clk 0:03:31] } 21. Rxd1 { [%clk 0:03:30] } 21... Nd5 { [%clk 0:02:58] } 22. Ba3 { (-0.75 → -1.40) Inaccuracy. Best move was Bd4. } { [%clk 0:03:17] } (22. Bd4 Re8 23. Kf1 a5 24. a4 Re7 25. Rb1 Nb4 26. f3 Kd5 27. Bf2 Kc4 28. Bg3 Kxc5) 22... Re8 { [%clk 0:02:53] } 23. Kf1 { [%clk 0:03:13] } 23... Re6 { [%clk 0:02:48] } 24. g3 { [%clk 0:03:06] } 24... Nc3 { (-1.37 → -0.47) Inaccuracy. Best move was Re4. } { [%clk 0:02:41] } (24... Re4 25. Rd2 a5 26. Rd3 h5 27. Rd2 Ra4 28. Rd3 Nb4 29. Bxb4 axb4 30. Rd2 Kxc5 31. Ke2) 25. Rd3 { (-0.47 → -1.16) Inaccuracy. Best move was Rd8. } { [%clk 0:02:53] } (25. Rd8 Nb5 26. Bb4 Nc7 27. Kg2 h5 28. Ba3 g5 29. Bb2 Nd5 30. Bd4 g4 31. a3 a5) 25... Nb5 { (-1.16 → -0.57) Inaccuracy. Best move was Nd5. } { [%clk 0:02:17] } (25... Nd5 26. Rd4 g6 27. g4 Re5 28. Bb2 Kxc5 29. Ra4 Re7 30. h4 Rc7 31. Ke1 Rc6 32. Re4) 26. Bb4 { [%clk 0:02:43] } 26... Re4 { [%clk 0:02:09] } 27. a3 { [%clk 0:02:28] } 27... Rd4 { [%clk 0:01:25] } 28. Ke2 { [%clk 0:02:03] } 28... Rxd3 { [%clk 0:01:23] } 29. Kxd3 { [%clk 0:02:01] } 29... Kd5 { [%clk 0:01:22] } 30. f3 { [%csl Ga3,Gc5,Gb4] [%clk 0:01:51] } 30... g6 { [%clk 0:01:18] } 31. h3 { [%clk 0:01:44] } 31... f5 { [%clk 0:01:17] } 32. g4 { [%clk 0:01:39] } 32... fxg4 { [%clk 0:01:14] } 33. fxg4 { [%clk 0:01:35] } 33... Nc7 { [%clk 0:01:13] } 34. Ke3 { [%clk 0:01:31] } 34... Ne6 { [%csl Gc5] [%clk 0:01:12] } 35. h4 { [%clk 0:01:23] } 35... Nxc5 { [%clk 0:01:11] } 36. Kf4 { (-1.39 → -7.95) Blunder. Best move was Ba5. } { [%clk 0:01:18] } (36. Ba5 b5 37. Bb6 Kc4 38. Kf4 Nb3 39. h5 gxh5 40. gxh5 a5 41. Bxa5 Nxa5 42. Kg5 Kb3) 36... Nd3+ { [%csl Gf4,Gb4] [%clk 0:01:09] } 37. Kg5 { [%clk 0:01:15] } 37... Nxb4 { [%clk 0:01:02] } 38. axb4 { (-6.59 → -11.20) Blunder. Best move was h5. } { [%clk 0:01:14] } (38. h5 gxh5) 38... b6 { [%clk 0:00:59] } 39. Kh6 { [%clk 0:01:12] } 39... a5 { [%clk 0:00:58] } 40. bxa5 { (-52.14 → Mate in 27) Checkmate is now unavoidable. Best move was b5. } { [%clk 0:01:05] } (40. b5 a4 41. Kxh7 a3 42. h5 a2 43. hxg6 a1=Q 44. g7 Qh1+ 45. Kg6 Qe4+ 46. Kg5 Qh7) 40... bxa5 { [%clk 0:00:58] } 41. Kxh7 { [%clk 0:01:04] } 41... a4 { [%clk 0:00:58] } 42. Kxg6 { (-128.40 → Mate in 13) Checkmate is now unavoidable. Best move was h5. } { [%clk 0:01:02] } (42. h5 g5) 42... a3 { [%clk 0:00:57] } 43. h5 { [%clk 0:01:01] } 43... a2 { [%clk 0:00:57] } 44. h6 { [%clk 0:01:01] } 44... a1=Q { [%clk 0:00:56] } 45. h7 { [%clk 0:00:57] } 45... Qh8 { [%clk 0:00:54] } 46. Kh6 { [%clk 0:00:55] } 46... Ke6 { [%clk 0:00:54] } 47. g5 { [%clk 0:00:54] } 47... Kf7 { (Mate in 3 → Mate in 8) Not the best checkmate sequence. Best move was Kf5. } { [%clk 0:00:40] } (47... Kf5 48. g6 Qc3 49. g7 Qh3#) 48. g6+ { [%clk 0:00:53] } 48... Kf6 { [%clk 0:00:39] } 49. Kh5 { [%clk 0:00:50] } 49... Qg7 { [%clk 0:00:34] } 50. Kh4 { [%clk 0:00:45] } 50... Ke7 { [%clk 0:00:30] } (50... Qh6+ 51. Kg4 Qxg6+ 52. Kh4 Qxh7+) 51. Kg5 { [%clk 0:00:44] } 51... Kf8 { [%clk 0:00:28] } 52. Kf5 { [%clk 0:00:43] } 52... Ke7 { [%clk 0:00:25] } 53. Kg5 { [%clk 0:00:42] } 53... Ke6 { [%clk 0:00:24] } 54. Kh5 { [%clk 0:00:37] } 54... Kf5 { [%clk 0:00:23] } 55. Kh4 { [%clk 0:00:34] } 55... Kxg6 { (Mate in 4 → Mate in 8) Not the best checkmate sequence. Best move was Qxg6. } { [%clk 0:00:23] } (55... Qxg6 56. Kh3 Kf4 57. Kh2 Kf3 58. h8=Q Qg2#) 56. Kg4 { [%clk 0:00:33] } 56... Qxh7 { [%clk 0:00:22] } 57. Kf4 { [%clk 0:00:31] } 57... Qe7 { [%clk 0:00:21] } 58. Kf3 { [%clk 0:00:29] } 58... Qe5 { (Mate in 5 → Mate in 5) Not the best checkmate sequence. Best move was Kf5. } { [%clk 0:00:20] } (58... Kf5 59. Kf2 Kg4 60. Kg2 Qe2+ 61. Kg1 Kg3 62. Kh1 Qd1#) 59. Kg4 { [%clk 0:00:29] } 59... Qf5+ { (Mate in 3 → Mate in 5) Not the best checkmate sequence. Best move was Qe3. } { [%clk 0:00:18] } (59... Qe3 60. Kh4 Kf5 61. Kh5 Qg5#) 60. Kg3 { [%clk 0:00:27] } 60... Kg5 { [%clk 0:00:17] } 61. Kg2 { [%clk 0:00:25] } 61... Qf4 { (Mate in 4 → Mate in 4) Not the best checkmate sequence. Best move was Kh4. } { [%clk 0:00:16] } (61... Kh4 62. Kh2 Qc2+ 63. Kg1 Kg3 64. Kh1 Qb1#) 62. Kh1 { [%clk 0:00:24] } 62... Qd2 { [%clk 0:00:14] } 63. Kg1 { [%clk 0:00:22] } 63... Kg4 { [%clk 0:00:14] } 64. Kh1 { [%clk 0:00:22] } 64... Kg3 { White resigns. } { [%clk 0:00:13] } 0-1
+
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/2BpzERE1"]
+[Date "2017.08.07"]
+[Round "-"]
+[White "chessdesi"]
+[Black "jedzacapa"]
+[Result "1-0"]
+[WhiteElo "1807"]
+[BlackElo "1871"]
+[TimeControl "300+0"]
+[Termination "Normal"]
+[Variant "Standard"]
+[ECO "A06"]
+[Opening "Zukertort Opening: Tennison Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Sample G4: ✨Chessdesi v. Jedzacapa✨"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/6YZkE81y"]
+[Annotator "https://lichess.org/@/chessdesi"]
+[Orientation "white"]
+
+1. e4 { [%clk 0:05:00] } 1... d5 { [%clk 0:05:00] } 2. Nf3 { [%clk 0:04:58] } 2... dxe4 { [%clk 0:04:58] } 3. Ng5 { [%clk 0:04:57] } 3... Bf5 { [%clk 0:04:57] } 4. Nc3 { [%clk 0:04:55] } 4... Nf6 { [%clk 0:04:53] } 5. Bc4 { [%clk 0:04:50] } 5... e6 { [%clk 0:04:42] } 6. f3 { [%clk 0:04:47] } 6... exf3 { [%clk 0:04:36] } (6... Bb4 7. fxe4 (7. Ngxe4 Nxe4 8. Nxe4 Bxe4 9. fxe4 Qh4+) (7. Ncxe4 Nxe4 8. Nxe4 Bxe4 9. fxe4 Qh4+ 10. Kf1 Qxe4 11. d4) 7... Nxe4 8. Ncxe4 Bxe4 9. Nxf7 (9. Nxe4 Qh4+ 10. Kf1 Qxe4 11. d4) 9... Kxf7 (9... Qh4+ 10. g3 Qf6 (10... Qe7 11. Rf1 O-O) 11. Rf1 Qd8 (11... Qg6 12. Nxh8)) 10. Qg4 { [%cal Ge4f5] } 10... Bd5 (10... Bf5 11. Qxf5+) (10... Bc6 11. Bxe6+ (11. Qxe6+ Kf8 12. O-O+ Qf6 13. Rxf6+ gxf6 14. Qxf6+ Ke8 15. d3 (15. Qxh8+) (15. Bf7+ Kd7 16. Qe6+ Kd8)) 11... Ke7) 11. Bxd5 Qxd5 12. O-O+) 7. Qxf3 { [%clk 0:04:45] } 7... c6 { [%clk 0:04:26] } 8. Nxf7 { [%clk 0:04:40] } 8... Kxf7 { [%clk 0:04:22] } 9. Qxf5 { [%clk 0:04:38] } 9... Qd6 { [%clk 0:04:11] } 10. Ne4 { [%clk 0:04:36] } 10... Qd7 { [%clk 0:04:05] } 11. Ng5+ { [%clk 0:04:33] } 11... Ke7 { [%clk 0:04:00] } 12. Nxe6 { [%clk 0:03:14] } 12... b5 { [%clk 0:03:45] } 13. Bb3 { [%clk 0:03:11] } 13... a5 { [%clk 0:03:43] } 14. a4 { [%clk 0:02:59] } 14... b4 { [%clk 0:03:35] } 15. O-O { [%clk 0:02:29] } 15... Na6 { [%clk 0:03:19] } 16. d4 { [%clk 0:02:04] } 16... Nc7 { [%clk 0:03:14] } 17. Bg5 { [%clk 0:01:53] } 17... Nxe6 { [%clk 0:03:08] } 18. Bxe6 { [%clk 0:01:51] } 18... Qxd4+ { [%clk 0:03:06] } 19. Kh1 { [%clk 0:01:47] } 19... Rd8 { [%clk 0:02:39] } 20. Rae1 { 1-0 Black resigns. } { [%clk 0:01:33] } 1-0
+
+
+[Event "U2000 Blitz Arena"]
+[Site "https://lichess.org/FJ4UDF6r"]
+[Date "2017.12.13"]
+[Round "-"]
+[White "chessdesi"]
+[Black "xaduba"]
+[Result "0-1"]
+[WhiteElo "1772"]
+[BlackElo "1618"]
+[TimeControl "300+0"]
+[Termination "Normal"]
+[Annotator "lichess.org"]
+[Variant "Standard"]
+[ECO "C31"]
+[Opening "King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit"]
+[StudyName "Scandinavian Defense: Comprehensive Study"]
+[ChapterName "Sample G5: ✨Chessdesi v. Xaduba✨"]
+[ChapterURL "https://lichess.org/study/YJLi7FBp/loEKyQwH"]
+[Orientation "white"]
+
+1. e4 e5 2. f4 { (0.23 → -0.61) Inaccuracy. Best move was Nf3. } (2. Nf3 Nc6 3. Bb5 a6 4. Ba4 b5 5. Bb3 Nf6 6. a4 Bb7) 2... d5 3. exd5 e4 4. d3 { C31 King's Gambit, Falkbeer Countergambit, Charousek Gambit } 4... Qxd5 5. Nc3 Bb4 6. Bd2 Bxc3 7. Bxc3 Nf6 8. Bxf6 (8. Qe2 Bg4 9. dxe4 Bxe2 10. exd5 Bxf1 11. Kxf1 Nxd5 12. Bxg7 Rg8 13. Re1+ Kd7 14. Bh6 (14. Rd1 Kc6 15. Be5 (15. Bd4 Nxf4 16. g3 Ne6)) 14... Rg6 15. Bg5 f6 16. Bh4 Nxf4) 8... gxf6 9. dxe4 Qxe4+ 10. Qe2 Bf5 11. O-O-O O-O 12. Qxe4 Bxe4 13. Ne2 Nc6 14. Rg1 { (1.30 → 0.16) Mistake. Best move was Ng3. } (14. Ng3 f5 15. Rd7 Rac8 16. Bc4 Nb8 17. Rd2 Rfe8 18. Bd3 Nc6 19. Nxf5 Bxd3 20. Rxd3 Re2) 14... Rad8 15. Nc3 f5 { (0.18 → 0.72) Inaccuracy. Best move was Rxd1+. } (15... Rxd1+ 16. Nxd1 Re8 17. Nf2 Kf8 18. Kd2 f5 19. c3 Ne7 20. Nxe4 fxe4 21. Bc4 Rd8+ 22. Ke2) 16. g4 { (0.72 → 0.11) Inaccuracy. Best move was Bc4. } (16. Bc4 Rxd1+ 17. Rxd1 Re8 18. a3 a6 19. b4 Kg7 20. Rd7 Re7 21. Rd2 Kf6 22. Kb2 Re8) 16... Kh8 { (0.11 → 1.07) Inaccuracy. Best move was Rxd1+. } (16... Rxd1+ 17. Nxd1 fxg4 18. Rxg4+ Kh8 19. Nc3 f5 20. Rg3 Nd4 21. Bd3 c5 22. Nb5 Nxb5 23. Bxb5) 17. Bg2 { (1.07 → 0.00) Mistake. Best move was Rxd8. } (17. Rxd8 Rxd8 18. Bc4 f6 19. Nxe4 fxe4 20. Re1 h5 21. h3 hxg4 22. hxg4 Rd4 23. Bb5 e3) 17... Rxd1+ 18. Kxd1 Bxg2 19. Rxg2 Rg8 20. g5 f6 21. h4 h6 22. Nd5 fxg5 23. fxg5 hxg5 24. hxg5 Rd8 25. Rd2 Ne5 { (0.13 → 1.19) Mistake. Best move was Rd7. } (25... Rd7 26. Nf4 Rg7 27. Rg2 Kg8 28. g6 Rd7+ 29. Ke2 Re7+ 30. Kd2 Ne5 31. Rg3 Rd7+ 32. Kc3) 26. Ke2 { (1.19 → 0.00) Mistake. Best move was Nxc7. } (26. Nxc7 Rc8 27. Ne6 Re8 28. Nd4 Nc4 29. Rh2+ Kg7 30. Rh6 Nxb2+ 31. Kc1 Nc4 32. Nxf5+ Kg8) 26... c6 27. Ne3 Rxd2+ 28. Kxd2 f4 29. Ng2 f3 30. Ne3 Kg7 31. Ke1 Kg6 32. Kf2 Kxg5 33. b3 { (-0.82 → -4.30) Blunder. Best move was Kg3. } (33. Kg3 b5 34. Nf1 Kf5 35. Nd2 c5 36. a3 Ke6 37. b3 Kd5 38. c3 a5 39. Nxf3 a4) 33... Kf4 34. Nf1 Ng4+ 35. Kg1 Ke4 36. Ng3+ Ke3 { (-3.66 → -2.95) Inaccuracy. Best move was Kd4. } (36... Kd4 37. c4 Kc3 38. Ne4+ Kb2 39. Nd2 Kxa2 40. b4 Ka3 41. b5 Kb4 42. Nxf3 c5 43. Nd2) 37. Nf1+ { (-2.95 → -8.24) Blunder. Best move was Kf1. } (37. Kf1 b5) 37... Ke2 38. Ng3+ Ke1 39. Ne4 { (-5.54 → -56.79) Blunder. Best move was Nf1. } (39. Nf1 b5) 39... f2+ 40. Nxf2 Nxf2 41. c4 Ne4 42. b4 Kd2 43. c5 { (-8.36 → -131.07) Mistake. Best move was Kg2. } (43. Kg2 Kc3) 43... Kc3 44. Kg2 { (-57.92 → Mate in 20) Checkmate is now unavoidable. Best move was Kh2. } (44. Kh2 Kc4) 44... Kxb4 45. Kf3 Nxc5 46. Kf4 Ka3 { White resigns. } 0-1
+
+

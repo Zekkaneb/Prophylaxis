@@ -10,11 +10,13 @@ import { Chess } from 'chess.js';
 import { countNodes, mainline, parsePgn, type PgnNode } from '../pgn/index.ts';
 import { db } from '../db';
 import { recordSyncedChange } from '../sync/outbox.ts';
+import { recordActivity } from '../activity/activity.ts';
 import type { CoverPiece } from './coverPiece.ts';
 import { openingTag } from './openingTag.ts';
 import { orientationOfGames } from './orientation.ts';
 import type { CourseChapter, CoursePly, CourseVariation, PgnCourseRecord } from './types';
 import { STARTER_COURSES } from './starterCourses';
+import { stripEmoji } from '../text/emoji.ts';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -45,7 +47,7 @@ export function courseTitleFromFile(fileName: string): string {
 
 /** Chapter label: an explicit chapter name first, then the players, then a number. */
 function chapterTitle(headers: Record<string, string>, index: number): string {
-  const explicit = tag(headers, 'ChapterName') || tag(headers, 'Chapter');
+  const explicit = stripEmoji(tag(headers, 'ChapterName') || tag(headers, 'Chapter'));
   if (explicit) return explicit;
 
   const white = tag(headers, 'White');
@@ -295,10 +297,11 @@ export function parseCoursePgn(
   }
 
   const first = parsed.games[0].headers;
+  /* Study names come decorated from Lichess; the library shows plain titles. */
   const title =
-    options.title ||
-    tag(first, 'StudyName') ||
-    tag(first, 'Event') ||
+    stripEmoji(options.title ?? '') ||
+    stripEmoji(tag(first, 'StudyName')) ||
+    stripEmoji(tag(first, 'Event')) ||
     courseTitleFromFile(sourceName);
 
   /* A study that declares its orientation is written for that side, so the tag
@@ -688,6 +691,7 @@ export async function recordDrill(
     mastery,
   });
   await recordSyncedChange('line_progress', id, false);
+  await recordActivity('drill', chapterId);
 }
 
 export async function deleteCourse(courseId: string): Promise<void> {

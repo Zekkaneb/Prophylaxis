@@ -18,7 +18,7 @@ import { pendingChangeCount, runSync } from './sync.ts';
  * this one file fixes any "unknown table" rejection — naming an older file here
  * is what told players to run the woodpecker-set migration for `user_ratings`.
  */
-const LATEST_ALLOW_LIST = '0006_user_titles.sql';
+const LATEST_ALLOW_LIST = '0010_saved_games.sql';
 
 function allowListHint(tables: string[]): string {
   const named = tables.length ? tables.join(', ') : 'these rows';

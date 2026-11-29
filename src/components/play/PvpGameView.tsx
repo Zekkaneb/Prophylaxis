@@ -102,6 +102,9 @@ export function PvpGameView({
   onResign,
   onExit,
   ratingMove,
+  savedGameId,
+  saveError,
+  onReview,
 }: {
   game: PvpGame;
   control: PvpTimeControl;
@@ -115,6 +118,12 @@ export function PvpGameView({
   onExit: () => void;
   /** What the finished game did to this side's rating, once it has settled. */
   ratingMove?: { delta: number; after: number } | null;
+  /** The archived row for a finished game, once it has been written. */
+  savedGameId?: string | null;
+  /** Set when archiving the finished game failed. */
+  saveError?: string | null;
+  /** Sends the finished game to the Review tab. */
+  onReview?: (gameId: string) => void;
 }) {
   const { state, clock, playMove, playing, canMove } = game;
   const titleState = useTitleState();
@@ -358,7 +367,7 @@ export function PvpGameView({
           </div>
           <p className="play-side__footnote">Both clocks run on the mover's side only.</p>
 
-          <div className="play-rail__foot">
+                        <div className="play-rail__foot">
             <div className="play-actions">
               <button
                 type="button"
@@ -368,6 +377,17 @@ export function PvpGameView({
               >
                 Resign
               </button>
+              {/* The card is dismissible, so the way to the review lives here
+                  too: reading the moves must not hide the next step. */}
+              {finished && savedGameId && onReview ? (
+                <button
+                  type="button"
+                  className="play-action play-action--review"
+                  onClick={() => onReview(savedGameId)}
+                >
+                  Send to Game Review
+                </button>
+              ) : null}
               <button type="button" className="play-action" onClick={onExit}>
                 New game
               </button>
@@ -439,7 +459,17 @@ export function PvpGameView({
                   {ratingMove.after}
                 </p>
               ) : null}
+              {saveError ? <p className="play-end__warn">{saveError}</p> : null}
               <div className="play-modal__actions">
+                {savedGameId && onReview ? (
+                  <button
+                    type="button"
+                    className="primary-btn"
+                    onClick={() => onReview(savedGameId)}
+                  >
+                    Send to Game Review
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   className="secondary-btn"
@@ -447,7 +477,11 @@ export function PvpGameView({
                 >
                   Look at the game
                 </button>
-                <button type="button" className="primary-btn" onClick={onExit}>
+                <button
+                  type="button"
+                  className={savedGameId && onReview ? 'secondary-btn' : 'primary-btn'}
+                  onClick={onExit}
+                >
                   Back to the lobby
                 </button>
               </div>

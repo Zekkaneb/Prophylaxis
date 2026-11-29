@@ -59,9 +59,10 @@ export function useFriends(enabled = true): {
  * Polled rather than streamed: the row is a knock, and a few seconds of delay
  * is a fair price for not depending on a Realtime publication being configured.
  * The poll also runs when the window regains focus, which is when a player
- * comes back from another tab.
+ * comes back from another tab. `enabled` keeps the global knock quiet on a
+ * machine with no online play installed, where there is nothing to receive.
  */
-export function useIncomingChallenges(intervalMs = 8000): {
+export function useIncomingChallenges(intervalMs = 8000, enabled = true): {
   challenges: Challenge[];
   refresh: () => void;
 } {
@@ -72,6 +73,10 @@ export function useIncomingChallenges(intervalMs = 8000): {
   }, []);
 
   useEffect(() => {
+    if (!enabled) {
+      setChallenges([]);
+      return;
+    }
     refresh();
     const timer = window.setInterval(refresh, intervalMs);
     const onFocus = () => refresh();
@@ -80,7 +85,7 @@ export function useIncomingChallenges(intervalMs = 8000): {
       window.clearInterval(timer);
       window.removeEventListener('focus', onFocus);
     };
-  }, [refresh, intervalMs]);
+  }, [refresh, intervalMs, enabled]);
 
   return { challenges, refresh };
 }

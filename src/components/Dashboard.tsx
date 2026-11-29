@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useState } from 'react';
-import { db, type LineProgress, type SavedReview, type WoodpeckerSet } from '../db';
+import { db, type ActivityRow, type LineProgress, type SavedReview, type WoodpeckerSet } from '../db';
 import {
   gameOutcome,
   resultReasonLabel,
@@ -10,12 +10,20 @@ import { listCourses, lineKey } from '../courses/courseService';
 import { summarizeReview } from '../review/gameReviewService';
 import type { PgnCourseRecord } from '../courses/types';
 import { usePlayerProfile } from '../profile/usePlayerProfile.ts';
-import { useRatingsMap } from '../play/ratingStore.ts';
-import { RATING_CATEGORIES, RATING_LABELS } from '../play/customRating.ts';
+import { playTone } from '../play/audio/soundManager.ts';
 import { readProgress, type EndgameProgress } from '../endgames/progress';
+import {
+  daysFromActivity,
+  dayKey,
+  listRecentActivity,
+  streakLength,
+  weekStrip,
+} from '../activity/activity.ts';
 import { SYLLABUS } from '../endgames/syllabus';
 import type { StudyMode } from './StudyView';
 import type { TabId } from './SideNav';
+import StreakFlame from './StreakFlame';
+import StreakIgnite from './StreakIgnite';
 import './Dashboard.css';
 
 /**
@@ -95,6 +103,7 @@ function Dashboard({
   const [progress, setProgress] = useState<LineProgress[]>([]);
   const [woodpeckerSets, setWoodpeckerSets] = useState<WoodpeckerSet[]>([]);
   const [played, setPlayed] = useState<PlayedGameRecord[]>([]);
+  const [activityRows, setActivityRows] = useState<ActivityRow[]>([]);
   const [activeGame, setActiveGame] = useState<ActiveGameRecord | null>(null);
   const [endgames] = useState<EndgameProgress>(() => readProgress());
   const [loading, setLoading] = useState(true);
@@ -104,7 +113,6 @@ function Dashboard({
   /* Only for the greeting: the editable player card lives behind the account
      button now, not on this page. */
   const profile = usePlayerProfile();
-  const ratings = useRatingsMap();
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setRingReady(true));
@@ -115,7 +123,7 @@ function Dashboard({
     let cancelled = false;
     void (async () => {
       try {
-        const [courseRows, reviewRows, progressRows, setRows, gameRows, liveRows] =
+        const [courseRows, reviewRows, progressRows, setRows, gameRows, liveRows, activity] =
           await Promise.all([
             listCourses(),
             db.saved_reviews.orderBy('created_at').reverse().limit(40).toArray(),
@@ -123,6 +131,7 @@ function Dashboard({
             db.woodpecker_sets.orderBy('created_at').reverse().toArray(),
             db.played_games.orderBy('ended_at').reverse().limit(80).toArray(),
             db.active_game.toArray(),
+            listRecentActivity(),
           ]);
         if (cancelled) return;
         setCourses(courseRows);
@@ -130,6 +139,7 @@ function Dashboard({
         setProgress(progressRows);
         setWoodpeckerSets(setRows);
         setPlayed(gameRows);
+        setActivityRows(activity);
         setActiveGame(
           liveRows
             .filter((row) => row.status === 'playing')
@@ -148,52 +158,44 @@ function Dashboard({
 
   /**
    * Consecutive days ending today (or yesterday, before today's session) with
-   * any practice on record, plus the same evidence laid out as the last seven
-   * days so the ring has a week behind it rather than a single number.
+   * any completed work behind them, plus the same evidence laid out as the last
+   * seven days so the ring has a week behind it rather than a single number.
+   *
+   * The activity log is the main source, so a puzzle cycle, an endgame module or
+   * an analysis session earns the day exactly like a drill does. The three older
+   * tables are still read, which keeps the streak that was earned before the log
+   * existed.
    */
   const practice = useMemo(() => {
-    const key = (timestamp: number) => {
-      const date = new Date(timestamp);
-      return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-    };
     const days = new Set<string>();
-    for (const row of progress) if (row.last_drilled) days.add(key(row.last_drilled));
-    for (const row of reviews) days.add(key(row.created_at));
-    for (const row of played) days.add(key(row.ended_at));
+    for (const row of progress) if (row.last_drilled) days.add(dayKey(row.last_drilled));
+    for (const row of reviews) if (row.created_at) days.add(dayKey(row.created_at));
+    for (const row of played) if (row.ended_at) days.add(dayKey(row.ended_at));
+    for (const day of daysFromActivity(activityRows)) days.add(day);
 
-    let streak = 0;
-    if (days.size > 0) {
-      const cursor = new Date();
-      if (!days.has(key(cursor.getTime()))) cursor.setDate(cursor.getDate() - 1);
-      while (days.has(key(cursor.getTime()))) {
-        streak += 1;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-    }
-
-    const midnight = new Date();
-    midnight.setHours(0, 0, 0, 0);
-    const week = Array.from({ length: 7 }, (_, index) => {
-      const date = new Date(midnight);
-      date.setDate(midnight.getDate() - (6 - index));
-      const dayKey = key(date.getTime());
-      return {
-        dayKey,
-        letter: date.toLocaleDateString(undefined, { weekday: 'narrow' }),
-        label: date.toLocaleDateString(undefined, {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'short',
-        }),
-        active: days.has(dayKey),
-        today: index === 6,
-      };
-    });
-
-    return { streak, week };
-  }, [played, progress, reviews]);
+    return { streak: streakLength(days), week: weekStrip(days) };
+  }, [activityRows, played, progress, reviews]);
 
   const streakDays = practice.streak;
+
+  /*
+   * Arriving with a streak lights the fire once, in the middle of the screen.
+   * `sessionStorage` holds the day, so a reload or a hop between rooms does not
+   * replay it, while the next day — a fresh visit — does.
+   */
+  const [igniteStreak, setIgniteStreak] = useState<number | null>(null);
+  useEffect(() => {
+    if (loading || streakDays <= 0) return;
+    const key = `chess-trainer.streak-ignite.${new Date().toDateString()}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      /* Private mode cannot remember: the fire simply greets every visit. */
+    }
+    setIgniteStreak(streakDays);
+    playTone('achievement');
+  }, [loading, streakDays]);
 
   /** Woodpecker programme numbers: cycles finished, accuracy and the live set. */
   const puzzles = useMemo(() => {
@@ -253,11 +255,6 @@ function Dashboard({
       total: last.modules.length,
     };
   }, [endgames]);
-
-  const ratingPills = RATING_CATEGORIES.flatMap((category) => {
-    const row = ratings[category];
-    return row ? [{ key: category, label: RATING_LABELS[category], value: row.rating }] : [];
-  });
 
   const chapterTitle = (courseId: string, chapterId: string): string => {
     const course = courses.find((entry) => entry.course_id === courseId);
@@ -481,8 +478,8 @@ function Dashboard({
       title: streakDays > 0 ? `${streakDays}-day streak — keep it` : 'Build the daily habit',
       body:
         streakDays > 0
-          ? 'A drill, a game or a review today keeps the run alive.'
-          : 'One drill or one game review is enough to start a streak. Pick whichever fits the time you have.',
+          ? 'Anything you finish today keeps the run alive: a drill, a puzzle cycle, a game, a review, an endgame module or an analysis.'
+          : 'One completed drill, puzzle cycle, game review or analysis session is enough to start a streak. Pick whichever fits the time you have.',
       action: 'Start a drill',
       run: onOpenDrill,
     };
@@ -547,6 +544,11 @@ function Dashboard({
               {streakDays === 0 ? 'no streak' : 'day streak'}
             </span>
           </span>
+          {/* Beside the count it belongs to: grey when the habit has lapsed,
+              lit and flickering while a run is alive. */}
+          <span className={`dash-flame${streakDays > 0 ? ' is-lit' : ''}`}>
+            <StreakFlame active={streakDays > 0} size={26} />
+          </span>
         </div>
 
         <div className="dash-goals">
@@ -569,7 +571,11 @@ function Dashboard({
               </li>
             ))}
           </ul>
-          <div className="dash-week" aria-label="Practice over the last seven days">
+        </div>
+
+        <div className="dash-week-block" aria-label="Practice over the last seven days">
+          <span className="dash-goals__title">This week</span>
+          <div className="dash-week">
             {practice.week.map((day) => (
               <span
                 key={day.dayKey}
@@ -587,25 +593,6 @@ function Dashboard({
           </div>
         </div>
 
-        <div className="dash-pills" aria-label="Ratings">
-          {ratingPills.length === 0 ? (
-            <span className="dash-pill">
-              <span>Play</span>
-              <strong>Unrated</strong>
-            </span>
-          ) : (
-            ratingPills.map((pill) => (
-              <span key={pill.key} className="dash-pill">
-                <span>{pill.label}</span>
-                <strong>{pill.value}</strong>
-              </span>
-            ))
-          )}
-          <span className="dash-pill">
-            <span>Endgames</span>
-            <strong>Tier {endgames.unlockedTier}</strong>
-          </span>
-        </div>
       </section>
 
       {/* The single most useful next move. */}
@@ -619,7 +606,6 @@ function Dashboard({
           <button type="button" className="primary-btn" onClick={cta.run}>
             {cta.label}
           </button>
-          <span className="dash-cta__hint">{cta.hint}</span>
         </div>
       </section>
 
@@ -734,6 +720,10 @@ function Dashboard({
           </button>
         </section>
       </div>
+
+      {igniteStreak !== null ? (
+        <StreakIgnite streak={igniteStreak} onDone={() => setIgniteStreak(null)} />
+      ) : null}
     </div>
   );
 }

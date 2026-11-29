@@ -10,6 +10,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { recordActivity } from '../activity/activity.ts';
 import EndgameTrainer from './EndgameTrainer';
 import SparringBoard from './SparringBoard';
 import TierMasteryQuiz from './TierMasteryQuiz';
@@ -157,14 +158,27 @@ export default function EndgamesPage() {
   const markMastered = useCallback(
     (moduleId: string) => {
       commit((previous) => withMastered(previous, moduleId));
+      /* Cleared module: the day is earned here too. */
+      void recordActivity('endgame', moduleId);
     },
     [commit],
   );
 
   const handleQuizFinish = useCallback(
     (tier: number, result: TierQuizResult) => {
-      commit((previous) => withQuizResult(previous, tier, result));
+      commit((previous) => {
+        const recorded = withQuizResult(previous, tier, result);
+        if (!result.passed) return recorded;
+        /* The quiz is the tier's exit exam: passing it says the whole tier is
+           known, so its modules stop asking for a separate perfect run. */
+        const modules = tiers.find((entry) => entry.tier === tier)?.modules ?? [];
+        return modules.reduce(
+          (next, module) => withMastered(next, module.module_id),
+          recorded,
+        );
+      });
       if (result.passed) {
+        void recordActivity('endgame', `tier ${tier} quiz`);
         setExpanded((previous) =>
           previous.includes(tier + 1)
             ? previous
@@ -172,7 +186,7 @@ export default function EndgamesPage() {
         );
       }
     },
-    [commit],
+    [commit, tiers],
   );
 
   const startPlacement = useCallback(() => setPlacing(true), []);
@@ -216,6 +230,8 @@ export default function EndgamesPage() {
           <EndgameTrainer
             module={module}
             tierLabel={`Tier ${tier.tier} · ${tier.name}`}
+            /* The completion card's primary action: back to the lobby. */
+            onExit={back}
             onComplete={(summary) => {
               if (summary.total > 0 && summary.solved === summary.total) {
                 markMastered(module.module_id);

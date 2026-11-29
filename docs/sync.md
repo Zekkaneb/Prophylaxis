@@ -144,7 +144,8 @@ Accounts ship in the hosted build served over https.
 Every table that belongs to one person: `played_games`, `puzzle_sets`,
 `puzzle_cycles`, `puzzle_attempts`, `woodpecker_sets`, `pgn_courses`,
 `custom_lessons`, `line_progress`, `lesson_progress`, `saved_reviews`,
-`active_game`, and `prefs`.
+`active_game`, `prefs`, `user_ratings`, `user_titles` and `game_files` (the
+event collections on the Saved Games tab).
 
 ### Cosmetics and preferences
 

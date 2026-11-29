@@ -22,6 +22,8 @@ export interface BotMatchViewProps {
   onStop: () => void;
   onSpeed: (speed: MatchSpeed) => void;
   onNewMatch: () => void;
+  /** Sends the finished match to the Review tab; absent while it is saving. */
+  onReview?: (gameId: string) => void;
 }
 
 const SPEEDS: Array<{ id: MatchSpeed; label: string }> = [
@@ -53,6 +55,7 @@ export function BotMatchView({
   onStop,
   onSpeed,
   onNewMatch,
+  onReview,
 }: BotMatchViewProps) {
   const [orientation, setOrientation] = useState<'white' | 'black'>('white');
   const movesRef = useRef<HTMLDivElement | null>(null);
@@ -408,6 +411,17 @@ export function BotMatchView({
                 {session.savedGameId ? 'Saved to Game History.' : 'Saving match…'}
               </p>
             )}
+            {session.savedGameId && onReview ? (
+              <div className="play-modal__actions">
+                <button
+                  type="button"
+                  className="primary-btn"
+                  onClick={() => onReview(session.savedGameId as string)}
+                >
+                  Send to Game Review
+                </button>
+              </div>
+            ) : null}
           </div>
         ) : null}
 

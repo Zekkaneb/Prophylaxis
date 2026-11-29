@@ -9,6 +9,7 @@ import Dexie, { type EntityTable } from 'dexie';
  */
 
 import type { PgnCourseRecord } from './courses/types';
+import type { GameFile } from './play/savedGames.ts';
 import type { ActiveGameRecord, PlayedGameRecord } from './play/types';
 import type { RatingCategory } from './play/customRating.ts';
 import type { TitleId } from './play/titles.ts';
@@ -22,7 +23,7 @@ import type {
 import { LICHESS_TO_CHESSCOM_SHIFT } from './puzzles/tiers.ts';
 
 export const DB_NAME = 'chess-trainer-db';
-export const DB_SCHEMA_VERSION = 13;
+export const DB_SCHEMA_VERSION = 15;
 
 /**
  * The player's own rating in one time-control category.
@@ -123,6 +124,14 @@ export interface WoodpeckerCycleResult {
   correct_count: number;
   /** Puzzles in the cycle (always equals `puzzle_ids.length`). */
   total_count: number;
+  /**
+   * Ids of the puzzles that were skipped, in cycle order.
+   *
+   * Stored per cycle so the missed ones can be replayed later — a review is a
+   * specific old cycle's weaknesses, not a guess. Absent on cycles recorded
+   * before this field existed, which simply have no review on offer.
+   */
+  missed_ids?: string[];
 }
 
 /** A frozen, ordered set of puzzles repeated over multiple cycles. */
@@ -257,6 +266,24 @@ export interface SavedReview {
   created_at: number;
 }
 
+/**
+ * One finished piece of work, whatever it was.
+ *
+ * The habit log behind the daily streak: a drill, a puzzle cycle, a game, a
+ * review, an analysis session or an endgame module all leave one row, so the
+ * streak can be earned by anything the player actually completed rather than by
+ * three hard-coded activities.
+ */
+export interface ActivityRow {
+  /** Auto-incremented; rows are only ever appended. */
+  id?: number;
+  kind: string;
+  /** Epoch ms. */
+  at: number;
+  /** Optional human note (a chapter title, a course, an endgame module). */
+  detail?: string;
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                   Schema                                   */
 /* -------------------------------------------------------------------------- */
@@ -373,6 +400,18 @@ const schemaV13 = {
   user_titles: 'id',
 } as const;
 
+/** v14 adds event files: named collections of finished games. Additive. */
+const schemaV14 = {
+  ...schemaV13,
+  game_files: 'file_id, created_at',
+} as const;
+
+/** v15 adds the daily activity log. Additive: nothing else is touched. */
+const schemaV15 = {
+  ...schemaV14,
+  activity: '++id, at, kind',
+} as const;
+
 export type AppDatabase = Dexie & {
   puzzles: EntityTable<Puzzle, 'puzzle_id'>;
   woodpecker_sets: EntityTable<WoodpeckerSet, 'set_id'>;
@@ -392,6 +431,8 @@ export type AppDatabase = Dexie & {
   prefs: EntityTable<PrefRow, 'key'>;
   user_ratings: EntityTable<UserRatingRow, 'category'>;
   user_titles: EntityTable<UserTitleRow, 'id'>;
+  game_files: EntityTable<GameFile, 'file_id'>;
+  activity: EntityTable<ActivityRow, 'id'>;
 };
 
 /**
@@ -427,7 +468,7 @@ export function createDatabase(name: string): AppDatabase {
         }),
     );
   instance.version(12).stores(schemaV12);
-  instance.version(DB_SCHEMA_VERSION).stores(schemaV13);
+  instance.version(DB_SCHEMA_VERSION).stores(schemaV15);
 
   return instance;
 }

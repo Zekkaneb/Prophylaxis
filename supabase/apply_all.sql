@@ -211,7 +211,8 @@ alter table public.sync_rows
       'woodpecker_sets',
       'prefs',
       'user_ratings',
-      'user_titles'
+      'user_titles',
+      'game_files'
     )
   );
 

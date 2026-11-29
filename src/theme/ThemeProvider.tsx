@@ -55,9 +55,19 @@ export function clampBoardScale(scale: number): number {
 /*                                  Themes                                    */
 /* -------------------------------------------------------------------------- */
 
-/** Paper for daylight, slate for night, or the system's own choice. */
-export type ColorMode = 'dark' | 'light' | 'system';
+/**
+ * The four grounds, or the system's own choice.
+ *
+ * `slate` and `paper` are the house grounds; `obsidian` is the true-black OLED
+ * variant of slate and `sepia` the warm parchment variant of paper. Both keep
+ * the same light/dark family, so every accent still resolves its own pair of
+ * tokens — only the ground beneath them changes.
+ */
+export type ColorMode = 'dark' | 'light' | 'obsidian' | 'sepia' | 'system';
+/** The family a ground belongs to: what accents and component tweaks key off. */
 export type ResolvedTheme = 'dark' | 'light';
+/** Which ground is painted: the specific palette, not just its family. */
+export type GroundId = 'slate' | 'paper' | 'obsidian' | 'sepia';
 export type AccentId =
   | 'gold'
   | 'sage'
@@ -67,7 +77,16 @@ export type AccentId =
   | 'sapphire'
   | 'amber'
   | 'violet'
-  | 'slate';
+  | 'slate'
+  | 'terracotta'
+  | 'ruby'
+  | 'peach'
+  | 'teal'
+  | 'glacier'
+  | 'orchid'
+  | 'mulberry'
+  | 'ivory'
+  | 'copper';
 
 export interface AccentOption {
   label: string;
@@ -103,12 +122,75 @@ export const ACCENTS: Record<AccentId, AccentOption> = {
     light: '#6242b8',
   },
   slate: { label: 'Classic Slate', hint: 'Neutral steel', dark: '#a3aebd', light: '#4a5666' },
+  /* Warm reds and corals: the gap between Rosewood and Warm Amber. */
+  terracotta: {
+    label: 'Terracotta',
+    hint: 'Burnt coral',
+    dark: '#e07a5f',
+    light: '#a94b31',
+  },
+  ruby: { label: 'Crimson Rose', hint: 'Ruby red', dark: '#e56b6f', light: '#ae3b42' },
+  peach: { label: 'Peach', hint: 'Soft apricot', dark: '#f4a261', light: '#b26a22' },
+  /* Teals and cyans: the bridge between Emerald Forest and Azure. */
+  teal: { label: 'Ocean Teal', hint: 'Crisp cyan-teal', dark: '#4ecdc4', light: '#1f7a74' },
+  glacier: {
+    label: 'Glacier Cyan',
+    hint: 'Electric aqua',
+    dark: '#72efdd',
+    light: '#176f66',
+  },
+  /* Berries and plums: the warmer purple that leads into Rosewood. */
+  orchid: { label: 'Orchid', hint: 'Bright magenta', dark: '#c77dff', light: '#7431ae' },
+  mulberry: {
+    label: 'Wild Berry',
+    hint: 'Dusty plum',
+    dark: '#b56576',
+    light: '#783947',
+  },
+  /* Neutrals and metals for the monochrome, chess-first look. */
+  ivory: { label: 'Alabaster', hint: 'Clean ivory', dark: '#eaeaea', light: '#6e6a62' },
+  copper: { label: 'Copper', hint: 'Warm bronze', dark: '#cd8562', light: '#8f4f2d' },
 };
 
 export const COLOR_MODE_LABEL: Record<ColorMode, string> = {
   dark: 'Slate',
   light: 'Paper',
+  obsidian: 'Obsidian',
+  sepia: 'Sepia',
   system: 'Auto',
+};
+
+/** The picker order: the two house grounds, the two extras, then Auto. */
+export const COLOR_MODES: readonly ColorMode[] = [
+  'dark',
+  'light',
+  'obsidian',
+  'sepia',
+  'system',
+];
+
+/** Mode → the ground it paints (Auto resolves through the system first). */
+export const MODE_GROUND: Record<Exclude<ColorMode, 'system'>, GroundId> = {
+  dark: 'slate',
+  light: 'paper',
+  obsidian: 'obsidian',
+  sepia: 'sepia',
+};
+
+/** Ground → the light or dark family its accents and tweaks belong to. */
+export const GROUND_THEME: Record<GroundId, ResolvedTheme> = {
+  slate: 'dark',
+  obsidian: 'dark',
+  paper: 'light',
+  sepia: 'light',
+};
+
+/** The colour the browser paints its own chrome with, per ground. */
+const GROUND_CHROME_COLOR: Record<GroundId, string> = {
+  slate: '#121214',
+  obsidian: '#000000',
+  paper: '#f5f2ea',
+  sepia: '#f5efe6',
 };
 
 export interface BoardPalette {
@@ -194,6 +276,13 @@ export interface Appearance {
   /** Ground: slate, paper, or whatever the system is set to. */
   mode: ColorMode;
   accent: AccentId;
+  /**
+   * Whether the drag handles are inert. Locked by default: a board is resized
+   * rarely and mis-grabbed easily, so the safe state is the one you get without
+   * asking. The − / + / Fit steps still work either way, because they cannot be
+   * hit by accident.
+   */
+  boardLocked: boolean;
 }
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -202,6 +291,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
   boardScale: DEFAULT_BOARD_SCALE,
   mode: 'dark',
   accent: 'gold',
+  boardLocked: true,
 };
 
 const STORAGE_KEY = 'chess-trainer.appearance.v1';
@@ -229,12 +319,16 @@ function readAppearance(): Appearance {
         ? (parsed.pieceSet as PieceSetId)
         : DEFAULT_APPEARANCE.pieceSet,
       boardScale: clampBoardScale(storedScale ?? DEFAULT_BOARD_SCALE),
-      mode: parsed.mode === 'light' || parsed.mode === 'system' || parsed.mode === 'dark'
-        ? parsed.mode
+      mode: COLOR_MODES.includes(parsed.mode as ColorMode)
+        ? (parsed.mode as ColorMode)
         : DEFAULT_APPEARANCE.mode,
       accent: ACCENT_IDS.includes(parsed.accent as AccentId)
         ? (parsed.accent as AccentId)
         : DEFAULT_APPEARANCE.accent,
+      boardLocked:
+        typeof parsed.boardLocked === 'boolean'
+          ? parsed.boardLocked
+          : DEFAULT_APPEARANCE.boardLocked,
     };
   } catch {
     return DEFAULT_APPEARANCE;
@@ -246,12 +340,16 @@ interface AppearanceContextValue {
   palette: BoardPalette;
   /** The user's own scale, 0.5–2: a multiplier on the fitted board. */
   boardScale: number;
+  /** True while the drag handles are inert; toggled by the board's lock. */
+  boardLocked: boolean;
   /** What is on screen: the fit-to-window size times `boardScale`. */
   effectiveBoardScale: number;
   /** What the user picked: slate, paper, or auto. */
   colorMode: ColorMode;
-  /** What is actually on screen once `auto` has been resolved. */
+  /** The light/dark family on screen once `auto` has been resolved. */
   theme: ResolvedTheme;
+  /** The ground actually painted (slate, paper, obsidian or sepia). */
+  ground: GroundId;
   accent: AccentId;
   soundOn: boolean;
   /** Master volume, 0–1. Persisted beside the mute flag. */
@@ -259,6 +357,7 @@ interface AppearanceContextValue {
   setPalette: (id: BoardPaletteId) => void;
   setPieceSet: (id: PieceSetId) => void;
   setBoardScale: (scale: number) => void;
+  setBoardLocked: (locked: boolean) => void;
   setColorMode: (mode: ColorMode) => void;
   setAccent: (id: AccentId) => void;
   /** Scales the board until it fills the viewport. */
@@ -299,8 +398,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
      multiplier on that fit, so 100% is exactly the room available and anything
      above is a deliberate oversize. The window factor no longer changes it. */
   const effectiveBoardScale = appearance.boardScale;
-  const theme: ResolvedTheme =
-    appearance.mode === 'system' ? systemTheme : appearance.mode;
+  /* Auto resolves to the house grounds; the two extra modes name their own
+     ground and inherit its family. */
+  const ground: GroundId =
+    appearance.mode === 'system'
+      ? systemTheme === 'light'
+        ? 'paper'
+        : 'slate'
+      : MODE_GROUND[appearance.mode];
+  const theme: ResolvedTheme = GROUND_THEME[ground];
 
   useEffect(() => {
     const serialised = JSON.stringify(appearance);
@@ -341,12 +447,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
+    root.dataset.ground = ground;
     root.dataset.accent = appearance.accent;
     root.style.colorScheme = theme;
     document
       .getElementById('theme-color')
-      ?.setAttribute('content', theme === 'light' ? '#f5f2ea' : '#121214');
-  }, [theme, appearance.accent]);
+      ?.setAttribute('content', GROUND_CHROME_COLOR[ground]);
+  }, [theme, ground, appearance.accent]);
 
   const setPalette = useCallback((palette: BoardPaletteId) => {
     setAppearance((current) => ({ ...current, palette }));
@@ -358,6 +465,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setBoardScale = useCallback((scale: number) => {
     setAppearance((current) => ({ ...current, boardScale: clampBoardScale(scale) }));
+  }, []);
+
+  const setBoardLocked = useCallback((boardLocked: boolean) => {
+    setAppearance((current) => ({ ...current, boardLocked }));
   }, []);
 
   const setColorMode = useCallback((mode: ColorMode) => {
@@ -413,15 +524,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       appearance,
       palette: BOARD_PALETTES[appearance.palette],
       boardScale: appearance.boardScale,
+      boardLocked: appearance.boardLocked,
       effectiveBoardScale,
       colorMode: appearance.mode,
       theme,
+      ground,
       accent: appearance.accent,
       soundOn,
       soundVolume,
       setPalette,
       setPieceSet,
       setBoardScale,
+      setBoardLocked,
       setColorMode,
       setAccent,
       fitBoard,
@@ -435,9 +549,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       soundVolume,
       effectiveBoardScale,
       theme,
+      ground,
       setPalette,
       setPieceSet,
       setBoardScale,
+      setBoardLocked,
       setColorMode,
       setAccent,
       fitBoard,

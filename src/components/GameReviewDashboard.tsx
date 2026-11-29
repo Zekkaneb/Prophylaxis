@@ -5,6 +5,8 @@ import { START_FEN } from './ChessBoardWrapper';
 import EmptyBoardArt from './EmptyBoardArt';
 import { BoardSlot, useBoardHandle } from '../board/PersistentBoard';
 import { db, type MoveEvaluation, type SavedReview } from '../db';
+import { playedGameIdForReview } from '../play/saveToFiles.ts';
+import SaveToFile from './play/SaveToFile';
 import { recordSyncedChange } from '../sync/outbox.ts';
 import { useStockfish, type EngineCandidate } from '../engine/useStockfish';
 import ActionSheet from './ActionSheet';
@@ -866,6 +868,10 @@ export default function GameReviewDashboard({
                         <span>{reviewSummary.blackAccuracy.toFixed(1)}%</span>
                       </span>
                     </button>
+                    <SaveToFile
+                      resolveGameId={() => playedGameIdForReview(review)}
+                      align="right"
+                    />
                     <button
                       type="button"
                       className="button button--ghost button--small"
@@ -1327,7 +1333,7 @@ export default function GameReviewDashboard({
                     disabled={exporting}
                     title={`Appends this tactic to your “${MY_GAME_BLUNDERS_SET_NAME}” deck`}
                   >
-                    {exporting ? 'Saving…' : '🪶 Add to Woodpecker Set'}
+                    {exporting ? 'Saving…' : 'Add to Woodpecker Set'}
                   </button>
                 )}
               </div>
@@ -1420,7 +1426,7 @@ export default function GameReviewDashboard({
               aria-pressed={keyMomentsOnly}
               onClick={() => setKeyMomentsOnly((value) => !value)}
             >
-              ⚡ Key moments
+              Key moments
             </button>
           </div>
 
