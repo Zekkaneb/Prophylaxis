@@ -185,6 +185,48 @@ async function readSeats(gameId: string): Promise<RoomSeat[] | null> {
 }
 
 /**
+ * The game as Postgres has it.
+ *
+ * The policy on `games` shows a seated player its own row, so a client can read
+ * the authority directly instead of asking the other seat for a snapshot. That
+ * matters after a refusal: the position has to come back off even when the
+ * opponent's tab is already closed.
+ */
+async function readGameRow(gameId: string): Promise<PvpSnapshot | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('games')
+    .select('fen, sans, white_ms, black_ms, status, result, reason, started_at')
+    .eq('id', gameId)
+    .maybeSingle();
+  if (error || !data) return null;
+
+  const row = data as {
+    fen: string;
+    sans: string[] | null;
+    white_ms: number;
+    black_ms: number;
+    status: string;
+    result: PvpSnapshot['result'];
+    reason: PvpSnapshot['reason'];
+    started_at: string | null;
+  };
+  const sans = row.sans ?? [];
+  return {
+    sans,
+    fen: row.fen,
+    whiteTimeMs: row.white_ms,
+    blackTimeMs: row.black_ms,
+    ply: sans.length,
+    status: row.status === 'finished' ? 'finished' : 'playing',
+    result: row.result,
+    reason: row.reason,
+    flaggedColor: null,
+    startedAt: row.started_at ? new Date(row.started_at).getTime() : Date.now(),
+  };
+}
+
+/**
  * Which colour the server actually seated this account in.
  *
  * The lobby's role ("the host plays White") is a convention; the row is the
@@ -625,8 +667,16 @@ export function useOnlineRoom(): OnlineRoomApi {
       const rejected = (message: string, reason: string | null) => {
         report(message);
         for (const handler of rejectHandlers.current) handler(reason);
-        const channel = channelRef.current;
-        if (channel) send(channel, { type: 'broadcast', event: 'state-request', payload: {} });
+        /* Recover from Postgres first: the opponent's tab may be closed. Asking
+           the room over the channel is only the fallback. */
+        void readGameRow(gameId).then((snapshot) => {
+          if (snapshot) {
+            for (const handler of snapshotHandlers.current) handler(snapshot);
+            return;
+          }
+          const channel = channelRef.current;
+          if (channel) send(channel, { type: 'broadcast', event: 'state-request', payload: {} });
+        });
       };
 
       return supabase.functions

@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BoardSlot } from '../../board/PersistentBoard';
+import {
+  isPromotionPiece,
+  premoveDisplayFen,
+  type Premove,
+} from '../../play/premove.ts';
 import { formatClock } from '../../play/timeControls.ts';
 import { bonusTypeLabel, pvpTimeControlLabel, type PvpTimeControl } from '../../play/pvp.ts';
 import { resultReasonLabel, type PlayColor } from '../../play/types.ts';
@@ -107,6 +112,8 @@ export function PvpGameView({
   savedGameId,
   saveError,
   onReview,
+  premoves = [],
+  onPremove,
 }: {
   game: PvpGame;
   control: PvpTimeControl;
@@ -128,6 +135,10 @@ export function PvpGameView({
   saveError?: string | null;
   /** Sends the finished game to the Review tab. */
   onReview?: (gameId: string) => void;
+  /** The premove queue, drawn on the board but never applied by it. */
+  premoves?: Premove[];
+  /** Queues a premove during the opponent's turn; `null` clears the queue. */
+  onPremove?: (move: Premove | null) => void;
 }) {
   const { state, clock, playMove, playing, canMove } = game;
   const titleState = useTitleState();
@@ -192,6 +203,11 @@ export function PvpGameView({
 
   const top = seatProps(topSide);
   const bottom = seatProps(bottomSide);
+
+  /* The queue is drawn by moving the pieces, like the bot board does: the real
+     position is untouched, and the move is judged when the opponent's lands. */
+  const boardFen =
+    premoves.length === 0 ? state.fen : premoveDisplayFen(state.fen, premoves, ownSide);
 
   return (
     <div className="play-current pvp-current">
@@ -278,13 +294,33 @@ export function PvpGameView({
           <div className="play-board-wrap">
             <BoardSlot
               props={{
-                fen: state.fen,
+                fen: boardFen,
                 orientation: boardOrientation,
-                interactive: canMove,
+                /* With premoves on, the board stays live through the opponent's
+                   turn so a move can be queued; the position still decides
+                   which path a drag takes. */
+                interactive: onPremove ? playing : canMove,
                 highlightLastMove: true,
                 highlightCheck: true,
                 lastMove: state.lastMove,
                 soundFeedback: false,
+                premoveColor: onPremove && playing ? ownSide : null,
+                premoves,
+                premovesProjected: premoves.length > 0,
+                onPremoveChange: onPremove
+                  ? (move) =>
+                      onPremove(
+                        move
+                          ? {
+                              from: move.from,
+                              to: move.to,
+                              ...(isPromotionPiece(move.promotion)
+                                ? { promotion: move.promotion }
+                                : {}),
+                            }
+                          : null,
+                      )
+                  : undefined,
                 onMove: (move) => {
                   playMove(move.from, move.to, move.promotion);
                 },

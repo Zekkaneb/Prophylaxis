@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   cancelMatch,
   findMatch,
@@ -12,6 +12,7 @@ import { useLobbyPresence } from '../../play/lobbyPresence.ts';
 import { Flag } from '../Flag';
 import { bonusTypeLabel, pvpTimeControlLabel, type PvpTimeControl } from '../../play/pvp.ts';
 import { useLocalPvp } from '../../play/useLocalPvp.ts';
+import { enqueuePremove, resolvePremoveQueue, type Premove } from '../../play/premove.ts';
 import type { OnlineRoomApi, PvpSnapshot } from '../../play/pvpOnline.ts';
 import { clearPvpSession, savePvpSession } from '../../play/pvpSession.ts';
 import { savePlayedGame } from '../../play/gameStore.ts';
@@ -417,6 +418,50 @@ export function PvpOnlineRoom({
   const resyncRef = useRef(false);
   const gameRef = useRef(game);
   gameRef.current = game;
+  /* Premoves are this player's intentions, queued while the opponent thinks and
+     played the instant their move lands. They never reach the server until they
+     fire: the move that goes out is an ordinary `game-move`. */
+  const [premoves, setPremoves] = useState<Premove[]>([]);
+
+  const queuePremove = useCallback((move: Premove | null) => {
+    setPremoves((current) => {
+      if (!move) return current.length ? [] : current;
+      return enqueuePremove(current, move) ?? current;
+    });
+  }, []);
+
+  useEffect(() => {
+    setPremoves([]);
+  }, [room.code]);
+
+  /* Fire the head of the queue the moment the opponent's move leaves our turn.
+     One premove per reply: the next entry was queued on the assumption this one
+     would be played, so it waits for the next move to land. A head that is no
+     longer legal cancels the rest of the chain. */
+  useEffect(() => {
+    const state = game.state;
+    if (state.status !== 'playing') {
+      if (premoves.length) setPremoves([]);
+      return;
+    }
+    if (state.turn !== ownerSide || premoves.length === 0) return;
+
+    const resolution = resolvePremoveQueue({
+      fen: state.fen,
+      queue: premoves,
+      playerColor: ownerSide,
+      turn: state.turn,
+      status: 'playing',
+    });
+    setPremoves(resolution.remaining);
+    if (resolution.move) {
+      gameRef.current.playMove(
+        resolution.move.from,
+        resolution.move.to,
+        resolution.move.promotion,
+      );
+    }
+  }, [game.state, ownerSide, premoves]);
 
   /* Seed the counter so a reconnect does not replay the whole move list. */
   useEffect(() => {
@@ -557,6 +602,9 @@ export function PvpOnlineRoom({
     () =>
       room.onReject(() => {
         resyncRef.current = true;
+        /* The position moved under the queue, so what was chosen for it no
+           longer applies. */
+        setPremoves([]);
       }),
     [room.onReject],
   );
@@ -694,6 +742,8 @@ export function PvpOnlineRoom({
       control={control}
       code={room.code ?? ''}
       ownSide={ownerSide}
+      premoves={premoves}
+      onPremove={queuePremove}
       self={{
         name: playerDisplayName(profile) || 'Player',
         elo: ownRating || profile.elo,
