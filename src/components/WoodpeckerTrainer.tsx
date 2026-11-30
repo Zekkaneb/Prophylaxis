@@ -561,9 +561,11 @@ export default function WoodpeckerTrainer() {
         setLocked(true);
         setFeedback({ tone: 'bad', text: 'Three misses — here is the line.' });
         void (async () => {
-          await boardRef.current?.playMoves(timeline.moves.slice(moveIndex), {
-            intervalMs: 420,
-          });
+          /* The wrong try is usually a legal move, so the board still holds it:
+             playing the answer from there would fail on its first step and show
+             nothing. The whole line is replayed from the puzzle's own position. */
+          boardRef.current?.reset(timeline.fens[0]);
+          await boardRef.current?.playMoves(timeline.moves, { intervalMs: 420 });
           if (finishedRef.current) return;
           await advanceFromPuzzle('missed', 'Solution shown — next puzzle…', 'bad');
         })();

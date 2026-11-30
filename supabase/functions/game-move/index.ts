@@ -232,7 +232,15 @@ Deno.serve(async (request) => {
     }
   };
 
-  const endGame = async (result: string, reason: string, flaggedColor: 'w' | 'b' | null) => {
+  /* `row` is the game as the caller has it. A move that ended the game passes
+     the row it just wrote: the result broadcast carries a snapshot, and a
+     mate's snapshot is the position *after* the mating move. */
+  const endGame = async (
+    result: string,
+    reason: string,
+    flaggedColor: 'w' | 'b' | null,
+    row: GameRow = game,
+  ) => {
     const { data: outcome, error } = await admin.rpc('finish_game', {
       p_game_id: gameId,
       p_result: result,
@@ -250,7 +258,7 @@ Deno.serve(async (request) => {
     const settled = (outcome ?? {}) as { result?: string; reason?: string };
     const finalResult = typeof settled.result === 'string' ? settled.result : result;
     const finalReason = typeof settled.reason === 'string' ? settled.reason : reason;
-    const finished = { ...game, status: 'finished' as const, result: finalResult, reason: finalReason };
+    const finished = { ...row, status: 'finished' as const, result: finalResult, reason: finalReason };
     const snapshot = { ...snapshotOf(finished), flaggedColor };
     await broadcast('result', { ...outcome, snapshot });
     return json({
@@ -493,7 +501,7 @@ Deno.serve(async (request) => {
           : chess.isThreefoldRepetition()
             ? 'threefold-repetition'
             : 'fifty-move';
-    return endGame(result, reason, null);
+    return endGame(result, reason, null, updated);
   }
 
   return json({
