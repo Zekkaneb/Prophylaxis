@@ -132,6 +132,11 @@ const ROOM_UNREADABLE =
 const ROOM_RETIRED =
   'That game is over — the room was retired, so there is no board to rejoin. Start a new game from the lobby.';
 
+/* What the same ending says to a board that was already open: there is no
+   rejoin to explain, and the room could only be retired before a move. */
+const BOARD_RETIRED =
+  'That game is over — the room was retired before a move was played, so nothing was recorded. Start a new game from the lobby.';
+
 const ROOM_FINISHED =
   'That game is over. Its result is already recorded, so there is no board to rejoin — start a new game from the lobby.';
 
@@ -548,13 +553,12 @@ function sendLeave(
 /**
  * What a `sync` call says about the game.
  *
- * The row's status comes back with the reply because the game can have stopped
- * existing on the server while the board was open — a retired room answers
- * without a snapshot at all, and a board that only looked for a finished game
- * would keep drawing a live one.
+ * The reply names the retired room because the game can have stopped existing
+ * while the board was open — it answers without a snapshot at all, and a board
+ * that only looked for a finished game would keep drawing a live one.
  */
 interface SyncReply {
-  status: GameRowRead['status'];
+  expired: boolean;
   /** The game as this call wrote it, or null when there was nothing to send. */
   snapshot: PvpSnapshot | null;
 }
@@ -573,9 +577,9 @@ async function requestSync(gameId: string): Promise<SyncReply | null> {
       body: { gameId, action: 'sync' },
     });
     if (error) return null;
-    const reply = data as { snapshot?: PvpSnapshot; status?: GameRowRead['status'] } | null;
+    const reply = data as { snapshot?: PvpSnapshot; status?: string } | null;
     /* A running game's reply names no status; the call only succeeds on one. */
-    return { status: reply?.status ?? 'playing', snapshot: reply?.snapshot ?? null };
+    return { expired: reply?.status === 'expired', snapshot: reply?.snapshot ?? null };
   } catch {
     return null;
   }
@@ -921,14 +925,12 @@ export function useOnlineRoom(): OnlineRoomApi {
    * at a board the server will refuse every move on, so it is told the room is
    * gone instead of finding out one refused move at a time. It is the same
    * ending the screen already knows how to show: a game that is over, and a
-   * stored rejoin that must not be offered again.
+   * stored rejoin that must not be offered again — the stored session is not
+   * necessarily this room, so only the one that names it is dropped.
    */
   const markGone = useCallback((gameId: string) => {
-    const stored = loadPvpSession();
-    if (stored?.gameId === gameId) forgetRoom(stored.code);
-    setState((current) =>
-      current.over ? current : { ...current, status: 'error', over: true, error: ROOM_RETIRED },
-    );
+    if (loadPvpSession()?.gameId === gameId) clearPvpSession();
+    setState((current) => (current.over ? current : { ...current, over: true, error: BOARD_RETIRED }));
   }, []);
 
   /**
@@ -1151,7 +1153,7 @@ export function useOnlineRoom(): OnlineRoomApi {
       if (gameId !== gameIdRef.current) return;
       /* Somebody retired it: the seat that leaves an unplayed room takes the
          room with it, and this board has nothing left to play. */
-      if (reply.status === 'expired') {
+      if (reply.expired) {
         markGone(gameId);
         return;
       }

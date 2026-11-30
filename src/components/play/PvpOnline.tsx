@@ -790,9 +790,9 @@ export function PvpOnlineRoom({
   const flaggedRef = useRef<string | null>(null);
   useEffect(() => {
     const state = game.state;
-    /* A room that turned out to be gone has no clock left to report: the local
-       timer is still ticking on this screen, and its refusal would overwrite
-       the one message that matters. */
+    /* A room that turned out to be gone has no clock left to report: the only
+       thing a flag would add is a refusal that overwrites the one message that
+       matters. */
     if (room.over || state.status !== 'finished' || state.reason !== 'timeout') return;
     const key = `${room.code}:${state.startedAt}`;
     if (flaggedRef.current === key) return;
@@ -854,6 +854,13 @@ export function PvpOnlineRoom({
     return () => window.clearInterval(timer);
   }, [game.state.status, room.over, room.syncGame]);
 
+  /* The panel below replaces the board, but the clock behind it keeps running:
+     a room that is gone has none to run, and the flag it would raise is about a
+     game the server no longer has. */
+  useEffect(() => {
+    if (room.over) game.pause();
+  }, [room.over, game.pause]);
+
   /* Walking out of the board hands the room to the server: a game with moves
      on the board is a forfeit it records against this seat, a room nobody ever
      joined is retired. Only the fact of leaving goes out here. */
@@ -871,7 +878,7 @@ export function PvpOnlineRoom({
      knows nothing about. A room that has ended gets its own heading: nothing
      failed there, the game is simply over — and that includes a board that was
      already open when the room was retired, which has nothing playable left. */
-  if (room.over || (room.status === 'error' && room.opened === null && room.error)) {
+  if (room.over || (room.status === 'error' && room.opened === null)) {
     return (
       <div className="play-empty-state">
         <p className="play-eyebrow">Online game</p>
