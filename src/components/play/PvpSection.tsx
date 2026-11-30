@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PvpTimeControl } from '../../play/pvp.ts';
 import { shareableAvatar } from '../../play/matchmaking.ts';
 import type { ColorChoice } from '../../play/types.ts';
@@ -29,6 +29,7 @@ export function PvpSection({
   matchmaking = false,
   hostCode,
   joinCode,
+  openRoom,
   onExit,
   onReview,
 }: {
@@ -44,6 +45,8 @@ export function PvpSection({
   hostCode?: string;
   /** Friend challenge this player accepted: the room to join. */
   joinCode?: string;
+  /** An Active Games entry: this room is seated and opened without the lobby. */
+  openRoom?: PvpSession | null;
   /** Called when a search is abandoned, so the hub can take the screen back. */
   onExit?: () => void;
   /** Sends a finished online game to the Review tab. */
@@ -68,6 +71,16 @@ export function PvpSection({
     setOnlineMatch({ control: session.control });
     window.scrollTo({ top: 0 });
   };
+
+  /* An Active Games entry names the room to pick up: seat it and open the board,
+     instead of asking for a code and a clock that the room already has. */
+  const openedRef = useRef(false);
+  useEffect(() => {
+    if (!openRoom || openedRef.current) return;
+    openedRef.current = true;
+    rejoin(openRoom);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openRoom]);
 
   if (onlineMatch) {
     return (

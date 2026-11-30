@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { supabase, syncConfigured } from '../sync/client.ts';
+import { supabase, supabaseAnonKey, supabaseUrl, syncConfigured } from '../sync/client.ts';
 import type { PlayColor, ResultReason } from './types.ts';
 import type { PvpTimeControl } from './pvp.ts';
+import { clearPvpSession, loadPvpSession } from './pvpSession.ts';
 
 /**
  * Online PvP over a private Supabase Realtime channel.
@@ -97,6 +98,21 @@ export interface PvpRoomState {
   gameId: string | null;
   /** The colour the server seated this account as. Null until it is known. */
   color: PlayColor | null;
+  /**
+   * The game as Postgres had it when the room opened.
+   *
+   * A room opened mid-game — a rejoin, or a refresh after leaving — comes back
+   * to a board that already has twenty moves on the server. This is read before
+   * the channel opens, so the board can start from it instead of from an empty
+   * position whose first move the server would refuse.
+   */
+  opened: PvpSnapshot | null;
+  /**
+   * Set when the room has nothing to reopen because its game already ended.
+   * That is not a failed read: the screen says the game is over, and leaving
+   * such a room must not report a result the server already recorded.
+   */
+  over: boolean;
 }
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -109,6 +125,15 @@ export function newRoomCode(): string {
 
 const GAME_SERVER_MISSING =
   'The game server is not deployed on this account yet. Run supabase/migrations (0013 onward), then deploy the game-move function.';
+
+const ROOM_UNREADABLE =
+  'That room could not be read from the server, so the board was not opened. Check the connection and try the room again.';
+
+const ROOM_RETIRED =
+  'That game is over — the room was retired, so there is no board to rejoin. Start a new game from the lobby.';
+
+const ROOM_FINISHED =
+  'That game is over. Its result is already recorded, so there is no board to rejoin — start a new game from the lobby.';
 
 const SOLO_ROOM =
   'This room has only your account in it. An online game needs two different accounts — sign in as a second player in the other window, or send the code to a friend.';
@@ -185,14 +210,23 @@ async function readSeats(gameId: string): Promise<RoomSeat[] | null> {
 }
 
 /**
- * The game as Postgres has it.
+ * The game as Postgres has it, with the status the row actually holds.
  *
  * The policy on `games` shows a seated player its own row, so a client can read
  * the authority directly instead of asking the other seat for a snapshot. That
  * matters after a refusal: the position has to come back off even when the
  * opponent's tab is already closed.
+ *
+ * `expired` is carried beside the snapshot rather than inside it: the snapshot
+ * only has "playing" and "finished" because those are the two states a board
+ * can be put into, and a retired room is not a board at all.
  */
-async function readGameRow(gameId: string): Promise<PvpSnapshot | null> {
+interface GameRowRead {
+  status: 'waiting' | 'playing' | 'finished' | 'expired';
+  snapshot: PvpSnapshot;
+}
+
+async function readGameRow(gameId: string): Promise<GameRowRead | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('games')
@@ -206,24 +240,63 @@ async function readGameRow(gameId: string): Promise<PvpSnapshot | null> {
     sans: string[] | null;
     white_ms: number;
     black_ms: number;
-    status: string;
+    status: GameRowRead['status'];
     result: PvpSnapshot['result'];
     reason: PvpSnapshot['reason'];
     started_at: string | null;
   };
   const sans = row.sans ?? [];
   return {
-    sans,
-    fen: row.fen,
-    whiteTimeMs: row.white_ms,
-    blackTimeMs: row.black_ms,
-    ply: sans.length,
-    status: row.status === 'finished' ? 'finished' : 'playing',
-    result: row.result,
-    reason: row.reason,
-    flaggedColor: null,
-    startedAt: row.started_at ? new Date(row.started_at).getTime() : Date.now(),
+    status: row.status,
+    snapshot: {
+      sans,
+      fen: row.fen,
+      whiteTimeMs: row.white_ms,
+      blackTimeMs: row.black_ms,
+      ply: sans.length,
+      status: row.status === 'finished' ? 'finished' : 'playing',
+      result: row.result,
+      reason: row.reason,
+      flaggedColor: null,
+      startedAt: row.started_at ? new Date(row.started_at).getTime() : Date.now(),
+    },
   };
+}
+
+/**
+ * Drops the stored rejoin offer for `code` — and only for `code`.
+ *
+ * The stored session is whatever room this device was last in, which is not
+ * necessarily the one that turned out to be over; clearing it blindly would
+ * take away a rejoin that is still good.
+ */
+function forgetRoom(code: string): void {
+  if (loadPvpSession()?.code === code) clearPvpSession();
+}
+
+/**
+ * Whether the room behind this code has already ended.
+ *
+ * Both ways into a room hide that: `create_game` treats a code held by a
+ * finished or retired row as free and opens a brand-new game under it, and
+ * `join_game` answers "No room is open with that code." Neither says the thing
+ * the player needs — the game they were in is over — and the first one would
+ * quietly put an empty board under a dead code. So the code is asked before
+ * seating, and only the newest row this account can see counts: a stranger's
+ * ended room is invisible and stays "no room with that code".
+ */
+async function endedRoom(code: string): Promise<'finished' | 'expired' | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('games')
+    .select('status')
+    .eq('code', code)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error || !data) return null;
+  const status = (data as { status: string }).status;
+  return status === 'finished' || status === 'expired' ? status : null;
 }
 
 /**
@@ -286,6 +359,49 @@ export interface OnlineRoomApi extends PvpRoomState {
   create: (control: PvpTimeControl, identity: PvpIdentity, code?: string) => void;
   join: (code: string, control: PvpTimeControl, identity: PvpIdentity) => void;
   leave: () => void;
+  /**
+   * Leaves the room on the server, because the player said so.
+   *
+   * The server decides what that means, because the two cases are not the same
+   * thing: a room nobody ever joined is retired, while a game with moves on the
+   * board is a forfeit that `game-move` records against this seat. A client
+   * that could choose would always choose the empty room. Only the explicit
+   * exit paths use this; a departure nobody was asked about uses `departAfter`.
+   *
+   * `abandon_game` stays as the fallback for the one case it is still allowed
+   * to handle — a waiting room — so a retired code does not sit in the lobby
+   * list when the function is unreachable. It refuses a live game, so the
+   * fallback cannot become the way out of a result.
+   */
+  abandon: () => void;
+  /**
+   * Marks this seat gone, after `delayMs` — zero for a page that is unloading
+   * and cannot wait.
+   *
+   * A stamp, not a result. `pagehide` cannot tell a refresh from a close, so
+   * the server holds the game open through a short grace and the seat's own
+   * next call clears the stamp: a refresh reconnects, a closed tab is forfeited
+   * by the other seat's next poll.
+   *
+   * Delayed on purpose: unmounting is not the same as walking out. React runs
+   * every effect twice in development, and the layout can swap a room out for
+   * a frame without anybody leaving; a board that comes back cancels this.
+   */
+  departAfter: (gameId: string, delayMs: number) => void;
+  /**
+   * Settles the room on the way out, for a screen that is not a game: the
+   * lobby's code is retired on the spot, because there is no board anyone could
+   * come back to. Sent the same way a departure is, so it survives the unload.
+   */
+  abandonOnExit: (gameId: string) => void;
+  /** The board is back: the departure its own teardown armed can be dropped. */
+  cancelScheduledDepart: () => void;
+  /**
+   * Says this seat is still here, and asks the server to settle the other one
+   * if that one has been gone past the grace. The board sends it on mount and
+   * then on a slow timer.
+   */
+  syncGame: () => void;
   /**
    * Asks the server to play this move, and resolves with the game as the server
    * wrote it — or null when the move was refused or never arrived. The board
@@ -388,6 +504,97 @@ async function seatRoom(
   }
 }
 
+/**
+ * A departure, on a request the page can outlive.
+ *
+ * `functions.invoke` has no `keepalive` switch, and a request without it is
+ * cancelled the moment the page unloads — which is exactly when a closing tab
+ * has to report that it is going. So this sends the same body to the same
+ * function by hand, with the session `invoke` would otherwise attach itself.
+ *
+ * `depart` stamps the seat gone and does not end the game: a refresh fires the
+ * same event, and the whole point is that a game it reloads into is still
+ * there. `abandon` settles on the spot, for a screen that is not a game at all.
+ */
+function sendLeave(
+  gameId: string,
+  action: 'abandon' | 'depart',
+  keepalive: boolean,
+): void {
+  const client = supabase;
+  if (!client) return;
+  void client.auth
+    .getSession()
+    .then(({ data }) => {
+      const token = data.session?.access_token;
+      if (!token) return;
+      return fetch(`${supabaseUrl}/functions/v1/game-move`, {
+        method: 'POST',
+        keepalive,
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: supabaseAnonKey,
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ gameId, action }),
+      });
+    })
+    .catch(() => {
+      /* A waiting room is swept by `create_game` eventually, and a live game the
+         server never heard about is settled by its own clock. */
+    });
+}
+
+/**
+ * What a `sync` call says about the game.
+ *
+ * The row's status comes back with the reply because the game can have stopped
+ * existing on the server while the board was open — a retired room answers
+ * without a snapshot at all, and a board that only looked for a finished game
+ * would keep drawing a live one.
+ */
+interface SyncReply {
+  status: GameRowRead['status'];
+  /** The game as this call wrote it, or null when there was nothing to send. */
+  snapshot: PvpSnapshot | null;
+}
+
+/**
+ * This seat's word with the server: proof it is here, and the question of
+ * whether the other seat has been gone long enough to lose.
+ *
+ * The reply carries a game that this call itself ended, so the caller can take
+ * the result even when the room's broadcast never arrived.
+ */
+async function requestSync(gameId: string): Promise<SyncReply | null> {
+  if (!syncConfigured || !supabase) return null;
+  try {
+    const { data, error } = await supabase.functions.invoke('game-move', {
+      body: { gameId, action: 'sync' },
+    });
+    if (error) return null;
+    const reply = data as { snapshot?: PvpSnapshot; status?: GameRowRead['status'] } | null;
+    /* A running game's reply names no status; the call only succeeds on one. */
+    return { status: reply?.status ?? 'playing', snapshot: reply?.snapshot ?? null };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Says the last room's seat is here, for a tab that has only just loaded.
+ *
+ * The page that went away left this seat stamped as gone, because at the time
+ * there was no way to tell a refresh from a close. The app can boot on any
+ * screen, so this is sent from the shell rather than from the board: waiting
+ * for the player to click Rejoin would run out the grace the stamp is under and
+ * turn their own refresh into a loss.
+ */
+export function touchLastGame(): void {
+  const gameId = loadPvpSession()?.gameId;
+  if (gameId) void requestSync(gameId);
+}
+
 export function useOnlineRoom(): OnlineRoomApi {
   const [state, setState] = useState<PvpRoomState>({
     code: null,
@@ -398,6 +605,8 @@ export function useOnlineRoom(): OnlineRoomApi {
     opponent: null,
     gameId: null,
     color: null,
+    opened: null,
+    over: false,
   });
 
   const channelRef = useRef<RoomChannel | null>(null);
@@ -428,6 +637,8 @@ export function useOnlineRoom(): OnlineRoomApi {
       opponent: null,
       gameId: null,
       color: null,
+      opened: null,
+      over: false,
     });
   }, []);
 
@@ -445,6 +656,8 @@ export function useOnlineRoom(): OnlineRoomApi {
           opponent: null,
           gameId: null,
           color: null,
+          opened: null,
+          over: false,
         });
         return;
       }
@@ -469,6 +682,8 @@ export function useOnlineRoom(): OnlineRoomApi {
         opponent: null,
         gameId: null,
         color: null,
+        opened: null,
+        over: false,
       });
 
       void (async () => {
@@ -477,6 +692,21 @@ export function useOnlineRoom(): OnlineRoomApi {
         if (!(await probeGameServer())) {
           if (token !== openToken.current) return;
           setState((current) => ({ ...current, status: 'error', error: GAME_SERVER_MISSING }));
+          return;
+        }
+
+        /* Before seating: a code whose room has ended must not be seated into a
+           fresh game, which is what `create_game` would otherwise do with it. */
+        const ended = await endedRoom(code);
+        if (token !== openToken.current) return;
+        if (ended) {
+          forgetRoom(code);
+          setState((current) => ({
+            ...current,
+            status: 'error',
+            over: true,
+            error: ended === 'finished' ? ROOM_FINISHED : ROOM_RETIRED,
+          }));
           return;
         }
 
@@ -491,9 +721,45 @@ export function useOnlineRoom(): OnlineRoomApi {
           return;
         }
         gameIdRef.current = seat.gameId;
+        /* The game already on the server, read before the board exists: a
+           rejoin has to land on the position the other side is looking at. A
+           seat whose game cannot be read is a failed rejoin, not an empty
+           board, so the room says so and opens nothing. */
+        const read = await readGameRow(seat.gameId);
+        if (token !== openToken.current) return;
+        if (!read) {
+          setState((current) => ({
+            ...current,
+            gameId: seat.gameId,
+            color: seat.color,
+            status: 'error',
+            error: ROOM_UNREADABLE,
+          }));
+          return;
+        }
+        /* Retired between seating and this read: the room the player asked for
+           stopped being a room, so there is no board to open. */
+        if (read.status === 'expired') {
+          forgetRoom(code);
+          setState((current) => ({
+            ...current,
+            gameId: seat.gameId,
+            color: seat.color,
+            status: 'error',
+            over: true,
+            error: ROOM_RETIRED,
+          }));
+          return;
+        }
+
         /* The seat row decides the side, not the lobby's role: a move is only
            accepted for the colour the server seated this account in. */
-        setState((current) => ({ ...current, gameId: seat.gameId, color: seat.color }));
+        setState((current) => ({
+          ...current,
+          gameId: seat.gameId,
+          color: seat.color,
+          opened: read.snapshot,
+        }));
 
         /* A private channel authorizes the socket with the account's JWT. */
         try {
@@ -648,6 +914,24 @@ export function useOnlineRoom(): OnlineRoomApi {
   }, []);
 
   /**
+   * The room under this board turned out not to exist any more.
+   *
+   * A room is retired when the seat that leaves has nothing to forfeit — nobody
+   * ever joined, or nobody has moved yet. The seat that stayed is then looking
+   * at a board the server will refuse every move on, so it is told the room is
+   * gone instead of finding out one refused move at a time. It is the same
+   * ending the screen already knows how to show: a game that is over, and a
+   * stored rejoin that must not be offered again.
+   */
+  const markGone = useCallback((gameId: string) => {
+    const stored = loadPvpSession();
+    if (stored?.gameId === gameId) forgetRoom(stored.code);
+    setState((current) =>
+      current.over ? current : { ...current, status: 'error', over: true, error: ROOM_RETIRED },
+    );
+  }, []);
+
+  /**
    * Asks the server to play this move.
    *
    * The board has already drawn it (that is what makes the piece land under
@@ -669,9 +953,15 @@ export function useOnlineRoom(): OnlineRoomApi {
         for (const handler of rejectHandlers.current) handler(reason);
         /* Recover from Postgres first: the opponent's tab may be closed. Asking
            the room over the channel is only the fallback. */
-        void readGameRow(gameId).then((snapshot) => {
-          if (snapshot) {
-            for (const handler of snapshotHandlers.current) handler(snapshot);
+        void readGameRow(gameId).then((read) => {
+          /* A retired room has no position to come back to: the move was
+             refused because there is no game here any more. */
+          if (read?.status === 'expired') {
+            markGone(gameId);
+            return;
+          }
+          if (read) {
+            for (const handler of snapshotHandlers.current) handler(read.snapshot);
             return;
           }
           const channel = channelRef.current;
@@ -722,7 +1012,7 @@ export function useOnlineRoom(): OnlineRoomApi {
           return null;
         });
     },
-    [report],
+    [report, markGone],
   );
 
   const onMove = useCallback((handler: (payload: PvpMovePayload) => void) => {
@@ -788,6 +1078,88 @@ export function useOnlineRoom(): OnlineRoomApi {
     [report],
   );
 
+  /**
+   * Tells the server this player is leaving the room.
+   *
+   * Only that much: a room nobody joined is retired, and a game with moves on
+   * the board is a forfeit the function records against this account's seat.
+   * The result is never named here.
+   */
+  const abandonGame = useCallback((gameId: string) => {
+    const client = supabase;
+    if (!client) return;
+    void (async () => {
+      try {
+        const { error } = await client.functions.invoke('game-move', {
+          body: { gameId, action: 'abandon' },
+        });
+        if (!error) return;
+      } catch {
+        /* Fall through: the room can still be retired below. */
+      }
+      try {
+        /* A waiting room only. A live game comes back untouched, which is the
+           point: this call cannot erase a result. */
+        await client.rpc('abandon_game', { p_game_id: gameId });
+      } catch {
+        /* The sweep in `create_game` retires it eventually. */
+      }
+    })();
+  }, []);
+
+  const abandon = useCallback(() => {
+    const gameId = gameIdRef.current;
+    if (gameId) abandonGame(gameId);
+  }, [abandonGame]);
+
+  /** The timer a board that is going away has left running. */
+  const pendingDepart = useRef<number | null>(null);
+
+  const cancelScheduledDepart = useCallback(() => {
+    if (pendingDepart.current === null) return;
+    window.clearTimeout(pendingDepart.current);
+    pendingDepart.current = null;
+  }, []);
+
+  const departAfter = useCallback(
+    (gameId: string, delayMs: number) => {
+      cancelScheduledDepart();
+      if (!gameId) return;
+      if (delayMs <= 0) {
+        /* The page may be gone before a reply arrives. */
+        sendLeave(gameId, 'depart', true);
+        return;
+      }
+      pendingDepart.current = window.setTimeout(() => {
+        pendingDepart.current = null;
+        sendLeave(gameId, 'depart', false);
+      }, delayMs);
+    },
+    [cancelScheduledDepart],
+  );
+
+  const abandonOnExit = useCallback((gameId: string) => {
+    if (gameId) sendLeave(gameId, 'abandon', true);
+  }, []);
+
+  const syncGame = useCallback(() => {
+    const gameId = gameIdRef.current;
+    if (!gameId) return;
+    void requestSync(gameId).then((reply) => {
+      if (!reply) return;
+      /* The room moved on while this call was in flight. */
+      if (gameId !== gameIdRef.current) return;
+      /* Somebody retired it: the seat that leaves an unplayed room takes the
+         room with it, and this board has nothing left to play. */
+      if (reply.status === 'expired') {
+        markGone(gameId);
+        return;
+      }
+      if (!reply.snapshot || reply.snapshot.status !== 'finished') return;
+      for (const handler of snapshotHandlers.current) handler(reply.snapshot);
+    });
+  }, [markGone]);
+
   const provideSnapshot = useCallback((provider: (() => PvpSnapshot | null) | null) => {
     snapshotProvider.current = provider;
   }, []);
@@ -816,6 +1188,11 @@ export function useOnlineRoom(): OnlineRoomApi {
     create,
     join,
     leave,
+    abandon,
+    departAfter,
+    abandonOnExit,
+    cancelScheduledDepart,
+    syncGame,
     sendMove,
     onMove,
     onReject,

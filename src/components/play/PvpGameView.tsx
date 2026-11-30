@@ -394,7 +394,7 @@ export function PvpGameView({
         <div className="play-rail__card">
           <div className="play-side__head">
             <p className="play-eyebrow">Moves</p>
-            <span className="play-side__count">{state.sans.length} plies</span>
+            <span className="play-side__count">{Math.ceil(state.sans.length / 2)} moves</span>
           </div>
           <div className="play-moves" tabIndex={0} aria-label="Move list">
             {rows.length === 0 ? (
@@ -494,7 +494,7 @@ export function PvpGameView({
                 </p>
               ) : (
                 <p className="play-end__score">
-                  {state.result} · {state.sans.length} plies
+                  {state.result} · {Math.ceil(state.sans.length / 2)} moves
                 </p>
               )}
               {ratingMove ? (

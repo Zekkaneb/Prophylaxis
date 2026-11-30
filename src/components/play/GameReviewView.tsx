@@ -511,7 +511,7 @@ export function GameReviewView({ gameId, onBack, onDeleted }: GameReviewViewProp
         <section className="play-review__moves">
           <div className="play-side__head">
             <p className="play-eyebrow">Moves</p>
-            <span className="play-side__count">{totalPlies} plies</span>
+            <span className="play-side__count">{Math.ceil(totalPlies / 2)} moves</span>
           </div>
           <div className="play-moves play-moves--review" aria-label="Move list">
             {rows.length === 0 ? (

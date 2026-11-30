@@ -222,7 +222,7 @@ export function PracticeSetupView({
               {selected.repertoire_color === 'w' ? 'White' : 'Black'}
             </span>
             {stats.chapters} {stats.chapters === 1 ? 'chapter' : 'chapters'} ·{' '}
-            {stats.plies} plies
+            {Math.ceil(stats.plies / 2)} {Math.ceil(stats.plies / 2) === 1 ? 'move' : 'moves'}
             {stats.variations > 0 ? ` · ${stats.variations} side lines` : ''}
           </p>
         ) : null}

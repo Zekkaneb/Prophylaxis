@@ -49,7 +49,7 @@ export function PracticeStrip({ practice }: { practice: PracticeSnapshot }) {
       ) : null}
       {practice.bookEndedPly !== null && inBook ? (
         <span className="practice-strip__stat practice-strip__stat--quiet">
-          Book ended at ply {practice.bookEndedPly}
+          Book ended at move {Math.ceil(practice.bookEndedPly / 2)}
         </span>
       ) : null}
     </div>
@@ -115,8 +115,8 @@ export function PracticeFeedback({ practice }: { practice: PracticeSnapshot }) {
         </div>
       ) : practice.bookEndedPly !== null ? (
         <p className="practice-feedback__hint">
-          The course ran out at ply {practice.bookEndedPly}; everything after that was your own
-          play.
+          The course ran out at move {Math.ceil(practice.bookEndedPly / 2)}; everything after that
+          was your own play.
         </p>
       ) : null}
 

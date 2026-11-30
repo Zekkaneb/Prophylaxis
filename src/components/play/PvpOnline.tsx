@@ -32,6 +32,24 @@ import { categoryForSeconds } from '../../play/customRating.ts';
  * present; the room itself mirrors the board and forwards every own move — with
  * the position and both clock readings — to the other client.
  */
+
+/**
+ * How long a board that unmounts waits before its leave is sent.
+ *
+ * Long enough to outlast React's development double mount and a re-render that
+ * swaps the room out for a frame, short enough that a player who navigated away
+ * has been reported by the time anyone looks at the game.
+ */
+const TEARDOWN_GRACE_MS = 1500;
+
+/**
+ * How often a board tells the server it is still here.
+ *
+ * The same call settles the other seat once that seat has been stamped gone
+ * past the server's grace, so this is what turns a closed tab into a recorded
+ * loss within a few seconds instead of a clock running to zero.
+ */
+const GAME_SYNC_MS = 5000;
 export function PvpOnlineLobby({
   room,
   control,
@@ -187,6 +205,23 @@ export function PvpOnlineLobby({
     const timer = window.setTimeout(() => setNoHost(true), 4000);
     return () => window.clearTimeout(timer);
   }, [room.code, room.role, room.opponentHere]);
+
+  /* A code left behind by a closed tab is a room nobody can join and a live
+     game nobody is in, so the host's departure is reported. It is retired
+     rather than stamped: nothing has been played here and no board is open, so
+     there is no reconnection to hold the room open for.
+
+     Only `pagehide` is caught: this lobby also unmounts the moment the game
+     starts, and that is not a departure. The board reports its own. */
+  useEffect(() => {
+    const gameId = room.gameId;
+    if (!gameId) return;
+    const gone = () => {
+      if (!room.over) room.abandonOnExit(gameId);
+    };
+    window.addEventListener('pagehide', gone);
+    return () => window.removeEventListener('pagehide', gone);
+  }, [room.gameId, room.over, room.abandonOnExit]);
 
   /* Whichever side presses start, the other one starts too, on the same
      control — otherwise one player sits in the lobby while the other's clock
@@ -373,6 +408,8 @@ export function PvpOnlineLobby({
               className="play-action"
               onClick={() => {
                 void cancelMatch();
+                /* A waiting room with nobody in it is not a live game. */
+                room.abandon();
                 room.leave();
               }}
             >
@@ -418,6 +455,39 @@ export function PvpOnlineRoom({
   const resyncRef = useRef(false);
   const gameRef = useRef(game);
   gameRef.current = game;
+  /* What the teardown needs, captured on every render: a cleanup closure would
+     see its own render's values, and by the time this board unmounts the room
+     hook above it may already have been reset. */
+  const teardownRef = useRef<{ gameId: string | null; over: boolean; live: boolean }>({
+    gameId: null,
+    over: false,
+    live: false,
+  });
+  teardownRef.current = {
+    gameId: room.gameId,
+    over: room.over,
+    /* Nothing to forfeit when the room never opened, or when the game is
+       already settled. */
+    live: room.opened !== null && game.state.status !== 'finished',
+  };
+  /* The player has already chosen to leave, so the teardown must not report the
+     same departure a second time. */
+  const leftRef = useRef(false);
+  /* A room opened mid-game — a rejoin — starts from the game Postgres already
+     has: an empty board here would refuse the first move and leave the other
+     side waiting on a position this client does not know. */
+  const openedRef = useRef(false);
+  useEffect(() => {
+    if (openedRef.current) return;
+    const opened = room.opened;
+    if (!opened || opened.ply === 0) return;
+    openedRef.current = true;
+    if (gameRef.current.restore(opened)) {
+      sentPlyRef.current = opened.ply;
+      adoptedPlyRef.current = opened.ply;
+    }
+  }, [room.opened]);
+
   /* Premoves are this player's intentions, queued while the opponent thinks and
      played the instant their move lands. They never reach the server until they
      fire: the move that goes out is an ordinary `game-move`. */
@@ -470,7 +540,8 @@ export function PvpOnlineRoom({
   }, []);
 
   /* Remember the room, so leaving the board (or the tab) still offers a way
-     back to the same game. */
+     back to the same game. The row id goes with it: a reloaded tab has to be
+     able to say "this seat is here" before any board is open. */
   useEffect(() => {
     if (!room.code || !room.role) return;
     savePvpSession({
@@ -478,8 +549,9 @@ export function PvpOnlineRoom({
       role: room.role,
       control,
       startedAt: Date.now(),
+      gameId: room.gameId ?? undefined,
     });
-  }, [room.code, room.role, control]);
+  }, [room.code, room.role, room.gameId, control]);
 
   /* The other side can ask for the game as it stands: this is what a rejoining
      client rebuilds from. */
@@ -718,12 +790,15 @@ export function PvpOnlineRoom({
   const flaggedRef = useRef<string | null>(null);
   useEffect(() => {
     const state = game.state;
-    if (state.status !== 'finished' || state.reason !== 'timeout') return;
+    /* A room that turned out to be gone has no clock left to report: the local
+       timer is still ticking on this screen, and its refusal would overwrite
+       the one message that matters. */
+    if (room.over || state.status !== 'finished' || state.reason !== 'timeout') return;
     const key = `${room.code}:${state.startedAt}`;
     if (flaggedRef.current === key) return;
     flaggedRef.current = key;
     room.sendFlag(state.flaggedColor ?? (state.result === '1-0' ? 'b' : 'w'));
-  }, [game.state, room.code, room.sendFlag]);
+  }, [game.state, room.code, room.sendFlag, room.over]);
 
   /* Only the side that owns it may resign, and the other client is told. */
   useEffect(
@@ -735,6 +810,79 @@ export function PvpOnlineRoom({
       }),
     [ownerSide, room.onResign]
   );
+
+  /*
+   * Closing the tab, or leaving this screen for another one, is walking out of
+   * the game too — but it is only a departure, not a result.
+   *
+   * A refresh fires `pagehide` exactly as a close does, so the seat is stamped
+   * gone and the game is left running: the first call the reloaded tab makes
+   * clears the stamp, and the board below is that call. A seat that really is
+   * gone is forfeited by the other seat's next poll, past the server's grace.
+   *
+   * `pagehide` is the last moment a closing tab gets, so that one is sent at
+   * once on a request that outlives the page. A board that only unmounts waits
+   * out `TEARDOWN_GRACE_MS`, because unmounting is also what React's development
+   * double mount and the layout's transients look like — and a board that comes
+   * back cancels it.
+   */
+  useEffect(() => {
+    room.cancelScheduledDepart();
+
+    const gone = () => {
+      const { gameId, over, live } = teardownRef.current;
+      if (!gameId || over || !live || leftRef.current) return;
+      room.departAfter(gameId, 0);
+    };
+
+    window.addEventListener('pagehide', gone);
+    return () => {
+      window.removeEventListener('pagehide', gone);
+      const { gameId, over, live } = teardownRef.current;
+      if (!gameId || over || !live || leftRef.current) return;
+      room.departAfter(gameId, TEARDOWN_GRACE_MS);
+    };
+  }, [room.departAfter, room.cancelScheduledDepart]);
+
+  /* The board's side of the same bargain: keep telling the server this seat is
+     here, and let the same call settle the other seat if it is not. The reply
+     is also how a board finds out its room was retired under it. */
+  useEffect(() => {
+    if (game.state.status !== 'playing' || room.over) return;
+    room.syncGame();
+    const timer = window.setInterval(() => room.syncGame(), GAME_SYNC_MS);
+    return () => window.clearInterval(timer);
+  }, [game.state.status, room.over, room.syncGame]);
+
+  /* Walking out of the board hands the room to the server: a game with moves
+     on the board is a forfeit it records against this seat, a room nobody ever
+     joined is retired. Only the fact of leaving goes out here. */
+  const exit = () => {
+    leftRef.current = true;
+    /* A room whose game already ended has nothing left for the server to
+       settle, and asking again would be a second report of a result. */
+    const { over, live } = teardownRef.current;
+    if (!over && live) room.abandon();
+    onExit();
+  };
+
+  /* A rejoin whose game could not be read has no position to show. The starting
+     arrangement would look like a game and invite moves into a game this client
+     knows nothing about. A room that has ended gets its own heading: nothing
+     failed there, the game is simply over — and that includes a board that was
+     already open when the room was retired, which has nothing playable left. */
+  if (room.over || (room.status === 'error' && room.opened === null && room.error)) {
+    return (
+      <div className="play-empty-state">
+        <p className="play-eyebrow">Online game</p>
+        <h2>{room.over ? 'This game is over' : 'The room could not be read'}</h2>
+        <p>{room.error}</p>
+        <button type="button" className="primary-btn" onClick={exit}>
+          Back to Play
+        </button>
+      </div>
+    );
+  }
 
   return (
     <PvpGameView
@@ -761,7 +909,7 @@ export function PvpOnlineRoom({
         gameRef.current.resign(ownerSide);
         room.sendResign(ownerSide);
       }}
-      onExit={onExit}
+      onExit={exit}
     />
   );
 }

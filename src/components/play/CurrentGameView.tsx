@@ -583,7 +583,7 @@ export function CurrentGameView({
         <div className="play-rail__card">
           <div className="play-side__head">
             <p className="play-eyebrow">Moves</p>
-            <span className="play-side__count">{session.sans.length} plies</span>
+            <span className="play-side__count">{Math.ceil(session.sans.length / 2)} moves</span>
           </div>
           <div className="play-moves" ref={movesRef} tabIndex={0} aria-label="Move list">
             {rows.length === 0 ? (
@@ -737,7 +737,7 @@ export function CurrentGameView({
             <p className="play-eyebrow">{resultReasonLabel(session.reason ?? 'checkmate')}</p>
             <h3 id="play-end-title">{outcomeTitle(session.result, session.playerColor)}</h3>
             <p className="play-end__score">
-              {session.result} · {session.sans.length} plies · {formatDuration(duration)}
+              {session.result} · {Math.ceil(session.sans.length / 2)} moves · {formatDuration(duration)}
             </p>
             {session.ratingDelta !== null ? (
               <p

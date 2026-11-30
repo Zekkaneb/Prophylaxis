@@ -10,6 +10,9 @@ import { formatClock } from '../../play/timeControls.ts';
 import type { ColorChoice } from '../../play/types.ts';
 import { usePlayGame } from '../../play/usePlayGame';
 import { useBotMatch } from '../../play/useBotMatch';
+import { useLiveRooms, type LiveRoom } from '../../play/liveRooms.ts';
+import { pvpTimeControlLabel } from '../../play/pvp.ts';
+import type { PvpSession } from '../../play/pvpSession.ts';
 import { BotMatchSetupView } from './BotMatchSetupView';
 import { BotMatchView } from './BotMatchView';
 import { CurrentGameView } from './CurrentGameView';
@@ -66,6 +69,8 @@ export interface PvpSetup {
   matchmaking?: boolean;
   hostCode?: string;
   joinCode?: string;
+  /** A live online room to seat and open directly (Active Games). */
+  openRoom?: PvpSession;
 }
 
 /** A view asked for from outside, e.g. Friends from the rail or a challenge. */
@@ -136,6 +141,9 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
     window.scrollTo({ top: 0 });
   }, [openView]);
 
+
+  /* The account's live online rooms, listed only where they can be shown. */
+  const liveRooms = useLiveRooms(view === 'current');
 
   const liveSession = game.session?.status === 'playing' ? game.session : null;
   const hasLiveGame = Boolean(liveSession);
@@ -382,18 +390,59 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
           </div>
         ) : (
           <div className="play-empty-state">
-            <EmptyBoardArt />
-            <p className="play-eyebrow">No game in progress</p>
-            <h2>Your next game starts here</h2>
-            <p>
-              Pick an opponent, choose a colour and set the clock. The board opens as
-              soon as you start.
-            </p>
-            <ul className="empty-points" aria-label="Game features">
-              <li>{PERSONALITY_OPPONENTS.length} personalities</li>
-              <li>Real clocks</li>
-              <li>Saved on this device</li>
-            </ul>
+            {liveRooms.length > 0 ? (
+              <>
+                <p className="play-eyebrow">Online games</p>
+                <h2>Pick up where you left off</h2>
+                <p>
+                  These rooms are still on the server. Rejoining seats you in the one you
+                  left, and the board opens at the position it is really at.
+                </p>
+                <div className="play-empty-state__actions">
+                  {liveRooms.map((entry: LiveRoom) => (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      className="secondary-btn"
+                      onClick={() => {
+                        setPvpSetup({
+                          color: entry.color,
+                          timeControlId: entry.controlId,
+                          openRoom: {
+                            code: entry.code,
+                            role: entry.role,
+                            control: entry.control,
+                            startedAt: Date.now(),
+                            gameId: entry.id,
+                          },
+                        });
+                        setView('pvp');
+                        window.scrollTo({ top: 0 });
+                      }}
+                    >
+                      Room {entry.code} · {pvpTimeControlLabel(entry.control)} ·{' '}
+                      {entry.color === 'w' ? 'White' : 'Black'} ·{' '}
+                      {entry.status === 'waiting' ? 'waiting for an opponent' : 'in play'}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <EmptyBoardArt />
+                <p className="play-eyebrow">No game in progress</p>
+                <h2>Your next game starts here</h2>
+                <p>
+                  Pick an opponent, choose a colour and set the clock. The board opens as
+                  soon as you start.
+                </p>
+                <ul className="empty-points" aria-label="Game features">
+                  <li>{PERSONALITY_OPPONENTS.length} personalities</li>
+                  <li>Real clocks</li>
+                  <li>Saved on this device</li>
+                </ul>
+              </>
+            )}
             <button type="button" className="primary-btn" onClick={() => setView('new')}>
               Set up a game
             </button>
@@ -461,6 +510,7 @@ export function PlaySection({ onReviewGame, openView }: PlaySectionProps = {}) {
           matchmaking={pvpSetup?.matchmaking ?? false}
           hostCode={pvpSetup?.hostCode}
           joinCode={pvpSetup?.joinCode}
+          openRoom={pvpSetup?.openRoom ?? null}
           onReview={onReviewGame ?? openReview}
           onExit={() => {
             setPvpSetup(null);

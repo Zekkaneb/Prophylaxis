@@ -13,6 +13,11 @@
  * browser can no longer send a `resign` for the opponent's colour — the seat is
  * read from `game_members`, never from the payload.
  *
+ * Leaving is an action of its own (`abandon`): a room nobody ever joined is
+ * retired, and a game that was under way is a forfeit. Which of the two it is
+ * is read from the row here, not asserted by the browser that is walking out,
+ * so closing the tab cannot be turned into a way to avoid a rated loss.
+ *
  * Deploy:  supabase functions deploy game-move
  */
 
@@ -25,6 +30,17 @@ const cors = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Max-Age': '86400',
 };
+
+/**
+ * How long a seat may be gone before the game is forfeited.
+ *
+ * A closed tab and a refreshed one are the same event to the browser, so a
+ * departure is a stamp rather than a result: the seat that comes back clears it
+ * with its first call. Ten seconds is long enough for a reload to boot and
+ * speak, and short enough that the player who stayed is not left watching a
+ * dead board.
+ */
+const LEFT_GRACE_MS = 10_000;
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -50,6 +66,8 @@ interface GameRow {
   reason: string | null;
   started_at: string | null;
   last_move_at: string;
+  white_left_at: string | null;
+  black_left_at: string | null;
 }
 
 /** The same shape `PvpSnapshot` has on the client. */
@@ -146,7 +164,14 @@ Deno.serve(async (request) => {
   const action = body.action;
   trace.gameId = gameId || undefined;
   if (!/^[0-9a-f-]{36}$/i.test(gameId)) return refuse(400, 'That move did not name a game.');
-  if (action !== 'move' && action !== 'resign' && action !== 'flag') {
+  if (
+    action !== 'move' &&
+    action !== 'resign' &&
+    action !== 'flag' &&
+    action !== 'abandon' &&
+    action !== 'depart' &&
+    action !== 'sync'
+  ) {
     return refuse(400, 'Unknown action.');
   }
 
@@ -218,14 +243,137 @@ Deno.serve(async (request) => {
       return json({ error: 'The result could not be recorded.' }, 502);
     }
 
-    const finished = { ...game, status: 'finished' as const, result, reason };
+    /* `finish_game` is idempotent: a retried or racing request finds the game
+       finished and hands back the result that was actually recorded. That
+       recorded result is the one to broadcast — two seats leaving at once must
+       not each announce themselves as the winner. */
+    const settled = (outcome ?? {}) as { result?: string; reason?: string };
+    const finalResult = typeof settled.result === 'string' ? settled.result : result;
+    const finalReason = typeof settled.reason === 'string' ? settled.reason : reason;
+    const finished = { ...game, status: 'finished' as const, result: finalResult, reason: finalReason };
     const snapshot = { ...snapshotOf(finished), flaggedColor };
     await broadcast('result', { ...outcome, snapshot });
-    return json({ ok: true, result, reason, snapshot, ratings: outcome ?? null });
+    return json({
+      ok: true,
+      result: finalResult,
+      reason: finalReason,
+      snapshot,
+      ratings: outcome ?? null,
+    });
   };
+
+  /* A room that never got going is retired, not settled: nothing was at stake,
+     so there is no result to record and no rating to move. */
+  const retireRoom = async (): Promise<Response> => {
+    const { error } = await admin
+      .from('games')
+      .update({ status: 'expired', updated_at: new Date().toISOString() })
+      .eq('id', gameId)
+      .in('status', ['waiting', 'playing']);
+    if (error) {
+      console.error('[game-move] expire failed', error.message, gameId);
+      return json({ error: 'The room could not be retired.' }, 502);
+    }
+    return json({ ok: true, expired: true, result: null, reason: 'abandonment' });
+  };
+
+  /* This seat's own stamp, and the other seat's, as the row was read above. */
+  const leftColumn = color === 'w' ? 'white_left_at' : 'black_left_at';
+
+  /* ------------------------------------------------------------- abandon -- */
+  /*
+   * A player walking out of the room, because they said so.
+   *
+   * Two different things, and the row decides which — never the client:
+   *
+   *   * a room that never got going is retired. Nobody has moved, so there is
+   *     nothing to forfeit; chess servers abort such a game rather than rate
+   *     it, and this keeps `waiting` rooms out of every list of live games;
+   *   * a game with moves on the board is a forfeit. The loser is the seat
+   *     `game_members` gives this account, so leaving costs the same as
+   *     resigning and walking out is not a quiet way to dodge a rated loss.
+   */
+  if (action === 'abandon') {
+    if (game.status === 'finished' || game.status === 'expired') {
+      return json({ ok: true, alreadyOver: true, status: game.status });
+    }
+    if (!opponentSeated || game.sans.length === 0) return retireRoom();
+    return endGame(color === 'w' ? '0-1' : '1-0', 'abandonment', null);
+  }
+
+  /* -------------------------------------------------------------- depart -- */
+  /*
+   * A tab that is going away, when nobody can yet tell whether it will be back.
+   *
+   * A refresh fires this exactly as a close does, so settling here would take
+   * the game off a player who is about to reload straight back into it. The
+   * seat is stamped gone instead; the game keeps running.
+   *
+   * A room with no second seat, or one still `waiting` for it, has nothing to
+   * come back to and is retired here — a host who closes the tab on a code
+   * should not leave it listed as a live game for six hours. The move count is
+   * deliberately not part of that test: a board that has not been played on yet
+   * is still a board somebody pressed Start on, and a reload in its first
+   * seconds must not cost the game.
+   */
+  if (action === 'depart') {
+    if (game.status === 'finished' || game.status === 'expired') {
+      return json({ ok: true, alreadyOver: true, status: game.status });
+    }
+    if (!opponentSeated || game.status === 'waiting') return retireRoom();
+
+    const stamp = new Date().toISOString();
+    const { error } = await admin
+      .from('games')
+      .update(color === 'w' ? { white_left_at: stamp } : { black_left_at: stamp })
+      .eq('id', gameId)
+      .eq('status', 'playing');
+    if (error) {
+      console.error('[game-move] depart failed', error.message, gameId);
+      return json({ error: 'The departure could not be recorded.' }, 502);
+    }
+    return json({ ok: true, departed: true, graceMs: LEFT_GRACE_MS });
+  }
 
   if (!opponentSeated && game.status !== 'playing') {
     return refuse(409, 'Your opponent has not joined yet.');
+  }
+
+  /*
+   * Anything else a seat says about the game means that seat is here: the
+   * reload that came back, a move, the board's poll. Clearing the stamp is what
+   * turns a refresh back into a reconnection, and it has to happen before the
+   * other seat is reckoned with below.
+   */
+  if (game[leftColumn]) {
+    const { error } = await admin
+      .from('games')
+      .update(color === 'w' ? { white_left_at: null } : { black_left_at: null })
+      .eq('id', gameId);
+    if (error) console.warn('[game-move] left stamp not cleared', error.message, gameId);
+  }
+
+  /* --------------------------------------------------------------- sync -- */
+  /*
+   * This seat's word with the server while the game runs, every few seconds.
+   *
+   * It is two things at once: "still here" (the stamp above was just cleared),
+   * and the reckoning for the other seat. Once that seat has been stamped gone
+   * for longer than the grace it is not coming back, and the game is theirs to
+   * lose — `finish_game` records it and pays the rating.
+   */
+  if (action === 'sync') {
+    /* The row's status goes back with it: a board that is still open has to be
+       told when the room under it was retired, not left to find out from a
+       refused move. */
+    if (game.status !== 'playing') return json({ ok: true, alreadyOver: true, status: game.status });
+
+    const otherLeftAt = color === 'w' ? game.black_left_at : game.white_left_at;
+    if (otherLeftAt && Date.now() - new Date(otherLeftAt).getTime() >= LEFT_GRACE_MS) {
+      return endGame(color === 'w' ? '1-0' : '0-1', 'abandonment', null);
+    }
+
+    return json({ ok: true, snapshot: snapshotOf(game) });
   }
 
   /* --------------------------------------------------------------- resign -- */

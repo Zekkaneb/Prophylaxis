@@ -19,6 +19,8 @@ export type PlayResult = '1-0' | '0-1' | '1/2-1/2';
 export type ResultReason =
   | 'checkmate'
   | 'resignation'
+  /** Walked out of a live game, which the server scored as a loss. */
+  | 'abandonment'
   | 'timeout'
   | 'stalemate'
   | 'insufficient-material'
@@ -164,6 +166,8 @@ export function resultReasonLabel(reason: ResultReason): string {
       return 'Checkmate';
     case 'resignation':
       return 'Resignation';
+    case 'abandonment':
+      return 'Abandonment';
     case 'timeout':
       return 'Time out';
     case 'stalemate':

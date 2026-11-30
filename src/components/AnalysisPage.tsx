@@ -677,7 +677,7 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
             <div className="gr-card__head">
               <h3 className="gr-card__title">Moves</h3>
               <span className="gr-candidates__status">
-                {plies.length} {plies.length === 1 ? 'ply' : 'plies'}
+                {Math.ceil(plies.length / 2)} {Math.ceil(plies.length / 2) === 1 ? 'move' : 'moves'}
               </span>
             </div>
 
@@ -862,7 +862,7 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
           current.san
             ? `After ${current.number}${current.color === 'w' ? '.' : '…'} ${current.san}`
             : 'Start position'
-        } · ${plies.length} ${plies.length === 1 ? 'move' : 'moves'} in this line`}
+        } · ${Math.ceil(plies.length / 2)} ${Math.ceil(plies.length / 2) === 1 ? 'move' : 'moves'} in this line`}
         activities={[
           {
             id: 'copy-pgn',

@@ -33,6 +33,17 @@ const DEFAULT_ANON_KEY = 'sb_publishable_x2kj4MuEQ1nWDRV4Y7XbmA_8Iv8OJdt';
 const url = env.VITE_SUPABASE_URL?.trim() || DEFAULT_URL;
 const anonKey = env.VITE_SUPABASE_ANON_KEY?.trim() || DEFAULT_ANON_KEY;
 
+/**
+ * The pair the client below was built from.
+ *
+ * `functions.invoke` cannot mark a request `keepalive`, and one request has to
+ * survive the page it was made from: the leave a closing tab owes its opponent.
+ * So the URL and the key are exported for that one hand-made call. Neither is a
+ * secret — both already ship in this bundle.
+ */
+export const supabaseUrl = url;
+export const supabaseAnonKey = anonKey;
+
 /*
  * The single-file build (`opening-lab.html`) opens from `file://`, where there
  * is no origin for an auth redirect and each file has its own storage bucket.

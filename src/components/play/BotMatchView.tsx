@@ -298,7 +298,7 @@ export function BotMatchView({
         <div className="play-side__card">
           <div className="play-side__head">
             <p className="play-eyebrow">Moves</p>
-            <span className="play-side__count">{session.sans.length} plies</span>
+            <span className="play-side__count">{Math.ceil(session.sans.length / 2)} moves</span>
           </div>
           <div className="play-moves" ref={movesRef} tabIndex={0} aria-label="Move list">
             {rows.length === 0 ? (
@@ -402,7 +402,7 @@ export function BotMatchView({
             <p className="play-eyebrow">{resultReasonLabel(session.reason ?? 'checkmate')}</p>
             <h3>{resultText(session)}</h3>
             <p className="play-preview__elo">
-              {session.result} · {session.sans.length} plies
+              {session.result} · {Math.ceil(session.sans.length / 2)} moves
             </p>
             {session.saveError ? (
               <p className="play-end__warn">{session.saveError}</p>

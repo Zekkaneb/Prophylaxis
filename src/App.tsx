@@ -19,6 +19,7 @@ import WhatsNew from './components/WhatsNew';
 import SearchPalette from './components/SearchPalette';
 import { SavedGamesView } from './components/play/SavedGamesView';
 import type { PlayRequest } from './components/play/PlaySection';
+import { touchLastGame } from './play/pvpOnline';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PersistentBoardProvider } from './board/PersistentBoard';
 import { listCourses } from './courses/courseService';
@@ -154,6 +155,14 @@ export default function App() {
     if (window.location.hash !== hash) window.history.pushState(null, '', hash);
     routeRef.current = next;
     setRoute(next);
+  }, []);
+
+  /* A tab that is reloading is indistinguishable from one that is closing at
+     the moment it fires, so the page before this one left its seat marked gone.
+     Say it is here as soon as the app boots — wherever the reload landed — or
+     the other seat's poll would settle a game this player is coming back to. */
+  useEffect(() => {
+    touchLastGame();
   }, []);
 
   useEffect(() => {

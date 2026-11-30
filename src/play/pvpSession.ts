@@ -18,6 +18,14 @@ export interface PvpSession {
   control: PvpTimeControl;
   /** Epoch ms when the game began, so a stale offer can be aged out. */
   startedAt: number;
+  /**
+   * The `games` row this room plays, when the board knew it.
+   *
+   * The code is what the lobby needs; the row id is what the game server needs
+   * to hear that this seat is back before any board is open. Absent on rooms
+   * saved before the field existed.
+   */
+  gameId?: string;
 }
 
 function isControl(value: unknown): value is PvpTimeControl {
@@ -45,7 +53,13 @@ export function loadPvpSession(): PvpSession | null {
       clearPvpSession();
       return null;
     }
-    return { code: parsed.code, role: parsed.role, control: parsed.control, startedAt };
+    return {
+      code: parsed.code,
+      role: parsed.role,
+      control: parsed.control,
+      startedAt,
+      gameId: typeof parsed.gameId === 'string' ? parsed.gameId : undefined,
+    };
   } catch {
     return null;
   }
