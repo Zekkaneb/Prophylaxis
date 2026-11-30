@@ -409,6 +409,9 @@ export function PvpOnlineRoom({
   /* Fixed orientation: an online game must not flip the board under you. */
   const game = useLocalPvp({ ...control, autoFlip: false, ownerSide });
   const sentPlyRef = useRef(0);
+  /* The last ply whose clock came from the server. Adoption only ever moves
+     forward: a stale or repeated reading cannot rewind a clock. */
+  const adoptedPlyRef = useRef(0);
   /* Set when the server refused a move: the next snapshot wins even if it is
      not ahead of this board. */
   const resyncRef = useRef(false);
@@ -475,7 +478,10 @@ export function PvpOnlineRoom({
         if (!forced && snapshot.ply < current.state.sans.length) return;
         if (!forced && !behind && !ended) return;
         resyncRef.current = false;
-        if (current.restore(snapshot)) sentPlyRef.current = snapshot.sans.length;
+        if (current.restore(snapshot)) {
+          sentPlyRef.current = snapshot.sans.length;
+          adoptedPlyRef.current = snapshot.sans.length;
+        }
       }),
     [room.onSnapshot]
   );
@@ -490,35 +496,42 @@ export function PvpOnlineRoom({
 
     sentPlyRef.current = sans.length;
     const clock = gameRef.current.clock;
-    room.sendMove({
-      move: { from: lastMove.from, to: lastMove.to },
-      fen,
-      whiteTimeMs: Math.round(clock.whiteMs),
-      blackTimeMs: Math.round(clock.blackMs),
-      serverTimestamp: Date.now(),
-      ply: sans.length,
-      color: mover,
-    });
+    void room
+      .sendMove({
+        move: { from: lastMove.from, to: lastMove.to },
+        fen,
+        whiteTimeMs: Math.round(clock.whiteMs),
+        blackTimeMs: Math.round(clock.blackMs),
+        serverTimestamp: Date.now(),
+        ply: sans.length,
+        color: mover,
+      })
+      .then((snapshot) => {
+        if (!snapshot) return;
+        /* The clocks the server wrote with this move. Guarded by ply so a reply
+           that arrives late, or twice, cannot set the clocks back to a reading
+           the game has already moved past. */
+        if (snapshot.ply <= adoptedPlyRef.current) return;
+        adoptedPlyRef.current = snapshot.ply;
+        gameRef.current.adopt(snapshot.whiteTimeMs, snapshot.blackTimeMs);
+      });
   }, [game.state, ownerSide, room.sendMove]);
 
   /*
-   * The server's move, applied when it is the move we are expecting.
+   * The opponent's move, applied only when it is the move we are expecting.
    *
-   * The same broadcast comes back to the side that played it, and both sides
-   * take the clock from it. The function measured those two numbers when it
-   * wrote the position, so they are the only readings both boards can agree
-   * on; a board that keeps its own reading instead drifts from the other one by
-   * the round trip on every move.
+   * Both clocks are taken from the message: the function measured them when it
+   * wrote the position, so its two numbers are the only readings the two boards
+   * can agree on. A board that keeps its own reading instead drifts from the
+   * other one by the round trip on every move.
    */
   useEffect(
     () =>
       room.onMove((payload) => {
         const current = gameRef.current;
-        if (payload.color === ownerSide) {
-          /* Our own move, confirmed: the clock is the server's now. */
-          current.adopt(payload.whiteTimeMs, payload.blackTimeMs);
-          return;
-        }
+        /* Our own move comes back here too; its clock is adopted from the
+           reply to the request, which arrives first and with the same numbers. */
+        if (payload.color === ownerSide) return;
         if (payload.ply !== current.state.sans.length + 1) return;
         const applied = current.playMove(
           payload.move.from,
@@ -528,7 +541,10 @@ export function PvpOnlineRoom({
         );
         if (!applied) return;
         sentPlyRef.current = payload.ply;
-        current.adopt(payload.whiteTimeMs, payload.blackTimeMs);
+        if (payload.ply > adoptedPlyRef.current) {
+          adoptedPlyRef.current = payload.ply;
+          current.adopt(payload.whiteTimeMs, payload.blackTimeMs);
+        }
       }),
     [ownerSide, room.onMove],
   );

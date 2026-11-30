@@ -28,7 +28,6 @@ import ChessBoardWrapper, {
   type ChessBoardWrapperHandle,
   type ChessBoardWrapperProps,
 } from '../components/ChessBoardWrapper';
-import BoardScaleGrip from '../components/BoardScaleGrip';
 import './PersistentBoard.css';
 
 /**
@@ -286,10 +285,6 @@ function PersistentBoard({ store }: { store: BoardStore }) {
           </div>
         </div>
       </div>
-      {/* Outside the board and outside its layer: the size strip floats under
-          the board's bottom edge, above the view's own panels, so no square is
-          ever a resize handle and no panel can bury the control. */}
-      <BoardScaleGrip visible={Boolean(slot)} />
     </>
   );
 }

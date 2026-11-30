@@ -244,7 +244,13 @@ export interface OnlineRoomApi extends PvpRoomState {
   create: (control: PvpTimeControl, identity: PvpIdentity, code?: string) => void;
   join: (code: string, control: PvpTimeControl, identity: PvpIdentity) => void;
   leave: () => void;
-  sendMove: (payload: PvpMovePayload) => void;
+  /**
+   * Asks the server to play this move, and resolves with the game as the server
+   * wrote it — or null when the move was refused or never arrived. The board
+   * takes its clocks from that snapshot instead of waiting for the move to
+   * come back over the channel.
+   */
+  sendMove: (payload: PvpMovePayload) => Promise<PvpSnapshot | null>;
   onMove: (handler: (payload: PvpMovePayload) => void) => () => void;
   /**
    * A move the server refused. The board takes its optimistic move back off and
@@ -610,9 +616,9 @@ export function useOnlineRoom(): OnlineRoomApi {
    * heard it", and a move that silently goes nowhere is the worse of the two.
    */
   const sendMove = useCallback(
-    (payload: PvpMovePayload) => {
+    (payload: PvpMovePayload): Promise<PvpSnapshot | null> => {
       const gameId = gameIdRef.current;
-      if (!syncConfigured || !supabase || !gameId) return;
+      if (!syncConfigured || !supabase || !gameId) return Promise.resolve(null);
 
       /* The board drew the move before asking, so a move the game does not have
          comes back off rather than sitting there unconfirmed. */
@@ -623,7 +629,7 @@ export function useOnlineRoom(): OnlineRoomApi {
         if (channel) send(channel, { type: 'broadcast', event: 'state-request', payload: {} });
       };
 
-      void supabase.functions
+      return supabase.functions
         .invoke('game-move', {
           body: {
             gameId,
@@ -633,33 +639,38 @@ export function useOnlineRoom(): OnlineRoomApi {
             promotion: payload.move.promotion,
           },
         })
-        .then(async ({ error }) => {
+        .then(async ({ data, error }) => {
           if (!error) {
             /* Accepted: whatever the last failure said is no longer true. */
             setState((current) => (current.error ? { ...current, error: null } : current));
-            return;
+            /* The game as the server wrote it — the position and both clocks at
+               the moment it accepted the move. This reply is the reading the
+               board takes; the broadcast is for the other seat. */
+            return (data as { snapshot?: PvpSnapshot } | null)?.snapshot ?? null;
           }
           const { missing, reason } = await readInvokeError(error);
           /* A missing deployment is not a rejected move; saying so is the only
              thing that helps, since no move will ever be accepted. */
           if (missing) {
             rejected(GAME_SERVER_MISSING, null);
-            return;
+            return null;
           }
           /* The function answers with its reason ("It is not your turn.").
              Passing it through is what turns a dead board into something the
              player can act on. */
           rejected(reason ?? 'The server did not accept that move. Reloading the position…', reason);
+          return null;
         })
         /* The request never reached the function: offline, DNS, a proxy, CORS.
            Nothing the server owns changed, so the board takes the move back and
            says so. */
-        .catch(() =>
+        .catch(() => {
           rejected(
             'The move never reached the game server. Check the connection and try again.',
             null,
-          ),
-        );
+          );
+          return null;
+        });
     },
     [report],
   );
