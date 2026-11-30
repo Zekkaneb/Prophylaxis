@@ -501,12 +501,24 @@ export function PvpOnlineRoom({
     });
   }, [game.state, ownerSide, room.sendMove]);
 
-  /* The opponent's move, applied only when it is the move we are expecting. */
+  /*
+   * The server's move, applied when it is the move we are expecting.
+   *
+   * The same broadcast comes back to the side that played it, and both sides
+   * take the clock from it. The function measured those two numbers when it
+   * wrote the position, so they are the only readings both boards can agree
+   * on; a board that keeps its own reading instead drifts from the other one by
+   * the round trip on every move.
+   */
   useEffect(
     () =>
       room.onMove((payload) => {
         const current = gameRef.current;
-        if (payload.color === ownerSide) return;
+        if (payload.color === ownerSide) {
+          /* Our own move, confirmed: the clock is the server's now. */
+          current.adopt(payload.whiteTimeMs, payload.blackTimeMs);
+          return;
+        }
         if (payload.ply !== current.state.sans.length + 1) return;
         const applied = current.playMove(
           payload.move.from,
@@ -514,45 +526,21 @@ export function PvpOnlineRoom({
           payload.move.promotion,
           { remote: true },
         );
-        if (applied) {
-          sentPlyRef.current = payload.ply;
-          /* Adopt the mover's readings only when they differ meaningfully:
-             a correction below the transport latency would just jitter. */
-          const clock = current.clock;
-          if (
-            Math.abs(clock.whiteMs - payload.whiteTimeMs) > 500 ||
-            Math.abs(clock.blackMs - payload.blackTimeMs) > 500
-          ) {
-            current.adopt(payload.whiteTimeMs, payload.blackTimeMs);
-          }
-        }
+        if (!applied) return;
+        sentPlyRef.current = payload.ply;
+        current.adopt(payload.whiteTimeMs, payload.blackTimeMs);
       }),
     [ownerSide, room.onMove],
   );
 
-  /* A move the server refused never happened, so the board takes it back off.
-     Keeping it would leave this board on a position the game does not have, and
-     then neither seat can move again. */
+  /* A move the server refused never happened, so this board cannot keep it.
+     It is not unpicked here: the room has already asked for the server's game,
+     and the next snapshot wins even though it is level with or behind this
+     board. One authority for the position, instead of a local edit of it. */
   useEffect(
     () =>
       room.onReject(() => {
-        const current = gameRef.current;
-        const sans = current.state.sans;
-        if (sans.length === 0) return;
         resyncRef.current = true;
-        /* `restore` replays SANs, so dropping the last one puts the position
-           back exactly as it stood before the refused move. */
-        current.restore({
-          sans: sans.slice(0, -1),
-          whiteTimeMs: Math.round(current.clock.whiteMs),
-          blackTimeMs: Math.round(current.clock.blackMs),
-          status: 'playing',
-          result: null,
-          reason: null,
-          flaggedColor: null,
-          startedAt: current.state.startedAt,
-        });
-        sentPlyRef.current = sans.length - 1;
       }),
     [room.onReject],
   );

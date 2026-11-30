@@ -1,4 +1,4 @@
--- Checks for the hardening migrations (0013–0017).
+-- Checks for the hardening migrations (0013–0019).
 --
 -- Paste this into the Supabase SQL editor after applying them. Every row is a
 -- boolean `ok`; anything false is a real problem and the name says which.
@@ -82,6 +82,18 @@ union all
 select 'games: clients cannot write directly',
        not has_table_privilege('authenticated', 'public.games', 'INSERT')
        and not has_table_privilege('authenticated', 'public.games', 'UPDATE')
+
+union all
+select 'games: the game server can read a room',
+       has_table_privilege('service_role', 'public.games', 'SELECT')
+
+union all
+select 'games: the game server can write a move',
+       has_table_privilege('service_role', 'public.games', 'UPDATE')
+
+union all
+select 'games: the game server can read the seats',
+       has_table_privilege('service_role', 'public.game_members', 'SELECT')
 
 union all
 select 'games: finish_game is server-only',

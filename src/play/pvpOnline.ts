@@ -633,29 +633,8 @@ export function useOnlineRoom(): OnlineRoomApi {
             promotion: payload.move.promotion,
           },
         })
-        .then(async ({ data, error }) => {
+        .then(async ({ error }) => {
           if (!error) {
-            /* Relay the accepted move over this player's own socket as well.
-               The function broadcasts it too, but that is a second hop, and
-               this is the hop that carried every move before the server became
-               the authority. The board applies a move only at the ply it
-               expects, so a duplicate is ignored; the numbers sent here are the
-               server's, never this board's. */
-            const snapshot = (data as { snapshot?: PvpSnapshot } | null)?.snapshot;
-            const channel = channelRef.current;
-            if (channel && snapshot) {
-              send(channel, {
-                type: 'broadcast',
-                event: 'move',
-                payload: {
-                  ...payload,
-                  fen: snapshot.fen,
-                  whiteTimeMs: snapshot.whiteTimeMs,
-                  blackTimeMs: snapshot.blackTimeMs,
-                  ply: snapshot.ply,
-                },
-              });
-            }
             /* Accepted: whatever the last failure said is no longer true. */
             setState((current) => (current.error ? { ...current, error: null } : current));
             return;
@@ -706,14 +685,7 @@ export function useOnlineRoom(): OnlineRoomApi {
       void supabase.functions
         .invoke('game-move', { body: { gameId, action: 'resign', color } })
         .then(async ({ error }) => {
-          if (!error) {
-            /* The same relay the move path uses: the function broadcasts the
-               resignation, and this socket carried it before. A second copy is
-               ignored because the board has already ended. */
-            const channel = channelRef.current;
-            if (channel) send(channel, { type: 'broadcast', event: 'resign', payload: { color } });
-            return;
-          }
+          if (!error) return;
           const { missing, reason } = await readInvokeError(error);
           report(
             missing ? GAME_SERVER_MISSING : (reason ?? 'The server did not record the resignation.'),
