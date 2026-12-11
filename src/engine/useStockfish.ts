@@ -442,6 +442,16 @@ export function useStockfish(): StockfishController {
           readyTimerRef.current = null;
           setStatus('error');
           reject(new Error('Stockfish did not initialise in time.'));
+          /* A boot that never answers is as dead as one that throws: drop the
+             port so the next search builds a fresh worker. */
+          worker.terminate();
+          if (workerRef.current === worker) workerRef.current = null;
+          if (workerUrlRef.current) {
+            URL.revokeObjectURL(workerUrlRef.current);
+            workerUrlRef.current = null;
+          }
+          multiPvRef.current = MULTI_PV;
+          startedRef.current = false;
         }, READY_TIMEOUT_MS);
         readyResolveRef.current = () => {
           if (readyTimerRef.current) {

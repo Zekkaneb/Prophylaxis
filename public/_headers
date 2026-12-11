@@ -7,6 +7,10 @@
 # What it fixes:
 #   * `script-src 'self'` — no injected <script>, no eval, no third-party JS.
 #     The theme bootstrap that used to be inline now lives in theme-init.js.
+#   * `'wasm-unsafe-eval'` — Stockfish compiles its WebAssembly module inside a
+#     worker. Without this flag the browser refuses the compile and the engine
+#     never answers, which the app reports as "did not initialise in time". It
+#     allows WebAssembly only; `eval` and new Function stay blocked.
 #   * `connect-src` — the Supabase REST/Realtime origins and nothing else.
 #   * `frame-ancestors 'none'` + X-Frame-Options — the app cannot be framed for
 #     clickjacking on the account or resign buttons.
@@ -16,7 +20,7 @@
 # it is a style-injection concession, not a script one.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
