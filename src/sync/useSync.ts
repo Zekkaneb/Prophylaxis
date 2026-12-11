@@ -8,6 +8,7 @@ import {
   LOCAL_OWNER,
 } from './accountDatabase.ts';
 import { rememberLocalProfile, restoreLocalProfileAfterSignOut } from './accountProfile.ts';
+import { refreshRatingsFromServer } from '../play/ratingStore.ts';
 import { supabase, syncConfigured, syncDisabledReason, type SyncDisabledReason } from './client.ts';
 import { QUEUE_EVENT } from './outbox.ts';
 import { pendingChangeCount, runSync } from './sync.ts';
@@ -242,6 +243,26 @@ export function useSync(): SyncController {
       cancelled = true;
     };
   }, [ready, session]);
+
+  /*
+   * Adopt the online ratings once the account's database is open.
+   *
+   * A result earned on another device reaches only `player_ratings`; the local
+   * rows that the rating card, the lobby nameplate and the ladder print keep
+   * the last number this device saw. The PvP tab reads them, but a player who
+   * never opens that tab would never see the change. One read here, on app
+   * load and after a sign-in, closes that gap.
+   *
+   * The read is ordered by the server's own row stamps, so the device clock
+   * takes no part. Skipped while another account's database is still open:
+   * the effect above reloads onto the right one, and this runs again there.
+   */
+  const signedInId = session?.user?.id ?? null;
+  useEffect(() => {
+    if (!syncConfigured || !ready || !signedInId) return;
+    if (activeDatabaseName() !== databaseNameFor(signedInId)) return;
+    void refreshRatingsFromServer();
+  }, [ready, signedInId]);
 
   /* Sync on sign-in, on reconnect, and on a slow timer. */
   useEffect(() => {

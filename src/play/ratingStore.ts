@@ -185,6 +185,9 @@ interface ServerRatingRow {
   updated_at: string | null;
 }
 
+/** The read in flight, if there is one. */
+let refreshing: Promise<void> | null = null;
+
 /**
  * Adopts every rating the server holds for this account.
  *
@@ -217,8 +220,20 @@ interface ServerRatingRow {
  * Best effort and silent: a guest, an offline build or a project whose game
  * server does not stamp its rows leaves the stored numbers alone.
  */
-export async function refreshRatingsFromServer(): Promise<void> {
-  if (!syncConfigured || !supabase) return;
+export function refreshRatingsFromServer(): Promise<void> {
+  if (!syncConfigured || !supabase) return Promise.resolve();
+  /* The shell asks on app load, the PvP tab asks on mount, and both can be in
+     flight at once. One read answers all of them. */
+  if (refreshing) return refreshing;
+  refreshing = readServerRatings().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+/** The read itself, ordered by the server's stamps and nothing else. */
+async function readServerRatings(): Promise<void> {
+  if (!supabase) return;
   try {
     const { data: session } = await supabase.auth.getSession();
     const userId = session.session?.user.id;
