@@ -813,7 +813,9 @@ export default function GameReviewDashboard({
           </p>
 
           {stockfish.error && <p className="gr-error">{stockfish.error}</p>}
-          {error && <p className="gr-error">{error}</p>}
+          {/* A search that failed on the engine's own error would print the
+              same sentence twice. */}
+          {error && error !== stockfish.error && <p className="gr-error">{error}</p>}
         </div>
 
         <div className="gr-panel">

@@ -666,7 +666,9 @@ export default function AnalysisPage({ onSendToReview }: AnalysisPageProps = {})
               </ol>
             )}
 
-            {engineError ? (
+            {/* The panel above already prints the engine's own failure; this
+                one is for a search that stopped for another reason. */}
+            {engineError && engineError !== error ? (
               <p className="gr-muted gr-analysis__error" role="alert">
                 {engineError}
               </p>

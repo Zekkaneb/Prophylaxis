@@ -1,8 +1,9 @@
 # Security headers for the static host.
 #
-# This file is the Netlify / Cloudflare Pages format. Vercel reads `vercel.json`
-# instead, and an nginx host needs the same directives as `add_header`. The
-# policy itself is what matters; only the container changes.
+# Cloudflare Pages reads this file from the build output, so it has to stay in
+# `public/` for Vite to copy it into `dist/`. Its rules cover static assets
+# only: a Pages Function or `_worker.js` response would need the same headers
+# from code. Vercel reads `vercel.json` instead, and nginx uses `add_header`.
 #
 # What it fixes:
 #   * `script-src 'self'` — no injected <script>, no eval, no third-party JS.

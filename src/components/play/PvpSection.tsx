@@ -12,6 +12,7 @@ import {
 } from '../../play/pvpSession.ts';
 import { playerDisplayName } from '../../profile/playerProfile.ts';
 import { usePlayerProfile } from '../../profile/usePlayerProfile.ts';
+import { refreshRatingsFromServer } from '../../play/ratingStore.ts';
 import { PvpOnlineLobby, PvpOnlineRoom } from './PvpOnline';
 import { PvpSetupView } from './PvpSetupView';
 
@@ -59,6 +60,15 @@ export function PvpSection({
   const [resume, setResume] = useState<PvpSession | null>(() => loadPvpSession());
   const room = useOnlineRoom();
   const profile = usePlayerProfile();
+
+  /* Online games are rated by the server, and its broadcast is not the only
+     way a result can arrive: a game that ended while this tab was closed, or
+     one played on another device, reaches only `player_ratings`. Ask the
+     server what this account now holds, so the lobby's nameplate and the
+     rating card print the paid number rather than an older local copy. */
+  useEffect(() => {
+    void refreshRatingsFromServer();
+  }, []);
 
   const rejoin = (session: PvpSession) => {
     savePvpSession(session);

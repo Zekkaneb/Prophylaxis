@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { db, type UserRatingRow } from '../db.ts';
+import { supabase, syncConfigured } from '../sync/client.ts';
 import { recordSyncedChange } from '../sync/outbox.ts';
 import {
   applyResult,
@@ -162,6 +163,82 @@ export async function applyServerRating(input: {
   await writeRow(row);
   notify();
   return row;
+}
+
+/** One row as the server's `player_ratings` table stores it. */
+interface ServerRatingRow {
+  category: RatingCategory;
+  rating: number;
+  peak: number;
+  games_played: number;
+  delta: number | null;
+  history: number[] | null;
+  updated_at: string | null;
+}
+
+/**
+ * Adopts every rating the server holds for this account.
+ *
+ * `finish_game` is the only writer of an online result, and its broadcast
+ * reaches the board that was open when the game ended. A game that ended while
+ * the tab was closed, or one played on another device, never arrives that way,
+ * so the local rows — what the rating card, the lobby nameplate and the ladder
+ * print — can sit on an older number than the one the server paid. Reading the
+ * server's rows back closes that gap; fields the server does not keep (the
+ * milestone floor, the win streak, the norm window) stay as they are.
+ *
+ * Best effort and silent: a guest, an offline build or a project without the
+ * migration leaves the stored numbers alone.
+ */
+export async function refreshRatingsFromServer(): Promise<void> {
+  if (!syncConfigured || !supabase) return;
+  try {
+    const { data: session } = await supabase.auth.getSession();
+    const userId = session.session?.user.id;
+    if (!userId) return;
+
+    const { data, error } = await supabase
+      .from('player_ratings')
+      .select('category, rating, peak, games_played, delta, history, updated_at')
+      .eq('user_id', userId);
+    if (error || !data) return;
+
+    let changed = false;
+    for (const server of data as ServerRatingRow[]) {
+      if (!RATING_CATEGORIES.includes(server.category)) continue;
+      const existing = await db.user_ratings.get(server.category);
+      const rating = Math.round(server.rating);
+      const peak = Math.round(server.peak ?? rating);
+      const gamesPlayed = Math.round(server.games_played ?? 0);
+      if (
+        existing &&
+        existing.rating === rating &&
+        existing.peak === peak &&
+        existing.games_played === gamesPlayed
+      ) {
+        continue;
+      }
+
+      const history = Array.isArray(server.history) ? server.history.slice(-HISTORY_POINTS) : [];
+      const updatedAt = server.updated_at ? Date.parse(server.updated_at) : Date.now();
+      await writeRow({
+        category: server.category,
+        rating,
+        peak,
+        floor: existing?.floor ?? 0,
+        streak: existing?.streak ?? 0,
+        games_played: gamesPlayed,
+        norm_games: existing?.norm_games,
+        last_delta: server.delta ?? 0,
+        history: history.length > 0 ? history : [rating],
+        updated_at: Number.isFinite(updatedAt) ? updatedAt : Date.now(),
+      });
+      changed = true;
+    }
+    if (changed) notify();
+  } catch {
+    /* A display copy is not worth an error on a screen that may be busy. */
+  }
 }
 
 export interface RatedGameInput {

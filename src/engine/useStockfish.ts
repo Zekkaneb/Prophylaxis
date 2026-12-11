@@ -136,6 +136,31 @@ const DEFAULT_DEPTH = 14;
 const SHALLOW_DEPTH = 6;
 const READY_TIMEOUT_MS = 20_000;
 const SEARCH_TIMEOUT_MS = 60_000;
+/**
+ * A Content-Security-Policy without `'wasm-unsafe-eval'` makes the browser
+ * refuse every WebAssembly compile. The engine's own compile then fails inside
+ * the worker without an error event, so the page would wait out the boot
+ * timeout and learn nothing. This empty module asks the browser the same
+ * question in microseconds.
+ */
+const WASM_PROBE = new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+/** What the screens print when the compile test above is refused. */
+export const WASM_BLOCKED =
+  'The browser blocked WebAssembly, so Stockfish cannot start. Check that the site sends ' +
+  "Content-Security-Policy with 'wasm-unsafe-eval' in script-src, then reload the page.";
+
+/** The reason this page cannot run the engine, or null when it can. */
+function wasmProblem(): string | null {
+  if (typeof WebAssembly === 'undefined') {
+    return 'This browser has no WebAssembly support, so Stockfish cannot start.';
+  }
+  try {
+    new WebAssembly.Module(WASM_PROBE);
+    return null;
+  } catch {
+    return WASM_BLOCKED;
+  }
+}
 const MATE_SCORE = 100_000;
 /**
  * Minimum gap between streamed evaluations. The engine reports every iteration
@@ -310,6 +335,16 @@ export function useStockfish(): StockfishController {
   const ensureWorker = useCallback((): Promise<void> => {
     if (readyRef.current) return readyRef.current;
     if (!startedRef.current) {
+      /* Asked before any worker exists: a page that will refuse the compile
+         fails here at once instead of after the boot timeout. Nothing is
+         started on this path, so the next search asks again. */
+      const blocked = wasmProblem();
+      if (blocked) {
+        setStatus('error');
+        setError(blocked);
+        return Promise.reject(new Error(blocked));
+      }
+
       startedRef.current = true;
       setStatus('loading');
       setError(null);
@@ -450,6 +485,7 @@ export function useStockfish(): StockfishController {
             URL.revokeObjectURL(workerUrlRef.current);
             workerUrlRef.current = null;
           }
+          readyResolveRef.current = null;
           multiPvRef.current = MULTI_PV;
           startedRef.current = false;
         }, READY_TIMEOUT_MS);
