@@ -64,6 +64,13 @@ export interface UserRatingRow {
   norm_games?: number[];
   /** Epoch ms of the last change. */
   updated_at: number;
+  /**
+   * Epoch ms of the server's `player_ratings.updated_at` this row was last
+   * built from, when one was. Two server stamps are the only pair that can be
+   * compared for "which is newer": a device clock may run fast, and a rating
+   * earned against a bot has no server stamp at all.
+   */
+  server_updated_at?: number;
 }
 
 /**

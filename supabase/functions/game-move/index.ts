@@ -232,6 +232,68 @@ Deno.serve(async (request) => {
     }
   };
 
+  /*
+   * The server stamp of the row `finish_game` just paid, read back afterwards.
+   *
+   * The result carries the new numbers but not when they were written, and the
+   * device clock cannot say: the browser may be a minute fast or a day slow.
+   * `player_ratings.updated_at` is written by the server's `now()`, so it is
+   * read once here, after the result is committed, and sent with each seat's
+   * move. The client orders later reads against this stamp instead of against
+   * its own clock.
+   *
+   * Read with the caller's own signed-in client, not the service role: the
+   * rating table is readable by any signed-in player (0013), while the service
+   * role holds no grant on this project's tables (0019) and would be refused
+   * with 42501. Nothing here writes, so the caller's token buys it no power.
+   *
+   * `rating_category` is the SQL that `finish_game` bucketed the game into, so
+   * the row the stamp comes from is the row the result went to. A read that
+   * fails costs only the stamp: the result is already recorded, it still goes
+   * out, and the client keeps the stamp it already holds.
+   */
+  const stampRatings = async (
+    outcome: unknown,
+    initialMs: number,
+    seats: Array<{ user_id: string; color: string }>,
+  ): Promise<Record<string, unknown> | null> => {
+    const paid = (outcome ?? null) as Record<string, unknown> | null;
+    if (!paid) return null;
+    const userIds = seats.map((member) => member.user_id);
+    if (userIds.length === 0) return paid;
+
+    const { data: category, error: categoryError } = await userClient.rpc('rating_category', {
+      p_initial_ms: initialMs,
+    });
+    if (categoryError || typeof category !== 'string') {
+      console.warn('[game-move] rating category read failed', categoryError?.message, gameId);
+      return paid;
+    }
+
+    const { data, error } = await userClient
+      .from('player_ratings')
+      .select('user_id, updated_at')
+      .eq('category', category)
+      .in('user_id', userIds);
+    if (error) {
+      console.warn('[game-move] rating stamp read failed', error.code, error.message, gameId);
+      return paid;
+    }
+
+    const stampFor = (seatColor: 'w' | 'b'): string | null => {
+      const member = seats.find((candidate) => candidate.color === seatColor);
+      if (!member) return null;
+      const row = (data ?? []).find((candidate) => candidate.user_id === member.user_id);
+      return row?.updated_at ?? null;
+    };
+    const withStamp = (side: unknown, seatColor: 'w' | 'b') =>
+      side && typeof side === 'object'
+        ? { ...(side as Record<string, unknown>), updated_at: stampFor(seatColor) }
+        : side;
+
+    return { ...paid, white: withStamp(paid.white, 'w'), black: withStamp(paid.black, 'b') };
+  };
+
   /* `row` is the game as the caller has it. A move that ended the game passes
      the row it just wrote: the result broadcast carries a snapshot, and a
      mate's snapshot is the position *after* the mating move. */
@@ -260,13 +322,16 @@ Deno.serve(async (request) => {
     const finalReason = typeof settled.reason === 'string' ? settled.reason : reason;
     const finished = { ...row, status: 'finished' as const, result: finalResult, reason: finalReason };
     const snapshot = { ...snapshotOf(finished), flaggedColor };
-    await broadcast('result', { ...outcome, snapshot });
+    /* Read after the write, so the stamp names this result and not an older one. */
+    const ratings = await stampRatings(outcome, row.initial_ms, members ?? []);
+    const paid = ratings ?? {};
+    await broadcast('result', { ...paid, snapshot });
     return json({
       ok: true,
       result: finalResult,
       reason: finalReason,
       snapshot,
-      ratings: outcome ?? null,
+      ratings,
     });
   };
 

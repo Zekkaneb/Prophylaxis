@@ -144,6 +144,8 @@ export async function applyServerRating(input: {
   category: RatingCategory;
   rating: number;
   delta: number;
+  /** Server stamp of the paid row, when the result carried one. */
+  serverUpdatedAt?: number | null;
 }): Promise<UserRatingRow> {
   const existing = await db.user_ratings.get(input.category);
   const rating = Math.round(input.rating);
@@ -159,6 +161,13 @@ export async function applyServerRating(input: {
     last_delta: Math.round(input.delta),
     history,
     updated_at: Date.now(),
+    /* The stamp names the exact server row these numbers came from. A game
+       server that does not send one leaves the known stamp in place, and the
+       next read from `player_ratings` moves it forward. */
+    server_updated_at:
+      typeof input.serverUpdatedAt === 'number' && Number.isFinite(input.serverUpdatedAt)
+        ? input.serverUpdatedAt
+        : existing?.server_updated_at,
   };
   await writeRow(row);
   notify();
@@ -187,8 +196,25 @@ interface ServerRatingRow {
  * server's rows back closes that gap; fields the server does not keep (the
  * milestone floor, the win streak, the norm window) stay as they are.
  *
- * Best effort and silent: a guest, an offline build or a project without the
- * migration leaves the stored numbers alone.
+ * Only a row the server stamped *after* the stamp this row was built from is
+ * adopted. Both stamps are the server's: the device clock takes no part, so a
+ * fast clock cannot hide a real result. A bot game writes this row and never
+ * reaches `player_ratings`, so a server number that has not moved must not
+ * undo a rating earned against a bot.
+ *
+ * The first time a category meets its server row there is no baseline to order
+ * by, and that meeting is settled in the server's favour: the server's rating
+ * replaces the local one, so a paid result lands even when the game ended
+ * while the tab was closed. Whatever that category had earned against bots is
+ * replaced at that one moment — a bot number and a ladder number cannot be
+ * added together without inventing a figure nobody can check. The peak is the
+ * exception: it keeps the highest number this category has shown, so the
+ * progress the player saw is not erased, only the current rating is re-based.
+ * From then on the row carries the server stamp it was built from, and no bot
+ * game can overwrite a result the server has already paid.
+ *
+ * Best effort and silent: a guest, an offline build or a project whose game
+ * server does not stamp its rows leaves the stored numbers alone.
  */
 export async function refreshRatingsFromServer(): Promise<void> {
   if (!syncConfigured || !supabase) return;
@@ -206,9 +232,21 @@ export async function refreshRatingsFromServer(): Promise<void> {
     let changed = false;
     for (const server of data as ServerRatingRow[]) {
       if (!RATING_CATEGORIES.includes(server.category)) continue;
+      const serverTime = server.updated_at ? Date.parse(server.updated_at) : Number.NaN;
+      /* No usable stamp means no order: an older row cannot be told from a
+         newer one, so the stored number stays. */
+      if (!Number.isFinite(serverTime)) continue;
+
       const existing = await db.user_ratings.get(server.category);
+      const known = existing?.server_updated_at;
+      /* A stamp this row was already built from has nothing new to say. With
+         no stamp there is no order to keep, and the paid result must land. */
+      if (existing && known !== undefined && serverTime <= known) continue;
+
       const rating = Math.round(server.rating);
-      const peak = Math.round(server.peak ?? rating);
+      /* Re-basing on the server's rating must not lower a peak this category
+         already reached — against bots or on the ladder. */
+      const peak = Math.max(existing?.peak ?? 0, Math.round(server.peak ?? rating));
       const gamesPlayed = Math.round(server.games_played ?? 0);
       if (
         existing &&
@@ -220,7 +258,6 @@ export async function refreshRatingsFromServer(): Promise<void> {
       }
 
       const history = Array.isArray(server.history) ? server.history.slice(-HISTORY_POINTS) : [];
-      const updatedAt = server.updated_at ? Date.parse(server.updated_at) : Date.now();
       await writeRow({
         category: server.category,
         rating,
@@ -231,7 +268,8 @@ export async function refreshRatingsFromServer(): Promise<void> {
         norm_games: existing?.norm_games,
         last_delta: server.delta ?? 0,
         history: history.length > 0 ? history : [rating],
-        updated_at: Number.isFinite(updatedAt) ? updatedAt : Date.now(),
+        updated_at: Date.now(),
+        server_updated_at: serverTime,
       });
       changed = true;
     }

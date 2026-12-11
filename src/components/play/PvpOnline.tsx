@@ -706,11 +706,15 @@ export function PvpOnlineRoom({
       ratedRef.current = key;
 
       const delta = typeof side.delta === 'number' ? side.delta : 0;
+      /* The server's stamp of the row it paid, so a later read can tell this
+         result from an older one without consulting the device clock. */
+      const stamp = typeof side.updated_at === 'string' ? Date.parse(side.updated_at) : null;
       setRatingMove({ delta, after: side.after });
       void applyServerRating({
         category: categoryForSeconds(control.initialSeconds),
         rating: side.after,
         delta,
+        serverUpdatedAt: stamp !== null && Number.isFinite(stamp) ? stamp : null,
       });
     });
   }, [room.onResult, room.code, ownerSide, control.initialSeconds, control.untimed]);

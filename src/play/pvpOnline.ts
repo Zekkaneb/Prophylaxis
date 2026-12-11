@@ -70,6 +70,12 @@ export interface PvpRatingMove {
   before: number | null;
   after: number | null;
   delta: number | null;
+  /**
+        * The server's own stamp of the `player_ratings` row it paid.
+     * Absent when the game server does not send one; the client then keeps
+     * whatever stamp it already holds.
+   */
+  updated_at?: string | null;
 }
 
 /** The authoritative end of a game, broadcast by the game-move function. */
