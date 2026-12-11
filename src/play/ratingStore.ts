@@ -207,11 +207,12 @@ interface ServerRatingRow {
  * replaces the local one, so a paid result lands even when the game ended
  * while the tab was closed. Whatever that category had earned against bots is
  * replaced at that one moment — a bot number and a ladder number cannot be
- * added together without inventing a figure nobody can check. The peak is the
- * exception: it keeps the highest number this category has shown, so the
- * progress the player saw is not erased, only the current rating is re-based.
- * From then on the row carries the server stamp it was built from, and no bot
- * game can overwrite a result the server has already paid.
+ * added together without inventing a figure nobody can check. The peak and the
+ * milestone floor are kept: the highest number this category showed and the
+ * floor it earned stay, so the progress the player saw is not erased — only
+ * the current rating is re-based. From then on the row carries the server
+ * stamp it was built from, and no bot game can overwrite a result the server
+ * has already paid.
  *
  * Best effort and silent: a guest, an offline build or a project whose game
  * server does not stamp its rows leaves the stored numbers alone.
@@ -254,6 +255,11 @@ export async function refreshRatingsFromServer(): Promise<void> {
         existing.peak === peak &&
         existing.games_played === gamesPlayed
       ) {
+        /* The numbers already agree, but the stamp may not be known yet — and
+           without it the next read has nothing to order against and would
+           re-base this row over a bot game. Remember the stamp, leave the
+           numbers alone. */
+        if (known !== serverTime) await writeRow({ ...existing, server_updated_at: serverTime });
         continue;
       }
 

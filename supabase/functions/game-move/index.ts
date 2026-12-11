@@ -261,6 +261,11 @@ Deno.serve(async (request) => {
     if (!paid) return null;
     const userIds = seats.map((member) => member.user_id);
     if (userIds.length === 0) return paid;
+    /* An unrated game writes no rows: the sides come back with `after: null`,
+       and there is nothing for a stamp to name. */
+    const paidSide = (side: unknown) =>
+      Boolean(side) && typeof (side as { after?: unknown }).after === 'number';
+    if (!paidSide(paid.white) && !paidSide(paid.black)) return paid;
 
     const { data: category, error: categoryError } = await userClient.rpc('rating_category', {
       p_initial_ms: initialMs,
